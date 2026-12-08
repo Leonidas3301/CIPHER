@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIPHER — Digital Intelligence Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 60 56H4Z' fill='%237c3aed'/%3E%3Cpath d='M32 22 48 50H16Z' fill='%23080612'/%3E%3Cpath d='M32 32 40 46H24Z' fill='%23a78bfa'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07050f;--panel:#0e0a1c;--panel2:#150f2a;--line:#2a1f4d;--v:#7c3aed;--v2:#a855f7;--lav:#c4b5fd;--tx:#ede9fe;--mut:#8b7fb8;--ok:#34d399;
+--r:12px;--f:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;--d:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--f);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+.side{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;left:0;width:248px;background:#0a0716;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:50;overflow-y:auto;transition:transform .2s}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.brand svg{width:64px;height:64px;filter:drop-shadow(0 0 14px #7c3aedaa)}
+.brand b{font:600 20px var(--d);letter-spacing:.42em;margin-right:-.42em}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--lav);transition:background .15s}
+.nav a:hover{background:var(--panel2)}
+.nav a[aria-current=page]{background:#2a1a5c;color:#fff;box-shadow:inset 3px 0 0 var(--v2)}
+.nav hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.motto{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:var(--r);color:var(--lav);font-size:13px;background:linear-gradient(180deg,transparent,#2a1a5c55)}
+.wrap{margin-left:248px;padding:0 28px 40px;max-width:1400px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:12px;padding:14px 0;background:linear-gradient(var(--bg) 80%,transparent)}
+.ib.menu{display:none}
+.ib{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mut);cursor:pointer;transition:.15s}
+.ib:hover,.ib[aria-expanded=true]{color:var(--tx);border-color:var(--line);background:var(--panel)}
+.sb{position:relative;flex:1;min-width:0;max-width:560px}
+.sb .field{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0 14px;height:44px}
+.sb .field:focus-within{border-color:var(--v2);box-shadow:0 0 0 3px #7c3aed33}
+.sb input{flex:1;background:none;border:0;outline:0;min-width:0}
+.sb kbd{font:12px var(--f);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.res{position:absolute;left:0;right:0;top:50px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);max-height:60vh;overflow:auto;z-index:70;box-shadow:0 20px 50px #000a;text-align:left}
+.res h4{margin:0;padding:10px 14px 4px;font:600 12px var(--f);color:var(--mut)}
+.res a{display:flex;gap:10px;align-items:center;padding:9px 14px;color:var(--lav)}
+.res a:hover,.res a:focus{background:var(--panel2);color:#fff}
+.res p{margin:0;padding:14px;color:var(--mut)}
+.tools{margin-left:auto;position:relative}
+.pop{position:absolute;right:0;top:46px;width:260px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;z-index:70;box-shadow:0 20px 50px #000a}
+.pop h3{margin:0 0 10px;font:600 14px var(--f);color:var(--lav)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;padding:8px;background:none;border:0;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#2a1a5c;color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:var(--lav)}
+.row input{accent-color:var(--v2);width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;color:var(--lav);transition:.15s}
+.btn:hover{border-color:var(--v2);color:#fff}
+.btn.p{background:var(--v);border-color:var(--v);color:#fff}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:44px 24px 36px;text-align:center;background:radial-gradient(120% 90% at 85% 110%,#4c1d95aa,transparent 60%),radial-gradient(60% 80% at 15% 20%,#2a1a5c88,transparent),var(--panel)}
+.hero .net{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero>*:not(.net){position:relative}
+.hero .logo{width:112px;height:112px;filter:drop-shadow(0 0 28px #7c3aedcc);animation:rise .9s ease both}
+.hero h1{margin:6px 0 0;font:600 clamp(34px,7vw,64px)/1.1 var(--d);letter-spacing:.38em;margin-right:-.38em;background:linear-gradient(#fff,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{letter-spacing:.3em;color:var(--lav);margin:6px 0 20px;font-size:clamp(13px,2.4vw,18px)}
+.hero .tag{letter-spacing:.12em;color:var(--lav);margin:0 0 20px}
+.hero .sb{margin:0 auto}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.96)}}
+h2{display:flex;align-items:center;gap:10px;font:600 20px var(--d);margin:32px 0 14px;color:var(--tx)}
+h2 svg{color:var(--v2)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.card:hover{border-color:var(--v)}
+.card .ic{color:var(--v2);width:30px;height:30px}
+.card h3{margin:6px 0 0;font:600 16px var(--f)}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.card .fav{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px}
+.card .fav[aria-pressed=true]{color:var(--v2)}
+.card .fav[aria-pressed=true] svg{fill:currentColor}
+.badge{align-self:flex-start;margin-top:6px;font-size:12px;color:var(--lav);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.cols{display:grid;gap:14px;grid-template-columns:1fr 1.2fr 1.4fr}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:600 16px var(--f)}
+.panel h3 svg{color:var(--v2)}
+.ring{display:flex;gap:18px;align-items:center}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg);flex:none}
+.ring text{transform:rotate(90deg);transform-origin:50% 50%;fill:var(--tx);font:600 22px var(--f);text-anchor:middle;dominant-baseline:central}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--v2))}
+.mut{color:var(--mut)}
+ul.log{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.log li{display:flex;gap:10px;align-items:center}
+ul.log li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--v2);flex:none}
+ul.log time{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+details.disc summary{cursor:pointer;color:var(--lav);margin-top:10px;list-style:none;display:inline-flex;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.disc[open] summary{border-color:var(--v2);color:#fff}
+.disc p{margin:8px 0 0}
+.page h1{font:600 28px var(--d);margin:8px 0 6px}
+.lead{color:var(--lav);max-width:70ch;margin:0 0 6px}
+.note{border:1px dashed var(--line);border-radius:var(--r);padding:14px 16px;color:var(--mut);margin-top:18px;max-width:70ch}
+.empty{color:var(--mut);margin:0}
+textarea,input[type=text],input[type=password],input[type=number],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--tx);font:inherit}
+textarea{resize:vertical;min-height:80px}
+input[type=file]{color:var(--lav);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--v2)}
+.lb{display:block;margin:14px 0 6px;color:var(--lav);font-size:14px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.row2 label{display:flex;gap:6px;align-items:center;color:var(--lav)}.row2 input{accent-color:var(--v2)}.row2 select{width:auto}
+.out{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;word-break:break-all;white-space:pre-wrap;color:var(--lav);min-height:42px}
+.mt{margin-top:12px}.err{color:#f87171}
+.line{display:flex;gap:8px;align-items:center;margin-bottom:8px}.line .out{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.art h3{margin:26px 0 8px;font:600 18px var(--d);color:var(--tx)}.art p,.art li{max-width:68ch;color:var(--lav)}.art li{margin-bottom:6px}.art b{color:var(--tx)}.art a{color:var(--v2);text-decoration:underline}
+details.pz{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:12px}details.pz>summary{cursor:pointer;font-weight:600}details.pz details{margin-top:8px;color:var(--lav)}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;top:8px;z-index:99;background:var(--v);color:#fff;padding:8px 12px;border:0;border-radius:8px}
+.scrim{display:none}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+@media(max-width:860px){
+.side{transform:translateX(-100%)}.side.open{transform:none}
+.scrim.on{display:block;position:fixed;inset:0;background:#000a;z-index:45}
+.wrap{margin-left:0;padding:0 16px 32px}.ib.menu{display:grid}.ib{width:44px;height:44px}
+.hero{padding:32px 16px 28px}.sb kbd{display:none}.hero .sub{letter-spacing:.18em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rm *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+<symbol id="logo" viewBox="0 0 64 64"><path d="M32 3 61 57H3Z" fill="url(#g)"/><path d="M32 3 61 57H3Z" fill="none" stroke="#ddd6fe" stroke-width="1" stroke-opacity=".6"/><path d="M32 20 49 51H15Z" fill="#0a0716"/><path d="M32 20 49 51H15Z" fill="none" stroke="#a78bfa" stroke-width="1.2"/><path d="M32 29 41 46H23Z" fill="url(#g)"/><path d="M32 3 32 20M3 57 15 51M61 57 49 51" stroke="#ddd6fe" stroke-width="1" stroke-opacity=".5"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="tri" viewBox="0 0 24 24"><path d="M12 3 22 20H2Z"/><path d="M12 9 17 17H7Z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="puz" viewBox="0 0 24 24"><path d="M9 3h4v3a2 2 0 1 0 0 4v0h3v3a2 2 0 1 1 0 4v4H4V9h3V6a2 2 0 0 1 2-3Z"/></symbol>
+<symbol id="arc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h8"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3l9-9a4 4 0 0 0-2-2Z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+</defs>
+</svg>
+
+<button class="skip" id="skip">Saltar al contenido / Skip to content</button>
+<aside class="side" id="side" aria-label="Navegación">
+  <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><b>CIPHER</b></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="motto" id="motto"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="wrap">
+  <header class="top">
+    <button class="ib menu" id="menubtn" aria-label="Menú" aria-controls="side" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+    <div class="sb" id="topsb"></div>
+    <div class="tools">
+      <button class="ib" id="gearbtn" aria-haspopup="true" aria-expanded="false" aria-controls="pop"><svg class="i"><use href="#gear"/></svg></button>
+      <div class="pop" id="pop" hidden></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<script>
+"use strict";
+/* ---------- Datos ---------- */
+const NAV=[["dash","home"],["steg","img"],["crypto","lock"],["pass","key"],["deep","globe"],["puzzles","puz"],["archive","arc"],["utils","wrench"],["favs","star"],["settings","gear"],["about","help"]];
+const SECS={dash:["Inicio","Dashboard"],steg:["Esteganografía","Steganography"],crypto:["Criptografía","Cryptography"],pass:["Password Lab","Password Lab"],deep:["Deep Internet","Deep Internet"],puzzles:["Digital Puzzles","Digital Puzzles"],archive:["Digital Archive","Digital Archive"],utils:["Utilities","Utilities"],favs:["Favoritos","Favorites"],settings:["Configuración","Settings"],about:["Acerca de CIPHER","About CIPHER"],priv:["Privacidad","Privacy"]};
+const SD={steg:["Oculta mensajes en imágenes y analiza sus metadatos, todo en tu navegador.","Hide messages in images and inspect their metadata, all in your browser."],crypto:["Cifrado, hashing, codificación y criptografía clásica y asimétrica.","Encryption, hashing, encoding, and classic and asymmetric cryptography."],pass:["Genera, analiza y comprende contraseñas. Solo con datos de prueba.","Generate, analyze and understand passwords. Test data only."],deep:["Cómo funciona internet de verdad, capa por capa.","How the internet really works, layer by layer."],puzzles:["Retos originales de observación, análisis y lógica.","Original challenges of observation, analysis and logic."],archive:["Artículos, investigaciones y curiosidades tecnológicas.","Articles, research and tech curiosities."],utils:["Herramientas prácticas para el día a día.","Practical everyday tools."]};
+/* id, sección, icono, [nombre es,en], [desc es,en], fase */
+const TOOLS=[
+["steg-img","steg","img",["Esteganografía de imágenes","Image steganography"],["Oculta y descubre mensajes.","Hide and reveal messages."],3],
+["steg-meta","steg","img",["Metadatos de imagen","Image metadata"],["Examina EXIF y formato.","Inspect EXIF and format."],3],
+["aes","crypto","lock",["Cifrado AES-GCM","AES-GCM encryption"],["Protege datos con criptografía avanzada.","Protect data with strong cryptography."],3],
+["hash","crypto","hash",["Hashing","Hashing"],["SHA-256, SHA-384 y SHA-512.","SHA-256, SHA-384 and SHA-512."],3],
+["enc","crypto","hash",["Codificadores","Encoders"],["Base64, hex, binario y URL.","Base64, hex, binary and URL."],3],
+["classic","crypto","key",["Criptografía clásica","Classic ciphers"],["César, Vigenère, XOR y frecuencias.","Caesar, Vigenère, XOR and frequencies."],5],
+["rsa","crypto","key",["Criptografía asimétrica","Asymmetric crypto"],["RSA, firmas y certificados.","RSA, signatures and certificates."],5],
+["pwgen","pass","key",["Generador de contraseñas","Password generator"],["Crea contraseñas realmente seguras.","Create truly strong passwords."],3],
+["pwstr","pass","key",["Analizador de contraseñas","Password analyzer"],["Entropía y patrones débiles.","Entropy and weak patterns."],5],
+["net","deep","globe",["Análisis de red","Network knowledge"],["Explora el mundo digital en profundidad.","Explore the digital world in depth."],4],
+["web","deep","globe",["Tecnología web","Web technology"],["HTTP, TLS, cookies y CORS.","HTTP, TLS, cookies and CORS."],4],
+["privacy","deep","globe",["Privacidad digital","Digital privacy"],["Huella, rastreo y fingerprinting.","Footprint, tracking and fingerprinting."],4],
+["puz","puzzles","puz",["Retos digitales","Digital puzzles"],["Pon a prueba tu mente.","Put your mind to the test."],4],
+["lib","archive","arc",["Biblioteca técnica","Technical library"],["Artículos y Archive Files.","Articles and Archive Files."],4],
+["uuid","utils","wrench",["Generador de UUID","UUID generator"],["Identificadores únicos.","Unique identifiers."],5],
+["json","utils","wrench",["Formateador JSON","JSON formatter"],["Valida y da formato.","Validate and format."],5],
+["subnet","utils","wrench",["Calculadora de subredes","Subnet calculator"],["Máscaras, rangos y hosts.","Masks, ranges and hosts."],5]];
+const CONCEPTS=[["DNS","deep",["Sistema de nombres de dominio","Domain name system"]],["BGP","deep",["Enrutamiento entre sistemas autónomos","Routing between autonomous systems"]],["LSB","steg",["Bit menos significativo","Least significant bit"]],["Entropía","pass",["Medida de imprevisibilidad","Measure of unpredictability"]],["Vigenère","crypto",["Cifrado polialfabético","Polyalphabetic cipher"]]];
+const FEAT=["steg-img","aes","pwgen","hash","net","puz"];
+const DISC=[
+[["¿Sabías que el protocolo DNS puede usarse para rastrear tu actividad?","Did you know DNS can be used to track your activity?"],["Cada vez que visitas un sitio, tu dispositivo pregunta a un servidor DNS por su dirección. Si ese servidor registra las consultas, puede reconstruir una lista de los sitios que visitas, aunque el contenido vaya cifrado con HTTPS.","Every time you visit a site, your device asks a DNS server for its address. If that server logs the queries, it can rebuild a list of the sites you visit, even when the content is encrypted with HTTPS."]],
+[["Un hash no es un cifrado","A hash is not encryption"],["Cifrar es reversible con la clave correcta. Un hash es una huella de un solo sentido: no existe un proceso normal para recuperar el original a partir de ella.","Encryption is reversible with the right key. A hash is a one-way fingerprint: there is no normal process to recover the original from it."]],
+[["La esteganografía oculta; el cifrado protege","Steganography hides; encryption protects"],["Ocultar un mensaje en una imagen no lo hace ilegible si alguien lo encuentra. Lo prudente es cifrarlo antes de ocultarlo.","Hiding a message in an image does not make it unreadable if someone finds it. The sensible approach is to encrypt it before hiding it."]]];
+const LEVELS=["Initiate","Analyst","Cryptographer","Architect","Digital Explorer"];
+
+/* ---------- Textos ---------- */
+const UI={
+es:{ph:"Buscar herramientas, conceptos, retos…",phh:"Buscar en CIPHER…",feat:"Herramientas destacadas",prog:"Tu progreso",act:"Últimas actividades",disc:"Digital Discovery",more:"Descubrir más",know:"Conocimiento",lvl:"Nivel",tagline:"Explore the hidden layers of the digital world.",motto:"Explora. Aprende. Descubre.",none:"Sin resultados.",noact:"Aún no has abierto ninguna herramienta. Empieza por una de las destacadas.",tools:"Herramientas",concepts:"Conceptos",soon:"Disponible en la fase",favempty:"Marca una herramienta con la estrella y aparecerá aquí.",lang:"Idioma",rm:"Reducir animaciones",wipe:"Borrar datos locales",wiped:"Datos locales borrados.",set:"Ajustes",fav:"Favorito",opened:"Abriste",ago:"",about:"CIPHER es un laboratorio tecnológico que procesa todo en tu navegador. No usa servidores, rastreadores ni cuentas. Tu progreso y tus preferencias se guardan solo en este dispositivo.",owner:"Propietario del laboratorio: Unknown",status:"Fase 2 de 6: base visual. Las herramientas se implementan a partir de la fase 3; ninguna se simula antes.",menu:"Menú",expl:"Descubrimientos"},
+en:{ph:"Search tools, concepts, challenges…",phh:"Search CIPHER…",feat:"Featured tools",prog:"Your progress",act:"Recent activity",disc:"Digital Discovery",more:"Learn more",know:"Knowledge",lvl:"Level",tagline:"Explore the hidden layers of the digital world.",motto:"Explore. Learn. Discover.",none:"No results.",noact:"You haven’t opened any tool yet. Start with one of the featured ones.",tools:"Tools",concepts:"Concepts",soon:"Available in phase",favempty:"Star a tool and it will show up here.",lang:"Language",rm:"Reduce motion",wipe:"Clear local data",wiped:"Local data cleared.",set:"Settings",fav:"Favorite",opened:"Opened",ago:"",about:"CIPHER is a tech lab that processes everything in your browser. It uses no servers, trackers or accounts. Your progress and preferences are stored only on this device.",owner:"Lab owner: Unknown",status:"Phase 2 of 6: visual base. Tools are implemented from phase 3 on; none is simulated before then.",menu:"Menu",expl:"Discoveries"}};
+
+/* ---------- Estado local ---------- */
+const KEY="cipher.v1";
+let S={lang:"es",fav:[],seen:[],log:[],rm:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L=()=>S.lang==="en"?1:0;
+const t=k=>UI[S.lang][k];
+const $=s=>document.querySelector(s);
+const ic=(n,c="i")=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const tool=id=>TOOLS.find(x=>x[0]===id);
+
+/* ---------- Búsqueda ---------- */
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function search(q){
+  q=norm(q.trim());if(!q)return null;
+  const tl=TOOLS.filter(x=>norm(x[3].join(" ")+" "+x[4].join(" ")).includes(q));
+  const cl=CONCEPTS.filter(x=>norm(x[0]+" "+x[2].join(" ")).includes(q));
+  return{tl,cl};
+}
+function bindSearch(box,id,ph){
+  box.innerHTML=`<div class="field">${ic("search")}<input id="${id}" type="search" autocomplete="off" aria-label="${ph}" placeholder="${ph}">${id==="q1"?"<kbd>Ctrl K</kbd>":""}</div><div class="res" hidden role="listbox"></div>`;
+  const inp=box.querySelector("input"),res=box.querySelector(".res");
+  const draw=()=>{
+    const r=search(inp.value);
+    if(!r){res.hidden=true;return}
+    let h="";
+    if(r.tl.length)h+=`<h4>${t("tools")}</h4>`+r.tl.map(x=>`<a href="#/${x[1]}/${x[0]}" data-t="${x[0]}">${ic(x[2])}${x[3][L()]}</a>`).join("");
+    if(r.cl.length)h+=`<h4>${t("concepts")}</h4>`+r.cl.map(x=>`<a href="#/${x[1]}">${ic("bulb")}${x[0]} <span class="mut">· ${x[2][L()]}</span></a>`).join("");
+    res.innerHTML=h||`<p>${t("none")}</p>`;res.hidden=false;
+  };
+  inp.addEventListener("input",draw);
+  inp.addEventListener("keydown",e=>{
+    if(e.key==="Enter"){const a=res.querySelector("a");if(a)a.click()}
+    if(e.key==="Escape"){inp.value="";res.hidden=true}
+    if(e.key==="ArrowDown"){const a=res.querySelector("a");if(a){e.preventDefault();a.focus()}}
+  });
+  res.addEventListener("click",e=>{const a=e.target.closest("a");if(a){if(a.dataset.t)touch(a.dataset.t);inp.value="";res.hidden=true}});
+  document.addEventListener("click",e=>{if(!box.contains(e.target))res.hidden=true});
+}
+
+/* ---------- Progreso ---------- */
+function touch(id){
+  if(!S.seen.includes(id))S.seen.push(id);
+  S.log.unshift({id,ts:Date.now()});S.log=S.log.slice(0,20);save();
+}
+const pct=()=>Math.round(S.seen.length/TOOLS.length*100);
+function ago(ts){
+  const d=(ts-Date.now())/1000,f=new Intl.RelativeTimeFormat(S.lang,{numeric:"auto"});
+  if(-d<3600)return f.format(Math.round(d/60),"minute");
+  if(-d<86400)return f.format(Math.round(d/3600),"hour");
+  return f.format(Math.round(d/86400),"day");
+}
+
+/* ---------- Tarjetas ---------- */
+function card(x,feat){
+  const on=S.fav.includes(x[0]);
+  return `<article class="card">${ic(x[2],"i ic")}<h3><a href="#/${x[1]}/${x[0]}" data-t="${x[0]}">${x[3][L()]}</a></h3><p>${x[4][L()]}</p>${feat?"":`<span class="badge">${x[5]?t("soon")+" "+x[5]:t("avail")}</span>`}
+  <button class="ib fav" data-f="${x[0]}" aria-pressed="${on}" aria-label="${t("fav")}: ${x[3][L()]}">${ic("star")}</button></article>`;
+}
+
+/* ---------- Páginas ---------- */
+function dash(){
+  const p=pct(),lv=Math.min(4,Math.floor(p/20)),C=2*Math.PI*44;
+  const act=S.log.slice(0,3).map(a=>{const x=tool(a.id);return x?`<li><span>${t("opened")} ${x[3][L()]}</span><time>${ago(a.ts)}</time></li>`:""}).join("");
+  const d=DISC[new Date().getDate()%DISC.length];
+  return `<section class="hero">
+  <svg class="net" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#7c3aed" stroke-opacity=".35"><path d="M0 40 160 120 120 260 0 220ZM160 120 340 60 300 200 120 260ZM340 60 520 140 300 200ZM520 140 700 50 800 160 640 280ZM700 50 800 0V160ZM520 140 640 280 420 290 300 200Z"/><g fill="#a78bfa" stroke="none"><circle cx="160" cy="120" r="3"/><circle cx="340" cy="60" r="3"/><circle cx="520" cy="140" r="3"/><circle cx="700" cy="50" r="3"/><circle cx="300" cy="200" r="3"/><circle cx="640" cy="280" r="3"/></g></svg>
+  ${ic("logo","logo")}
+  <h1>CIPHER</h1><div class="sub">Digital Intelligence Lab</div>
+  <p class="tag">${t("tagline")}</p><div class="sb" id="heroSb"></div></section>
+  <h2>${ic("tri")}${t("feat")}</h2><div class="grid">${FEAT.map(id=>card(tool(id),true)).join("")}</div>
+  <div class="cols" style="margin-top:28px">
+   <section class="panel"><h3>${ic("tri")}${t("prog")}</h3><div class="ring"><svg viewBox="0 0 104 104" role="img" aria-label="${p}%"><circle cx="52" cy="52" r="44" fill="none" stroke="#2a1f4d" stroke-width="8"/><circle cx="52" cy="52" r="44" fill="none" stroke="#a855f7" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/><text x="52" y="52">${p}%</text></svg>
+   <div><b>${t("lvl")} ${lv+1}</b><div class="mut">${LEVELS[lv]}</div><div class="bar"><i style="width:${p}%"></i></div><div class="mut" style="margin-top:6px;font-size:13px">${t("know")}: ${S.seen.length}/${TOOLS.length}</div><div class="mut" style="font-size:13px">${X("Retos","Challenges")}: ${(S.done||[]).length}/${PZ.length}</div></div></div></section>
+   <section class="panel"><h3>${ic("tri")}${t("act")}</h3>${act?`<ul class="log">${act}</ul>`:`<p class="empty">${t("noact")}</p>`}</section>
+   <section class="panel"><h3>${ic("bulb")}${t("disc")}</h3><b>${d[0][L()]}</b><details class="disc"><summary>${t("more")}</summary><p>${d[1][L()]}</p></details></section></div>`;
+}
+function section(id){
+  const tid=location.hash.split("/")[2],p=TP[tid],tt=tool(tid);
+  if(p&&tt&&tt[1]===id)return `<div class="page"><a class="btn" href="#/${id}">← ${SECS[id][L()]}</a><h1 style="margin-top:14px">${tt[3][L()]}</h1><p class="lead">${p.d()}</p><div id="tp" class="panel" style="margin-top:16px;max-width:760px">${S.lang==="en"&&p.hEn?p.hEn():p.h()}</div></div>`;
+  const list=TOOLS.filter(x=>x[1]===id);
+  return `<div class="page"><h1>${SECS[id][L()]}</h1><p class="lead">${SD[id][L()]}</p><div class="grid" style="margin-top:18px">${list.map(x=>card(x)).join("")}</div><p class="note">${t("status")}</p></div>`;
+}
+function favs(){
+  const list=S.fav.map(tool).filter(Boolean);
+  return `<div class="page"><h1>${SECS.favs[L()]}</h1>${list.length?`<div class="grid" style="margin-top:18px">${list.map(x=>card(x)).join("")}</div>`:`<p class="empty" style="margin-top:12px">${t("favempty")}</p>`}</div>`;
+}
+function settingsControls(){
+  return `<h3>${t("set")}</h3><div class="mut" style="margin-bottom:6px">${t("lang")}</div>
+  <div class="seg" role="group" aria-label="${t("lang")}"><button data-l="es" aria-pressed="${S.lang==="es"}">Español</button><button data-l="en" aria-pressed="${S.lang==="en"}">English</button></div>
+  <label class="row">${t("rm")}<input type="checkbox" id="rm" ${S.rm?"checked":""}></label>
+  <button class="btn" id="wipe">${t("wipe")}</button>`;
+}
+function settings(){return `<div class="page"><h1>${SECS.settings[L()]}</h1><div class="panel" style="max-width:380px;margin-top:16px">${settingsControls()}</div></div>`}
+function priv(){const L2=(a,b)=>`<li>${X(a,b)}</li>`;
+return `<div class="page art"><h1>${SECS.priv[L()]}</h1><p class="lead">${X("CIPHER está pensado para que no tengas que confiar en nadie: las herramientas trabajan en tu dispositivo.","CIPHER is built so you do not have to trust anyone: the tools work on your device.")}</p>
+<h3>${X("Qué ocurre en tu navegador","What happens in your browser")}</h3><ul>${L2("Imágenes, archivos, contraseñas, mensajes y claves se procesan localmente y no se envían a ningún servidor.","Images, files, passwords, messages and keys are processed locally and never sent to any server.")}${L2("Las herramientas no hacen peticiones de red; no hay analítica, rastreadores, cookies, cuentas ni claves secretas en el código.","The tools make no network requests; there is no analytics, no trackers, no cookies, no accounts and no secret keys in the code.")}${L2("Fuentes del sistema: no se cargan fuentes ni recursos de terceros.","System fonts: no third-party fonts or resources are loaded.")}</ul>
+<h3>${X("Qué se guarda en este dispositivo","What is stored on this device")}</h3><ul>${L2("En el almacenamiento local del navegador: idioma, preferencia de animaciones, favoritos, herramientas abiertas, actividad reciente y retos completados.","In the browser’s local storage: language, motion preference, favorites, opened tools, recent activity and completed challenges.")}${L2("Nunca se guardan contraseñas, mensajes, archivos ni claves. Puedes borrarlo todo en Configuración.","Passwords, messages, files and keys are never stored. You can erase everything in Settings.")}</ul>
+<h3>${X("Límites que conviene conocer","Limits worth knowing")}</h3><ul>${L2("La página se descarga desde el servicio que la aloja, que puede registrar esa visita; guardada como archivo, funciona sin conexión.","The page is downloaded from the service hosting it, which may log that visit; saved as a file, it works offline.")}${L2("El portapapeles solo se usa cuando pulsas Copiar.","The clipboard is only used when you press Copy.")}${L2("CIPHER es educativo y no ha sido auditado: para proteger información crítica usa software de cifrado auditado.","CIPHER is educational and has not been audited: to protect critical information use audited encryption software.")}${L2("La esteganografía no es indetectable y los cifrados clásicos no protegen nada real.","Steganography is not undetectable and classic ciphers protect nothing real.")}</ul></div>`}
+function about(){
+  return `<div class="page"><svg style="width:72px;height:72px" aria-hidden="true"><use href="#logo"/></svg><h1>CIPHER</h1><p class="lead">Digital Intelligence Lab</p><p class="lead">${t("about")}</p><p class="mut">${t("owner")}</p><p><a class="btn" href="#/priv">${SECS.priv[L()]}</a></p></div>`;
+}
+
+/* ---------- Router y render ---------- */
+function route(){
+  const id=(location.hash.replace(/^#\/?/,"")||"dash").split("/")[0];
+  return SECS[id]?id:"dash";
+}
+function render(){applyLang();
+  const id=route();
+  document.documentElement.lang=S.lang;
+  document.documentElement.classList.toggle("rm",S.rm);
+  $("#nav").innerHTML=NAV.map(([k,i],n)=>`${k==="settings"?"<hr>":""}<a href="#/${k}" ${k===id?'aria-current="page"':""}>${ic(i)}${SECS[k][L()]}</a>`).join("");
+  $("#motto").innerHTML=t("motto")+`<br><a href="#/priv" style="text-decoration:underline;font-size:12px">${SECS.priv[L()]}</a>`;
+  $("#menubtn").setAttribute("aria-label",t("menu"));
+  $("#gearbtn").setAttribute("aria-label",t("set"));
+  const m=$("#main");
+  m.innerHTML=id==="dash"?dash():id==="favs"?favs():id==="settings"?settings():id==="about"?about():id==="priv"?priv():section(id);
+  bindTool();document.title=(id==="dash"?"":SECS[id][L()]+" · ")+"CIPHER — Digital Intelligence Lab";
+  $("#topsb").style.visibility=id==="dash"?"hidden":"visible";
+  $("#topsb").style.pointerEvents=id==="dash"?"none":"auto";
+  bindSearch($("#topsb"),"q1",t("ph"));
+  if(id==="dash")bindSearch($("#heroSb"),"q2",t("phh"));
+  $("#pop").innerHTML=settingsControls();
+}
+function closeMenu(){$("#side").classList.remove("open");$("#scrim").classList.remove("on");$("#menubtn").setAttribute("aria-expanded","false")}
+window.addEventListener("hashchange",()=>{closeMenu();render();window.scrollTo(0,0);$("#main").focus({preventScroll:true})});
+
+/* ---------- Herramientas (fase 3) ---------- */
+const X=(a,b)=>S.lang==="en"?b:a;
+TOOLS.forEach(r=>{if(["steg-img","steg-meta","aes","hash","enc","pwgen","net","puz","web","privacy","lib","uuid","json","subnet","classic","pwstr","rsa"].includes(r[0]))r[5]=0});
+UI.es.avail="Disponible";UI.en.avail="Available";
+UI.es.status="Fase 3 de 6: las herramientas marcadas como disponibles funcionan de verdad. El resto se implementa en las fases indicadas; ninguna se simula antes.";
+UI.en.status="Phase 3 of 6: tools marked as available really work. The rest arrive in the phases shown; none is simulated before then.";
+const enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
+const hx=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("");
+const toB64=u=>{let s="";new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const fromB64=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+const el=id=>document.getElementById(id);
+const cp=(s,b)=>navigator.clipboard.writeText(s).then(()=>{const o=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=o,1200)}).catch(()=>{});
+const msg=(id,m,ok)=>{const e=el(id);e.textContent=m;e.style.color=ok?"var(--ok)":"#f87171"};
+const TP={};
+function bindTool(){const p=TP[location.hash.split("/")[2]];if(p&&el("tp"))p.i()}
+
+TP.hash={d:()=>X("Un hash es una huella de un solo sentido: no es un cifrado y no existe un proceso normal para «descifrarlo».","A hash is a one-way fingerprint: it is not encryption and there is no normal process to “decrypt” it."),
+h:()=>`<label class="lb" for="ht">${X("Texto","Text")}</label><textarea id="ht" rows="3"></textarea><label class="lb" for="hf">${X("o un archivo","or a file")}</label><input type="file" id="hf"><div id="ho" class="mt"></div><label class="lb" for="hc">${X("Comparar con un hash","Compare with a hash")}</label><input type="text" id="hc" autocomplete="off"><p id="hm" role="status"></p>`,
+i(){let cur={};
+const cmp=()=>{const v=el("hc").value.trim().toLowerCase();if(!v)return msg("hm","",1);const k=Object.keys(cur).find(a=>cur[a]===v);k?msg("hm",X("Coincide con ","Matches ")+k,1):msg("hm",X("No coincide con ningún hash calculado.","Matches none of the computed hashes."),0)};
+const run=async d=>{cur={};let h="";for(const a of["SHA-256","SHA-384","SHA-512"]){cur[a]=hx(await crypto.subtle.digest(a,d));h+=`<div class="mut">${a}</div><code class="out">${cur[a]}</code>`}el("ho").innerHTML=h;cmp()};
+el("ht").oninput=e=>run(enc.encode(e.target.value));
+el("hf").onchange=async e=>{const f=e.target.files[0];if(f)run(await f.arrayBuffer())};
+el("hc").oninput=cmp}};
+
+TP.enc={d:()=>X("Codificar no es cifrar: cualquiera puede revertirlo sin clave.","Encoding is not encryption: anyone can reverse it without a key."),
+h:()=>`<textarea id="et" rows="4" aria-label="${X("Texto","Text")}"></textarea><div class="row2"><select id="em" aria-label="Formato"><option>Base64</option><option>Hex</option><option>${X("Binario","Binary")}</option><option>URL</option><option>Unicode</option></select><button class="btn p" id="ee">${X("Codificar","Encode")}</button><button class="btn" id="ed">${X("Decodificar","Decode")}</button></div><code class="out mt" id="eo"></code><p id="em2" role="status"></p><button class="btn" id="ec">${X("Copiar","Copy")}</button>`,
+i(){const by=a=>dec.decode(Uint8Array.from(a)),pr=(s,re,b)=>s.trim().split(/\s+/).map(v=>{if(!re.test(v))throw 0;return parseInt(v,b)});
+const go=d=>{const s=el("et").value,m=el("em").selectedIndex;try{let r;
+if(!d){const u=enc.encode(s);r=[toB64(u),[...u].map(v=>v.toString(16).padStart(2,"0")).join(" "),[...u].map(v=>v.toString(2).padStart(8,"0")).join(" "),encodeURIComponent(s),[...s].map(c=>c.codePointAt(0)>126?"\\u{"+c.codePointAt(0).toString(16)+"}":c).join("")][m]}
+else r=[()=>dec.decode(fromB64(s)),()=>by(pr(s,/^[0-9a-f]{2}$/i,16)),()=>by(pr(s,/^[01]{8}$/,2)),()=>decodeURIComponent(s),()=>s.replace(/\\u\{([0-9a-f]+)\}|\\u([0-9a-f]{4})/gi,(_,a,b)=>String.fromCodePoint(parseInt(a||b,16)))][m]();
+el("eo").textContent=r;msg("em2","",1)}catch(e){msg("em2",X("La entrada no es válida para este formato.","The input is not valid for this format."),0)}};
+el("ee").onclick=()=>go(0);el("ed").onclick=()=>go(1);el("ec").onclick=e=>cp(el("eo").textContent,e.target)}};
+
+TP.pwgen={d:()=>X("Usa la aleatoriedad criptográfica del navegador. Nada se guarda ni se envía.","Uses the browser’s cryptographic randomness. Nothing is stored or sent."),
+h:()=>`<label class="lb" for="plen">${X("Longitud","Length")}: <b id="pv">20</b></label><input type="range" id="plen" min="8" max="64" value="20"><div class="row2">${[["u","A–Z"],["l","a–z"],["n","0–9"],["s","!@#"],["a",X("Sin ambiguos","No ambiguous")]].map(([k,n])=>`<label><input type="checkbox" id="c_${k}" ${k=="a"?"":"checked"}> ${n}</label>`).join("")}</div><label class="lb" for="pcnt">${X("Cantidad","Count")}</label><input type="number" id="pcnt" min="1" max="10" value="3"><div class="row2"><button class="btn p" id="pg">${X("Generar","Generate")}</button></div><div id="po" class="mt"></div>`,
+i(){const rnd=n=>{const m=Math.floor(2**32/n)*n;let v;do{v=crypto.getRandomValues(new Uint32Array(1))[0]}while(v>=m);return v%n};
+const P={u:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",l:"abcdefghijklmnopqrstuvwxyz",n:"0123456789",s:"!@#$%^&*()-_=+[]{};:,.?"};
+el("plen").oninput=e=>el("pv").textContent=e.target.value;
+el("pg").onclick=()=>{const f=s=>el("c_a").checked?s.replace(/[O0Il1|]/g,""):s,sets=Object.keys(P).filter(k=>el("c_"+k).checked).map(k=>f(P[k])),n=+el("plen").value;
+if(!sets.length)return el("po").innerHTML=`<p class="err">${X("Elige al menos un tipo de carácter.","Choose at least one character type.")}</p>`;
+const all=sets.join(""),bits=Math.round(n*Math.log2(all.length)),c=Math.min(10,Math.max(1,+el("pcnt").value||1));let h="";
+for(let i=0;i<c;i++){let p;do{p=Array.from({length:n},()=>all[rnd(all.length)]).join("")}while(!sets.every(s=>[...p].some(ch=>s.includes(ch))));h+=`<div class="line"><code class="out">${p.replace(/&/g,"&amp;")}</code><button class="btn" data-cp>${X("Copiar","Copy")}</button></div>`}
+el("po").innerHTML=h+`<p class="mut">≈ ${bits} ${X("bits de entropía","bits of entropy")}</p>`};
+el("po").onclick=e=>{const b=e.target.closest("[data-cp]");if(b)cp(b.previousElementSibling.textContent,b)}}};
+
+TP.aes={d:()=>X("AES-256-GCM con clave derivada de tu frase (PBKDF2, 250 000 iteraciones). Todo ocurre en tu navegador.","AES-256-GCM with a key derived from your passphrase (PBKDF2, 250,000 iterations). Everything happens in your browser."),
+h:()=>`<label class="lb" for="ak">${X("Frase de contraseña","Passphrase")}</label><input type="password" id="ak" autocomplete="off"><label class="lb" for="at">${X("Texto, o paquete cifrado en Base64 para descifrar","Text, or Base64 encrypted package to decrypt")}</label><textarea id="at" rows="5"></textarea><div class="row2"><button class="btn p" id="ae">${X("Cifrar","Encrypt")}</button><button class="btn" id="ad">${X("Descifrar","Decrypt")}</button></div><label class="lb" for="af">${X("Archivo (hasta 20 MB; el cifrado se guarda como .cipher.txt en Base64)","File (up to 20 MB; the encrypted output is saved as Base64 .cipher.txt)")}</label><input type="file" id="af"><div class="row2"><button class="btn" id="afe">${X("Cifrar archivo","Encrypt file")}</button><button class="btn" id="afd">${X("Descifrar archivo","Decrypt file")}</button><button class="btn" id="agk">${X("Generar clave aleatoria","Generate random key")}</button></div><a class="btn mt" id="adl" hidden></a><code class="out mt" id="ao"></code><p id="am" role="status"></p><button class="btn" id="ac">${X("Copiar","Copy")}</button><p class="note">${X("En cada cifrado se generan una sal y un IV aleatorios que viajan dentro del resultado. Si olvidas la frase, el texto no se puede recuperar.","A random salt and IV are generated for every encryption and travel inside the result. If you forget the passphrase, the text cannot be recovered.")}</p>`,
+i(){const key=async(p,s)=>crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:250000,hash:"SHA-256"},await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+const need=()=>el("ak").value?1:(msg("am",X("Introduce una frase de contraseña.","Enter a passphrase."),0),0);
+el("ae").onclick=async()=>{if(!need())return;try{const s=crypto.getRandomValues(new Uint8Array(16)),v=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:v},await key(el("ak").value,s),enc.encode(el("at").value))),o=new Uint8Array(28+c.length);o.set(s);o.set(v,16);o.set(c,28);el("ao").textContent=toB64(o);msg("am",X("Cifrado correctamente.","Encrypted."),1)}catch(e){msg("am",X("No se pudo cifrar.","Encryption failed."),0)}};
+el("ad").onclick=async()=>{if(!need())return;try{const b=fromB64(el("at").value);if(b.length<44)throw 0;el("ao").textContent=dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},await key(el("ak").value,b.slice(0,16)),b.slice(28)));msg("am",X("Descifrado correctamente.","Decrypted."),1)}catch(e){msg("am",X("Frase incorrecta o datos dañados.","Wrong passphrase or corrupted data."),0)}};
+const fl=async en=>{if(!need())return;const f=el("af").files[0];if(!f)return msg("am",X("Selecciona un archivo.","Select a file."),0);if(f.size>20e6)return msg("am",X("Máximo 20 MB.","20 MB maximum."),0);
+try{let b=new Uint8Array(await f.arrayBuffer());let o,n;if(!en&&/\.cipher\.txt$/i.test(f.name))b=fromB64(dec.decode(b));
+if(en){const s=crypto.getRandomValues(new Uint8Array(16)),v=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:v},await key(el("ak").value,s),b));o=new Uint8Array(28+c.length);o.set(s);o.set(v,16);o.set(c,28);n=f.name+".cipher.txt"}
+else{if(b.length<44)throw 0;o=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},await key(el("ak").value,b.slice(0,16)),b.slice(28)));n=f.name.replace(/\.cipher(\.txt)?$/i,"")||"decrypted"}
+const a=el("adl"),bl=new Blob([en?toB64(o):o]);a.href=URL.createObjectURL(bl);a.download=n;a.hidden=false;a.onclick=e=>{if(window.claude){e.preventDefault();saveBlob(bl,n,"am")}};a.textContent=X("Descargar ","Download ")+n;msg("am",X("Listo.","Done."),1)}catch(e){msg("am",en?X("No se pudo cifrar.","Encryption failed."):X("Frase incorrecta o archivo dañado.","Wrong passphrase or corrupted file."),0)}};
+el("afe").onclick=()=>fl(1);el("afd").onclick=()=>fl(0);
+el("agk").onclick=()=>{const k=el("ak");k.type="text";k.value=toB64(crypto.getRandomValues(new Uint8Array(24))).replace(/\+/g,"-").replace(/\//g,"_");msg("am",X("Clave aleatoria de 192 bits generada. Guárdala: sin ella no podrás descifrar.","192-bit random key generated. Save it: without it you cannot decrypt."),1)};
+el("ac").onclick=e=>cp(el("ao").textContent,e.target)}};
+
+const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(i,0,0);URL.revokeObjectURL(u);ok([c,g])};i.onerror=()=>no();i.src=u});
+const opaque=d=>{for(let i=3;i<d.length;i+=4)if(d[i]!==255)return 0;return 1};
+const put=(d,b)=>{let k=0;for(const v of b)for(let j=7;j>=0;j--,k++){const p=(k/3|0)*4+k%3;d[p]=d[p]&254|(v>>j&1)}};
+const get=(d,n,off)=>{const o=new Uint8Array(n);for(let k=0;k<n*8;k++){const q=k+off*8,p=(q/3|0)*4+q%3;o[k>>3]=o[k>>3]<<1|(d[p]&1)}return o};
+const capOf=c=>Math.floor(c.width*c.height*3/8)-6;
+TP["steg-img"]={d:()=>X("Oculta texto en los bits menos significativos (LSB) de una imagen y recupéralo después. Todo se procesa en tu navegador.","Hide text in an image’s least significant bits (LSB) and recover it later. Everything is processed in your browser."),
+h:()=>`<h3>${X("Ocultar","Hide")}</h3><input type="file" id="sf" accept="image/*" aria-label="${X("Imagen","Image")}"><p class="mut" id="si"></p><textarea id="sm" rows="3" aria-label="${X("Mensaje","Message")}" placeholder="${X("Mensaje a ocultar","Message to hide")}"></textarea><div class="row2"><button class="btn p" id="sgo">${X("Ocultar mensaje","Hide message")}</button><a class="btn" id="sdl" hidden>${X("Descargar PNG","Download PNG")}</a></div><p id="sx" role="status"></p><div class="two" id="sp"></div><h3 style="margin-top:26px">${X("Extraer","Extract")}</h3><input type="file" id="xf" accept="image/png,image/bmp,image/webp" aria-label="${X("Imagen con mensaje","Image with message")}"><div class="row2"><button class="btn p" id="xgo">${X("Extraer mensaje","Extract message")}</button><button class="btn" id="xc">${X("Copiar","Copy")}</button></div><p id="xm" role="status"></p><code class="out" id="xo"></code><p class="note">${X("Ocultar no es cifrar: si alguien encuentra el mensaje, podrá leerlo; cífralo antes con AES. Funciona con PNG, BMP y WebP sin pérdida; el resultado siempre es PNG. JPEG o cualquier recompresión (muchas apps de mensajería) destruye el mensaje. No es indetectable: el análisis estadístico puede revelar modificaciones. Las imágenes con transparencia no son compatibles.","Hiding is not encrypting: if someone finds the message they can read it, so encrypt it with AES first. Works with lossless PNG, BMP and WebP; the output is always PNG. JPEG or any recompression (many messaging apps) destroys the message. It is not undetectable: statistical analysis can reveal modifications. Images with transparency are not supported.")}</p>`,
+i(){const bad=()=>X("No se pudo abrir la imagen.","Could not open the image.");
+el("sf").onchange=async()=>{const f=el("sf").files[0];if(!f)return;try{const[c]=await loadImg(f);el("si").textContent=`${f.name} · ${(f.size/1024).toFixed(1)} KB · ${c.width}×${c.height} · ${X("capacidad","capacity")} ≈ ${Math.max(0,capOf(c))} B`}catch(e){el("si").textContent=bad()}};
+el("sgo").onclick=async()=>{const f=el("sf").files[0],m=enc.encode(el("sm").value);
+if(!f)return msg("sx",X("Selecciona una imagen.","Select an image."),0);
+if(!m.length)return msg("sx",X("Escribe un mensaje.","Write a message."),0);
+try{const[c,g]=await loadImg(f),id=g.getImageData(0,0,c.width,c.height),cap=capOf(c);
+if(!opaque(id.data))return msg("sx",X("La imagen tiene transparencia; usa una imagen opaca.","The image has transparency; use an opaque image."),0);
+if(m.length>cap)return msg("sx",X(`El mensaje (${m.length} B) supera la capacidad (${Math.max(0,cap)} B).`,`The message (${m.length} B) exceeds the capacity (${Math.max(0,cap)} B).`),0);
+const all=new Uint8Array(6+m.length);all.set([0xC1,0xF3,m.length>>>24,m.length>>16&255,m.length>>8&255,m.length&255]);all.set(m,6);put(id.data,all);
+const o=document.createElement("canvas");o.width=c.width;o.height=c.height;o.getContext("2d").putImageData(id,0,0);
+el("sp").replaceChildren(c,o);c.setAttribute("aria-label",X("Original","Original"));o.setAttribute("aria-label",X("Modificada","Modified"));
+o.toBlob(b=>{const a=el("sdl");a.href=URL.createObjectURL(b);a.download="cipher-stego.png";a.hidden=false;a.onclick=e=>{if(window.claude){e.preventDefault();saveBlob(b,"cipher-stego.png","sx")}}});
+msg("sx",X(`Mensaje ocultado (${m.length} de ${cap} B). Izquierda: original. Derecha: modificada.`,`Message hidden (${m.length} of ${cap} B). Left: original. Right: modified.`),1)}catch(e){msg("sx",bad(),0)}};
+el("xgo").onclick=async()=>{const f=el("xf").files[0];if(!f)return msg("xm",X("Selecciona una imagen.","Select an image."),0);
+try{const[c,g]=await loadImg(f),d=g.getImageData(0,0,c.width,c.height).data,h=get(d,6,0),n=((h[2]<<24)>>>0)+(h[3]<<16)+(h[4]<<8)+h[5];
+if(h[0]!==0xC1||h[1]!==0xF3||n<1||n>capOf(c))return msg("xm",X("No se encontró un mensaje de CIPHER en esta imagen.","No CIPHER message found in this image."),0);
+el("xo").textContent=dec.decode(get(d,n,6));msg("xm",X("Mensaje extraído.","Message extracted."),1)}catch(e){msg("xm",X("No se pudo leer un mensaje válido en esta imagen.","Could not read a valid message from this image."),0)}};
+el("xc").onclick=e=>cp(el("xo").textContent,e.target)}};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+TP["steg-meta"]={d:()=>X("Examina el formato, las dimensiones y los datos EXIF de una imagen. El archivo no sale de tu dispositivo.","Inspect an image’s format, dimensions and EXIF data. The file never leaves your device."),
+h:()=>`<input type="file" id="mf" accept="image/*" aria-label="${X("Imagen","Image")}"><div id="mo" class="mt"></div><p class="note">${X("El EXIF solo se lee en JPEG. Los metadatos pueden revelar tu cámara, la fecha e incluso tu ubicación; comprueba esta herramienta antes de compartir fotos. Los campos pueden estar ausentes o haber sido editados.","EXIF is only read from JPEG. Metadata can reveal your camera, the date and even your location; check it before sharing photos. Fields may be missing or edited.")}</p>`,
+i(){el("mf").onchange=async()=>{const f=el("mf").files[0];if(!f)return;const buf=await f.arrayBuffer(),v=new DataView(buf),R=[],sig=hx(buf.slice(0,4));
+const fmt=v.getUint16(0)===0xFFD8?"JPEG":sig==="89504e47"?"PNG":sig==="47494638"?"GIF":sig==="52494646"&&hx(buf.slice(8,12))==="57454250"?"WebP":v.getUint16(0)===0x424D?"BMP":(f.type||"?");
+R.push([X("Archivo","File"),f.name],[X("Formato","Format"),fmt],[X("Tamaño","Size"),f.size.toLocaleString(S.lang)+" B"],[X("Modificado (sistema)","Modified (system)"),new Date(f.lastModified).toLocaleString(S.lang)]);
+try{const[c]=await loadImg(f);R.push([X("Dimensiones","Dimensions"),c.width+" × "+c.height])}catch(e){}
+if(fmt==="JPEG")try{let p=2,ex=0;while(p+10<v.byteLength){const m=v.getUint16(p),l=v.getUint16(p+2);if(m===0xFFDA||m<0xFF00)break;if(m===0xFFE1&&v.getUint32(p+4)===0x45786966){ex=p+10;break}p+=2+l}
+if(!ex)R.push(["EXIF",X("No hay datos EXIF.","No EXIF data.")]);else{let gps=0;
+const le=v.getUint16(ex)===0x4949,u16=o=>v.getUint16(o,le),u32=o=>v.getUint32(o,le),T={271:X("Fabricante","Make"),272:X("Modelo de cámara","Camera model"),274:X("Orientación","Orientation"),305:"Software",306:X("Fecha (EXIF)","Date (EXIF)"),36867:X("Fecha de captura","Capture date"),33434:X("Exposición (s)","Exposure (s)"),33437:X("Apertura f/","Aperture f/"),34855:"ISO",37386:X("Focal (mm)","Focal length (mm)")};
+const ifd=(o,g)=>{const n=u16(o);for(let i=0;i<n;i++){const e=o+2+i*12,tag=u16(e),ty=u16(e+2),c=u32(e+4);
+if(tag===34665&&!g)ifd(ex+u32(e+8),1);else if(tag===34853)gps=1;else if(T[tag]){let val;
+if(ty===2){const q=ex+(c>4?u32(e+8):e+8-ex);let s="";for(let k=0;k<c-1;k++)s+=String.fromCharCode(v.getUint8(q+k));val=s.trim()}
+else if(ty===3)val=u16(e+8);else if(ty===5){const q=ex+u32(e+8),a=u32(q),b=u32(q+4);val=tag===33434?a+"/"+b:(a/b).toFixed(1)}else continue;R.push([T[tag],val])}}};
+ifd(ex+u32(ex+4),0);
+if(R.length<6&&!gps)R.push(["EXIF",X("Sin campos relevantes.","No relevant fields.")]);
+R.push(["GPS",gps?X("Sí: la foto incluye ubicación (no se muestra).","Yes: the photo includes location (not shown)."):X("No incluye.","None.")])}}catch(e){R.push(["EXIF",X("No se pudo leer el EXIF (archivo dañado o incompleto).","Could not read EXIF (damaged or incomplete file).")])}
+el("mo").innerHTML=R.map(r=>`<div class="line"><span class="mut" style="min-width:150px">${esc(r[0])}</span><code class="out">${esc(r[1])}</code></div>`).join("")}}};
+
+const SPN=()=>S.lang==="en"?'<p class="note">This content is currently only available in Spanish.</p>':"";
+TP.net={d:()=>X("Cómo se conectan las redes y qué ocurre cuando abres una página.","How networks connect and what happens when you open a page."),
+h:()=>`<div class="art">${SPN()}
+<h3>Una red de redes</h3><p>Internet no es una entidad única: es la interconexión de decenas de miles de redes independientes (operadores, universidades, empresas, nubes). Cada una es un <b>sistema autónomo (AS)</b> con su propia política de tráfico. Ninguna gobierna el conjunto; funciona porque todas acuerdan hablar los mismos protocolos.</p>
+<svg viewBox="0 0 700 90" role="img" aria-label="Recorrido: navegador, DNS, proveedor, redes BGP, CDN o servidor" style="width:100%;max-width:700px;fill:none;stroke:var(--v2);stroke-width:1.5">${["Navegador","DNS","Proveedor","Redes (BGP)","CDN / servidor"].map((s,i)=>`<rect x="${i*140}" y="25" width="120" height="40" rx="8"/><text x="${i*140+60}" y="50" text-anchor="middle" fill="var(--tx)" stroke="none" font-size="13">${s}</text>${i<4?`<path d="M${i*140+120} 45h20"/>`:""}`).join("")}</svg>
+<h3>Direcciones IP</h3><p>Cada dispositivo necesita una dirección para recibir datos. <b>IPv4</b> usa 32 bits (unos 4300 millones de direcciones, insuficientes hoy); <b>IPv6</b> usa 128 bits. Para compensar la escasez de IPv4, el <b>NAT</b> permite que muchos dispositivos de una red local compartan una única dirección pública: tu router traduce las conexiones de entrada y de salida.</p>
+<h3>DNS: nombres a direcciones</h3><p>Los humanos usamos nombres; las máquinas, direcciones. El DNS es una base de datos jerárquica y distribuida: la raíz (13 identidades de servidores raíz, replicadas en cientos de ubicaciones), los dominios de primer nivel (.com, .es) y los servidores autoritativos de cada dominio. Normalmente tu <b>resolvedor</b> (el de tu proveedor o uno público) hace las consultas por ti y guarda las respuestas en caché. Ese resolvedor puede ver qué dominios consultas, aunque el contenido de las páginas vaya cifrado; DoH y DoT cifran la consulta en tránsito, pero el resolvedor sigue viéndola.</p>
+<h3>TCP, UDP y puertos</h3><p><b>TCP</b> establece una conexión y garantiza que los datos lleguen completos y en orden (retransmite lo perdido). <b>UDP</b> envía paquetes sin conexión ni garantías, pero con menos latencia: lo usan el DNS, las llamadas de vídeo y QUIC, sobre el que funciona HTTP/3. Los <b>puertos</b> (0–65535) distinguen qué servicio recibe los datos en una misma dirección; por convención, 443 es HTTPS y 53 es DNS.</p>
+<h3>Enrutamiento y BGP</h3><p>Dentro de un AS se usan protocolos internos; entre AS se usa <b>BGP</b>, con el que cada red anuncia qué bloques de direcciones alcanza. La elección de ruta depende de acuerdos comerciales y política, no solo de la distancia más corta. BGP se basa en gran medida en la confianza: un anuncio erróneo puede desviar tráfico. Está documentado el caso de febrero de 2008, cuando un operador de Pakistán anunció por error rutas de YouTube y dejó el servicio inaccesible para buena parte del mundo durante un tiempo.</p>
+<h3>CDN y centros de datos</h3><p>Los servidores viven en <b>centros de datos</b>. Una <b>CDN</b> guarda copias del contenido en muchos puntos cercanos a los usuarios y, con direccionamiento <i>anycast</i>, dirige cada petición al nodo más próximo. Así se reduce la latencia y se absorbe la carga.</p>
+<h3>Qué ocurre al abrir una página</h3><ol><li>El navegador analiza la URL y busca en su caché.</li><li>Consulta al DNS para obtener la IP del dominio.</li><li>Abre una conexión TCP (o QUIC sobre UDP) con el servidor, atravesando varias redes.</li><li>Negocia TLS: verifica el certificado del servidor y acuerda claves de sesión.</li><li>Envía la petición HTTP ya cifrada.</li><li>Recibe el HTML y pide los recursos que referencia (CSS, JS, imágenes), a menudo a una CDN.</li><li>Construye el DOM, aplica estilos, ejecuta JavaScript y dibuja la página.</li></ol>
+<p class="note">Ponlo a prueba: el reto <a href="#/puzzles/puz">«Frontera»</a> usa direccionamiento IP real.</p></div>`,i(){}};
+
+const PZ=[
+{n:"Capas",lv:"Initiate",i:"Un mensaje llegó sin remitente. Parece ruido, pero tiene estructura.",o:"Recupera el texto original y escribe la palabra que se te pide en él.",d:"624745676347467359574a795953426c63794230636d6c68626d64316247383d",h:["Solo aparecen los caracteres 0-9 y a-f.","Es hexadecimal: cada pareja de caracteres es un byte. Conviértelo a texto (puedes usar Codificadores).","El resultado aún no se lee y termina en «=», rasgo típico de Base64. Aplica otra capa."],e:"Había dos capas: Base64 dentro de hexadecimal. Ninguna cifra nada; cualquiera puede revertirlas sin clave. Reconocer el alfabeto y el relleno «=» es la clave.",a:"e2c97a8b9893fb2a3fd335beb401e2636cf2b1940d6c60195c576bf9338c49f7"},
+{n:"Desplazamiento",lv:"Analyst",i:"Interceptas una nota breve. Las palabras conservan su longitud.",o:"Descífrala y escribe la última palabra.",d:"sh jshcl mpuhs lz ovypgvual",h:["Solo cambian las letras; los espacios se mantienen.","Cada letra parece desplazada la misma cantidad en el alfabeto.","Una palabra de dos letras al principio suele ser «la», «el» o «de». ¿Qué desplazamiento convierte «sh» en «la»?"],e:"Era un cifrado César (desplazamiento 7). Con tan pocas combinaciones (25), se rompe por fuerza bruta o por análisis de frecuencias y palabras cortas.",a:"031765cead658965ae9c82eaa12ef31de98c14feb27018d262fd986340032cff"},
+{n:"Clave del laboratorio",lv:"Cryptographer",i:"Este texto resiste el análisis de frecuencias: una misma letra cambia según su posición.",o:"Descífralo y escribe la palabra clave que menciona al final.",d:"fmhjmwti ts qvpapqi gczp vfkgvty pr riahfic kahzv cjxzqf",h:["Es polialfabético: se usan varios alfabetos de desplazamiento en rotación.","Es Vigenère. La clave es una palabra que se repite; piensa en el nombre de este laboratorio.","Con la clave correcta, la primera palabra del texto en claro es «descifra»."],e:"Vigenère con la clave «cipher». Resistió siglos porque aplana las frecuencias, pero la clave repetida permite romperlo (método Kasiski). Hoy es solo educativo.",a:"013c62be51a186d3f675be67514c24ed53b30fdb13dc4643b54cc2e9db898fa9"},
+{n:"Frontera",lv:"Architect",i:"Un host tiene la dirección 172.16.45.200/21 y necesitas saber hasta dónde llega su red.",o:"Escribe la dirección de broadcast de su red.",d:"172.16.45.200/21",h:["/21 significa que los 21 primeros bits identifican la red; la máscara es 255.255.248.0.","Solo cambia el tercer octeto: 248 = 11111000, así que quedan 3 bits de host en él.","La red empieza en 172.16.40.0 y abarca 8 valores del tercer octeto. El broadcast tiene todos los bits de host a 1."],e:"Red 172.16.40.0/21, rango 40-47 en el tercer octeto y broadcast 172.16.47.255. Es el mismo cálculo que hacen los routers para decidir si un destino es local.",a:"663111dc93463baf9e7f29152fc370c1d4c746d183cc00be7dce5700e631ec79"}];
+TP.puz={d:()=>X("Cuatro retos originales que enseñan técnicas reales. Tu progreso se guarda en este dispositivo.","Four original challenges that teach real techniques. Your progress is saved on this device."),
+h:()=>{const dn=S.done||[];return ``+`<p class="mut" id="pc2">${X("Completados","Completed")}: ${dn.length}/${PZ.length}</p>`+PZ.map((p,k)=>`<details class="pz"><summary>${p.lv} · ${p.n}${dn.includes(k)?" ✓":""}</summary><p class="mt">${p.i}</p><p><b>${X("Objetivo","Goal")}:</b> ${p.o}</p><code class="out">${p.d}</code>${p.h.map((x,j)=>`<details><summary>${X("Pista","Hint")} ${j+1}</summary><p>${x}</p></details>`).join("")}${p.dl?`<div class="row2"><button class="btn" data-dl="${k}">${X("Descargar el archivo del reto","Download the challenge file")}</button></div>`:""}<div class="row2"><input type="text" id="pa${k}" autocomplete="off" style="max-width:260px" aria-label="${X("Respuesta","Answer")}"><button class="btn p" data-pz="${k}">${X("Comprobar","Check")}</button></div><p id="pm${k}" role="status">${dn.includes(k)?p.e:""}</p></details>`).join("")},
+i(){el("tp").onclick=async e=>{const dl=e.target.closest("[data-dl]");if(dl)return PZ[+dl.dataset.dl].dl();const b=e.target.closest("[data-pz]");if(!b)return;const k=+b.dataset.pz,a=norm(el("pa"+k).value).replace(/\s+/g,"");if(!a)return;
+if(hx(await crypto.subtle.digest("SHA-256",enc.encode("cipher:"+a)))===PZ[k].a){S.done=S.done||[];if(!S.done.includes(k))S.done.push(k);save();msg("pm"+k,X("Correcto. ","Correct. ")+PZ[k].e,1);el("pc2").textContent=X("Completados","Completed")+": "+S.done.length+"/"+PZ.length}else msg("pm"+k,X("No es correcto. Revisa las pistas.","Not correct. Check the hints."),0)}}};
+
+TP.web={d:()=>X("El protocolo, el cifrado y los mecanismos que hacen funcionar la web moderna.","The protocol, encryption and mechanisms behind the modern web."),
+h:()=>`<div class="art">${SPN()}
+<h3>Cliente y servidor sobre HTTP</h3><p>La web funciona con un modelo petición–respuesta: el cliente envía un <b>método</b> (GET para leer, POST para enviar datos, PUT y DELETE para modificar o borrar), una ruta y unas <b>cabeceras</b>; el servidor responde con un <b>código de estado</b> (200 correcto, 301 redirección, 404 no encontrado, 500 error del servidor), cabeceras y, normalmente, un cuerpo. HTTP no guarda memoria entre peticiones: cualquier continuidad hay que construirla encima.</p>
+<h3>HTTPS, TLS y certificados</h3><p><b>HTTPS</b> es HTTP dentro de una conexión <b>TLS</b>. En el saludo TLS el servidor presenta un <b>certificado digital</b> firmado por una autoridad de certificación en la que confía tu sistema; el navegador comprueba la cadena de firmas y que el certificado corresponda al dominio. Después ambos acuerdan claves de sesión simétricas, que son las que cifran el tráfico. Un candado indica que la conexión es cifrada y que hablas con quien controla ese dominio; no garantiza que el sitio sea honesto.</p>
+<h3>Cookies, sesiones y tokens</h3><p>Una <b>cookie</b> es un valor que el servidor pide guardar (cabecera <i>Set-Cookie</i>) y que el navegador reenvía en cada petición. Así se mantiene una <b>sesión</b>: la cookie lleva un identificador y el servidor recuerda quién eres. Los atributos importan: <i>HttpOnly</i> impide que lo lea JavaScript, <i>Secure</i> exige HTTPS y <i>SameSite</i> limita el envío entre sitios. Alternativa habitual en APIs: <b>tokens</b> (por ejemplo JWT) que el cliente adjunta en la cabecera <i>Authorization</i>. Un JWT está <b>firmado, no cifrado</b>: cualquiera puede leer su contenido.</p>
+<h3>APIs, WebSockets y WebRTC</h3><p>Una <b>API</b> expone datos o acciones por HTTP, a menudo en JSON. Cuando hace falta comunicación continua en ambos sentidos (chats, cotizaciones), un <b>WebSocket</b> mantiene abierta una conexión tras una petición inicial de actualización. <b>WebRTC</b> permite audio, vídeo y datos directos entre navegadores; necesita un canal de señalización para coordinarse y servidores STUN/TURN para atravesar NAT, y puede revelar direcciones IP a la otra parte.</p>
+<h3>CORS y la política del mismo origen</h3><p>Por defecto, un script de una página no puede leer respuestas de otro <b>origen</b> (esquema + dominio + puerto). <b>CORS</b> son cabeceras con las que un servidor autoriza explícitamente a otros orígenes. Lo aplica el navegador: protege al usuario, pero no sustituye a la autenticación del servidor, ya que cualquier otro cliente ignora CORS.</p>
+<h3>Caché y cabeceras</h3><p>Para no descargar todo cada vez, el servidor indica la vigencia con <i>Cache-Control</i> y permite revalidar con <i>ETag</i>: si el recurso no cambió, responde 304 sin cuerpo. Una mala configuración puede mostrar datos antiguos o, peor, cachear contenido personal en intermediarios.</p>
+<p class="note">Relacionado: <a href="#/deep/net">Arquitectura de Internet</a> y <a href="#/deep/privacy">Privacidad digital</a>.</p></div>`,i(){}};
+
+TP.privacy={d:()=>X("Qué revela tu navegador, cómo te siguen y qué protegen de verdad VPN, proxies y cifrado.","What your browser reveals, how you are tracked and what VPNs, proxies and encryption really protect."),
+h:()=>`<div class="art">${SPN()}
+<h3>Tu huella ahora mismo</h3><p>Esto es lo que cualquier página puede leer de tu navegador sin pedirte permiso. Se calcula en tu dispositivo y no se envía a ningún sitio.</p><div id="fp"></div>
+<h3>Fingerprinting</h3><p>Ningún dato de arriba te identifica por sí solo, pero la <b>combinación</b> (navegador, idioma, zona horaria, pantalla, fuentes, rendering de gráficos…) puede ser casi única. Un sitio puede usarla para reconocerte aunque borres las cookies. Se mitiga reduciendo la variedad: navegadores y ajustes comunes, y protecciones anti-fingerprinting.</p>
+<h3>Seguimiento web e identificadores</h3><p>El rastreo clásico usa <b>cookies de terceros</b>: un recurso (anuncio, botón, píxel invisible) alojado por una empresa que aparece en muchos sitios y reconoce el mismo navegador en todos. También sirven la dirección IP, los identificadores publicitarios del móvil, las cuentas iniciadas y los parámetros de las URL. Bloqueadores de rastreadores y modos de navegación con protección reducen buena parte, no todo.</p>
+<h3>Metadatos de archivos</h3><p>Fotos y documentos suelen llevar datos incrustados: cámara, fecha, a veces ubicación; en documentos, autor y software. Comprueba una foto con el <a href="#/steg/steg-meta">analizador de metadatos</a> antes de compartirla.</p>
+<h3>VPN y proxies</h3><p>Una <b>VPN</b> cifra el tráfico hasta su servidor y hace que los sitios vean la IP de la VPN, no la tuya; tu proveedor de internet deja de ver con quién hablas. Lo que hace es <b>trasladar la confianza</b> a la empresa de la VPN, que sí puede ver tu tráfico. No te hace anónimo: cookies, cuentas y fingerprinting siguen identificándote. Un <b>proxy</b> reenvía peticiones por ti y oculta la IP, pero a menudo sin cifrar el trayecto.</p>
+<h3>Cifrado de extremo a extremo</h3><p>En el cifrado E2E solo los extremos de la conversación tienen las claves; ni el servicio que transporta los mensajes puede leerlos. Siguen siendo visibles los <b>metadatos</b>: quién habla con quién, cuándo y cuánto. Prueba el cifrado local con <a href="#/crypto/aes">AES-GCM</a>.</p>
+<h3>Qué puede revelar una conexión</h3><p>Tu IP (ubicación aproximada y proveedor), el dominio al que te conectas (por la consulta DNS y el nombre que viaja al iniciar TLS), cuándo y cuánto tráfico generas y, en HTTP sin cifrar, el contenido completo. Con HTTPS el contenido queda protegido, pero no el hecho de la conexión.</p></div>`,
+i(){const n=navigator,sc=screen,R=[[X("Navegador (User-Agent)","Browser (User-Agent)"),n.userAgent],[X("Idiomas","Languages"),(n.languages||[n.language]).join(", ")],[X("Zona horaria","Time zone"),Intl.DateTimeFormat().resolvedOptions().timeZone],[X("Pantalla","Screen"),sc.width+" × "+sc.height+" @"+(devicePixelRatio||1)+"x"],[X("Núcleos de CPU","CPU cores"),n.hardwareConcurrency||"?"],[X("Puntos táctiles","Touch points"),n.maxTouchPoints||0],[X("Tema oscuro","Dark theme"),matchMedia("(prefers-color-scheme: dark)").matches?X("sí","yes"):"no"],[X("Cookies activadas","Cookies enabled"),n.cookieEnabled?X("sí","yes"):"no"]];
+el("fp").innerHTML=R.map(r=>`<div class="line"><span class="mut" style="min-width:170px">${esc(r[0])}</span><code class="out">${esc(r[1])}</code></div>`).join("")}};
+
+TOOLS.push(["browser","deep","globe",["Navegador por dentro","Browser internals"],["Cómo se construye una página.","How a page gets built."],0],["os","deep","globe",["Sistemas operativos","Operating systems"],["Procesos, memoria, permisos y contenedores.","Processes, memory, permissions and containers."],0],["files","archive","arc",["Archive Files","Archive Files"],["Enigmas e investigaciones documentadas.","Documented enigmas and research."],0]);
+PZ.push({n:"Huella",lv:"Digital Explorer",i:"Tienes un hash SHA-256 y una lista de candidatas. Solo una palabra produce exactamente esa huella.",o:"Averigua qué palabra es.",d:"3de1594d75342b2d1642c0a85cb0d7f3eb7db236fa9d0a8e9f0ee12e76d69c3f\ncandidatas: eco, umbral, vector, enigma, nodo",h:["No hay que «descifrar» un hash: se calcula el de cada candidata y se compara.","Usa la herramienta Hashing (SHA-256), en minúsculas y sin espacios.","Si un solo carácter cambia, el hash es completamente distinto (efecto avalancha)."],e:"Así se verifica una integridad o se confirma una suposición: calcular y comparar. Es la base del ataque de diccionario, y por eso las contraseñas reales se guardan con funciones lentas y con sal.",a:"70bac5ab22f08f764474381f5f5bc4daf8b3566423da234909397e7cbda9a2f3"});
+
+TP.browser={d:()=>X("Cómo un navegador convierte bytes en una página interactiva.","How a browser turns bytes into an interactive page."),
+h:()=>`<div class="art">${SPN()}
+<h3>De bytes a píxeles</h3><p>Al llegar el HTML, el navegador lo analiza y construye el <b>DOM</b>, un árbol de objetos que representa la página. Con el CSS construye el <b>CSSOM</b>. Al combinarlos obtiene el árbol de renderizado (solo lo visible), calcula el <b>diseño</b> (tamaño y posición de cada caja), <b>pinta</b> las capas y las <b>compone</b> en pantalla, a menudo con ayuda de la GPU. Cambiar una clase CSS o añadir un nodo puede obligar a repetir parte de este proceso.</p>
+<h3>JavaScript y el bucle de eventos</h3><p>El motor de JavaScript (V8, SpiderMonkey, JavaScriptCore) compila y optimiza el código mientras se ejecuta. El código de una página corre en un único hilo principal gobernado por un <b>bucle de eventos</b>: toma tareas (clics, temporizadores, respuestas de red), las ejecuta y deja que el navegador redibuje entre ellas. Un script largo bloquea la interfaz; un <i>script</i> normal también detiene el análisis del HTML, por eso existen <i>defer</i> y <i>async</i>.</p>
+<h3>El DOM como interfaz</h3><p>El DOM es la API con la que JavaScript lee y modifica la página: buscar elementos, cambiar texto, escuchar eventos. Los eventos se propagan por el árbol (captura y burbujeo), lo que permite gestionar muchos elementos con un solo escuchador.</p>
+<h3>Almacenamiento</h3><p>Cada <b>origen</b> tiene sus propios datos: cookies (viajan al servidor), <i>localStorage</i> y <i>sessionStorage</i> (pequeños, solo en el cliente), <i>IndexedDB</i> (estructurado y grande) y la API de caché de los <i>service workers</i>, que permite funcionar sin conexión. Hay cuotas, y el navegador puede borrar datos si falta espacio. Nada de esto es un lugar seguro para secretos: cualquier script del mismo origen puede leerlo.</p>
+<h3>Conexiones y seguridad</h3><p>El navegador reutiliza conexiones y, con HTTP/2 y HTTP/3, multiplexa muchas peticiones en una. Por seguridad separa el trabajo en <b>procesos</b> con <i>sandbox</i>: un fallo en una pestaña o una página maliciosa no debería acceder al resto del sistema ni a otros sitios.</p>
+<p class="note">Relacionado: <a href="#/deep/net">Arquitectura de Internet</a> (qué ocurre antes de recibir el HTML) y <a href="#/deep/web">Tecnología web</a>.</p></div>`,i(){}};
+
+TP.os={d:()=>X("Los conceptos que sostienen cualquier ordenador, servidor o nube.","The concepts underneath every computer, server and cloud."),
+h:()=>`<div class="art">${SPN()}
+<h3>Procesos</h3><p>Un <b>proceso</b> es un programa en ejecución con su propio identificador (PID), memoria y recursos. El <b>planificador</b> reparte el tiempo de CPU entre ellos cambiando de uno a otro tan rápido que parecen simultáneos. Los procesos se crean a partir de otros, formando un árbol, y se comunican por tuberías, sockets o memoria compartida.</p>
+<h3>Memoria</h3><p>Cada proceso ve una <b>memoria virtual</b> propia; el sistema la traduce a memoria física por páginas y puede llevar las menos usadas al disco. Este aislamiento impide que un proceso lea o corrompa a otro, y es la base de la seguridad del sistema.</p>
+<h3>Sistemas de archivos</h3><p>Organizan los bytes del disco en archivos y directorios (ext4, NTFS, APFS…). Guardan metadatos (tamaño, fechas, propietario, permisos) y muchos usan un <i>journal</i> para recuperarse de un corte de luz sin quedar a medias.</p>
+<h3>Permisos</h3><p>En sistemas tipo Unix cada archivo tiene propietario, grupo y permisos de lectura, escritura y ejecución para propietario, grupo y resto (por ejemplo <code>rwxr-x---</code>, o 750 en octal). Windows usa listas de control de acceso más detalladas. El principio clave es el <b>mínimo privilegio</b>: dar solo el acceso necesario.</p>
+<h3>Terminal, variables de entorno y servicios</h3><p>El <b>shell</b> interpreta comandos y encadena programas con tuberías (<code>a | b</code>). Las <b>variables de entorno</b> son pares nombre–valor heredados por los procesos hijos; <code>PATH</code> indica dónde buscar ejecutables, y por eso un PATH manipulado es un riesgo. Los <b>servicios</b> (<i>daemons</i>) son procesos en segundo plano que arrancan con el sistema, gestionados por ejemplo con systemd.</p>
+<h3>Virtualización y contenedores</h3><p>Una <b>máquina virtual</b> emula un ordenador completo sobre un <i>hipervisor</i>, con su propio sistema operativo: aislamiento fuerte, mayor coste. Un <b>contenedor</b> comparte el núcleo del anfitrión y se aisla con <i>namespaces</i> (qué ve) y <i>cgroups</i> (cuánto usa): es más ligero, pero el aislamiento es menor que en una VM.</p>
+<h3>Computación en la nube</h3><p>La nube alquila recursos sobre esa virtualización: infraestructura (IaaS: máquinas y redes), plataforma (PaaS: tu código, sin gestionar servidores) o software (SaaS: la aplicación ya hecha). Cambia quién administra cada capa, no el hecho de que, debajo, sigue habiendo servidores en centros de datos.</p></div>`,i(){}};
+
+const ART=[
+{t:"De César a AES",c:"Criptografía",d:"Principiante",m:5,s:"Dos mil años de cifrados, de la sustitución a la matemática moderna.",b:"Según Suetonio, Julio César usaba un desplazamiento de tres letras. En el siglo XVI Vigenère popularizó el uso de varios alfabetos, roto más tarde por el método de Kasiski (1863). Con las máquinas como Enigma el cifrado se mecanizó. En 1977 se estandarizó DES; AES, elegido en 2001 tras un concurso público (el algoritmo Rijndael), lo sustituyó. Principio de Kerckhoffs: la seguridad debe depender de la clave, no del secreto del algoritmo.",k:"Kerckhoffs, clave, cifrado por bloques",r:[["#/crypto/aes","AES-GCM"],["#/puzzles/puz","Retos"]]},
+{t:"Esteganografía: ocultar a plena vista",c:"Esteganografía",d:"Principiante",m:4,s:"Esconder que existe un mensaje, no solo su contenido.",b:"Heródoto relata en sus Historias mensajes ocultos bajo cera en tablillas. Hoy se modifican, por ejemplo, los bits menos significativos de una imagen: el cambio es imperceptible a simple vista, pero el análisis estadístico (esteganalísis) puede detectarlo. Ocultar no es cifrar: lo prudente es cifrar y después ocultar.",k:"LSB, esteganalísis, capacidad",r:[["#/steg/steg-img","Esteganografía de imágenes"]]},
+{t:"Del HOSTS.TXT al DNS",c:"Redes",d:"Intermedio",m:5,s:"Cómo se resolvían los nombres antes de que existiera el DNS.",b:"En los primeros años de ARPANET, una única tabla (HOSTS.TXT) mantenida centralmente asociaba nombres con direcciones y cada máquina la descargaba. Al crecer la red no escalaba. Paul Mockapetris diseñó el DNS en 1983, con una base de datos jerárquica y distribuida, que se consolidó en los RFC 1034 y 1035 (1987).",k:"RFC, jerarquía, resolvedor",r:[["#/deep/net","Arquitectura de Internet"]]},
+{t:"Qué es un hash",c:"Criptografía",d:"Principiante",m:4,s:"Huellas de un solo sentido y dónde fallan.",b:"Una función hash convierte cualquier dato en una huella de tamaño fijo; el mismo dato da siempre la misma huella y un cambio mínimo la altera por completo. Debe ser inviable invertirla o hallar dos entradas con la misma huella. MD5 y SHA-1 dejaron de ser seguros frente a colisiones (en 2017 se publicó la primera colisión de SHA-1). Para contraseñas se necesitan funciones lentas y con sal.",k:"colisión, avalancha, sal",r:[["#/crypto/hash","Hashing"]]},
+{t:"Metadatos: lo que cuenta tu foto",c:"Privacidad",d:"Principiante",m:4,s:"Los datos invisibles que viajan con tus archivos.",b:"Una foto puede llevar modelo de cámara, fecha, software y coordenadas GPS en su EXIF. Algunas plataformas los eliminan al subirla, pero no todas ni siempre: no lo des por hecho. Revisa y elimina los metadatos antes de compartir en privado o en público.",k:"EXIF, GPS",r:[["#/steg/steg-meta","Metadatos de imagen"],["#/deep/privacy","Privacidad digital"]]},
+{t:"ARPANET: el primer mensaje",c:"Historia de internet",d:"Principiante",m:3,s:"El 29 de octubre de 1969, entre dos universidades.",b:"Según los relatos de los participantes, el 29 de octubre de 1969 se intentó enviar «LOGIN» desde UCLA hasta el Stanford Research Institute; el sistema falló tras las dos primeras letras y llegaron «LO». Después se restableció y el mensaje se completó el mismo día.",k:"ARPANET, conmutación de paquetes",r:[["#/deep/net","Arquitectura de Internet"]]}];
+TP.lib={d:()=>X("Artículos educativos con ejemplos y herramientas asociadas.","Educational articles with related tools."),
+h:()=>`<div class="art"><label class="lb" for="acat">${X("Categoría","Category")}</label><select id="acat" style="max-width:260px"><option value="">${X("Todas","All")}</option>${[...new Set(ART.map(a=>a.c))].map(c=>`<option>${c}</option>`).join("")}</select><div id="alist" class="mt"></div></div>`,
+i(){const dr=()=>{const f=el("acat").value;el("alist").innerHTML=ART.filter(a=>!f||a.c===f).map(a=>`<details class="pz"><summary>${a.t} <span class="mut">· ${a.c} · ${a.d} · ${a.m} min</span></summary><p class="mt">${a.s}</p><p>${a.b}</p><p class="mut">${X("Conceptos","Concepts")}: ${a.k}</p>${a.src?`<p class="mut">${X("Fuentes","Sources")}: ${a.src.map(s=>`<a href="${s[0]}" target="_blank" rel="noopener noreferrer" style="color:var(--v2);text-decoration:underline">${s[1]}</a>`).join(" · ")}</p>`:""}<div class="row2">${a.r.map(r=>`<a class="btn" href="${r[0]}">${r[1]}</a>`).join("")}</div></details>`).join("")};el("acat").onchange=dr;dr()}};
+const AF=[
+{t:"Kryptos",f:["Escultura de Jim Sanborn instalada en 1990 en la sede de la CIA, con cuatro pasajes cifrados.","Tres de ellos (K1–K3) se resolvieron públicamente; K4 seguía sin resolver hasta donde sé."],s:["Las hipótesis sobre el método y el significado de K4 no están confirmadas."]},
+{t:"Cicada 3301",f:["Entre 2012 y 2014 aparecieron series de acertijos anónimos que combinaban esteganografía, criptografía y pistas físicas.","Muchos participantes documentaron cómo resolvieron cada fase."],s:["Quién estaba detrás y con qué fin nunca se confirmó oficialmente; las teorías (reclutamiento, colectivo, etc.) carecen de pruebas."]},
+{t:"El manuscrito Voynich",f:["Códice datado por radiocarbono a comienzos del siglo XV, escrito en un sistema desconocido.","Se conserva en la Biblioteca Beinecke de Yale."],s:["Se ha propuesto que es un idioma, un código o una falsificación; no hay consenso ni un descifrado verificado."]},
+{t:"PGP y el caso Zimmermann",f:["Phil Zimmermann publicó PGP en 1991, cuando el cifrado fuerte estaba sujeto a controles de exportación en EE. UU.","Una investigación federal se cerró en 1996 sin cargos."],s:[]},
+{t:"Enigma",f:["Matemáticos polacos y después Bletchley Park atacaron la máquina; los fallos en su uso operativo fueron decisivos.","El trabajo se mantuvo secreto durante décadas."],s:["Cuánto acortó la guerra es una estimación debatida, no un dato."]}];
+TP.files={d:()=>X("Investigaciones que separan lo documentado de la teoría y la especulación.","Research that separates the documented from theory and speculation."),
+h:()=>`<div class="art">${AF.map(a=>`<details class="pz"><summary>${a.t}</summary><p class="mt"><b>${X("Documentado","Documented")}</b></p><ul>${a.f.map(x=>`<li>${x}</li>`).join("")}</ul>${a.s.length?`<p><b>${X("Teoría o especulación","Theory or speculation")}</b></p><ul>${a.s.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${a.src?`<p class="mut">${X("Fuentes","Sources")}: ${a.src.map(s=>`<a href="${s[0]}" target="_blank" rel="noopener noreferrer" style="color:var(--v2);text-decoration:underline">${s[1]}</a>`).join(" · ")}</p>`:""}</details>`).join("")}<p class="note">${X("Resúmenes educativos con enlaces a fuentes de referencia (Wikipedia, RFC, NIST). No pude abrir los enlaces desde aquí por falta de acceso a internet: contrasta los datos con fuentes primarias antes de citarlos.","Educational summaries with links to reference sources (Wikipedia, RFCs, NIST). I could not open the links from here for lack of internet access: check facts against primary sources before citing them.")}</p></div>`,i(){}};
+
+TOOLS.push(["time","utils","wrench",["Conversor de timestamps","Timestamp converter"],["Unix, ISO y hora local.","Unix, ISO and local time."],0],["url","utils","wrench",["Analizador de URLs","URL analyzer"],["Divide una URL en sus partes.","Split a URL into its parts."],0]);
+const kv=R=>R.map(r=>`<div class="line"><span class="mut" style="min-width:150px">${esc(r[0])}</span><code class="out">${esc(r[1])}</code></div>`).join("");
+
+TP.uuid={d:()=>X("UUID v4 con la aleatoriedad criptográfica del navegador.","UUID v4 from the browser’s cryptographic randomness."),
+h:()=>`<label class="lb" for="un">${X("Cantidad","Count")}</label><input type="number" id="un" min="1" max="50" value="5" style="max-width:120px"><div class="row2"><button class="btn p" id="ug">${X("Generar","Generate")}</button><button class="btn" id="uc">${X("Copiar todo","Copy all")}</button></div><code class="out mt" id="uo"></code>`,
+i(){const g=()=>{el("uo").textContent=Array.from({length:Math.min(50,Math.max(1,+el("un").value||1))},()=>crypto.randomUUID()).join("\n")};el("ug").onclick=g;el("uc").onclick=e=>cp(el("uo").textContent,e.target);g()}};
+
+TP.json={d:()=>X("Valida, formatea y minifica JSON en tu navegador.","Validate, format and minify JSON in your browser."),
+h:()=>`<textarea id="jt" rows="8" spellcheck="false" aria-label="JSON"></textarea><div class="row2"><button class="btn p" id="jf">${X("Formatear","Format")}</button><button class="btn" id="jm">${X("Minificar","Minify")}</button><button class="btn" id="jc">${X("Copiar","Copy")}</button></div><p id="jx" role="status"></p><code class="out" id="jo"></code>`,
+i(){const go=m=>{try{const o=JSON.parse(el("jt").value);el("jo").textContent=m?JSON.stringify(o):JSON.stringify(o,null,2);msg("jx",X("JSON válido.","Valid JSON."),1)}catch(e){el("jo").textContent="";msg("jx",X("JSON no válido: ","Invalid JSON: ")+e.message,0)}};el("jf").onclick=()=>go(0);el("jm").onclick=()=>go(1);el("jc").onclick=e=>cp(el("jo").textContent,e.target)}};
+
+TP.subnet={d:()=>X("Calcula red, máscara, broadcast y rango de hosts de una dirección IPv4 con prefijo.","Compute network, mask, broadcast and host range for an IPv4 address with prefix."),
+h:()=>`<label class="lb" for="sn">IPv4/CIDR</label><input type="text" id="sn" value="172.16.45.200/21" autocomplete="off" style="max-width:260px"><div class="row2"><button class="btn p" id="sg2">${X("Calcular","Calculate")}</button></div><p id="sm2" role="status"></p><div id="so"></div>`,
+i(){const ip=s=>{const p=s.split(".");if(p.length!==4||p.some(x=>!/^\d{1,3}$/.test(x)||+x>255))throw 0;return p.reduce((a,x)=>a*256+ +x,0)},s2=n=>[24,16,8,0].map(k=>n>>>k&255).join(".");
+const go=()=>{try{const[a,b]=el("sn").value.trim().split("/"),c=+b;if(!/^\d{1,2}$/.test(b)||c>32)throw 0;const m=c?(0xFFFFFFFF<<(32-c))>>>0:0,ad=ip(a),nt=(ad&m)>>>0,bc=(nt|~m)>>>0,h=c<=30?2**(32-c)-2:c===31?2:1;
+msg("sm2","",1);el("so").innerHTML=kv([[X("Red","Network"),s2(nt)+"/"+c],[X("Máscara","Mask"),s2(m)],["Wildcard",s2(~m>>>0)],["Broadcast",s2(bc)],[X("Primer host","First host"),c<=30?s2(nt+1):s2(nt)],[X("Último host","Last host"),c<=30?s2(bc-1):s2(bc)],[X("Hosts utilizables","Usable hosts"),h.toLocaleString(S.lang)]])}catch(e){el("so").innerHTML="";msg("sm2",X("Usa el formato 192.168.1.10/24.","Use the format 192.168.1.10/24."),0)}};el("sg2").onclick=go;el("sn").onkeydown=e=>{if(e.key==="Enter")go()};go()}};
+
+TP.time={d:()=>X("Convierte entre Unix (segundos o milisegundos), ISO 8601 y hora local.","Convert between Unix (seconds or milliseconds), ISO 8601 and local time."),
+h:()=>`<label class="lb" for="tv">${X("Timestamp o fecha","Timestamp or date")}</label><input type="text" id="tv" placeholder="1700000000 / 2026-12-03T10:00:00Z" autocomplete="off"><div class="row2"><button class="btn p" id="tg">${X("Convertir","Convert")}</button><button class="btn" id="tn">${X("Ahora","Now")}</button></div><p id="tm" role="status"></p><div id="to"></div>`,
+i(){const go=()=>{const v=el("tv").value.trim(),d=/^-?\d+$/.test(v)?new Date(+v*(Math.abs(+v)>1e11?1:1000)):new Date(v);if(!v||isNaN(d)){el("to").innerHTML="";return msg("tm",X("Fecha o número no válido.","Invalid date or number."),0)}msg("tm","",1);el("to").innerHTML=kv([["ISO 8601 (UTC)",d.toISOString()],[X("Hora local","Local time"),d.toLocaleString(S.lang)],["Unix (s)",Math.floor(d/1000)],["Unix (ms)",d.getTime()]])};
+el("tg").onclick=go;el("tn").onclick=()=>{el("tv").value=Date.now();go()};el("tv").onkeydown=e=>{if(e.key==="Enter")go()}}};
+
+TP.url={d:()=>X("Descompone una URL en protocolo, host, ruta, parámetros y fragmento.","Break a URL into protocol, host, path, parameters and fragment."),
+h:()=>`<label class="lb" for="uu">URL</label><input type="text" id="uu" placeholder="https://usuario@ejemplo.com:8443/ruta?a=1#parte" autocomplete="off"><div class="row2"><button class="btn p" id="ua">${X("Analizar","Analyze")}</button></div><p id="um" role="status"></p><div id="uo2"></div>`,
+i(){const go=()=>{try{const u=new URL(el("uu").value.trim()),R=[[X("Protocolo","Protocol"),u.protocol],["Host",u.hostname],[X("Puerto","Port"),u.port||X("(por defecto)","(default)")],[X("Ruta","Path"),u.pathname],[X("Fragmento","Fragment"),u.hash||"—"]];if(u.username)R.push([X("Usuario","User"),u.username]);[...u.searchParams].forEach(([k,v])=>R.push(["? "+k,v]));msg("um",u.username?X("Aviso: la URL incluye credenciales, algo desaconsejado y a veces usado en engaños de phishing.","Warning: the URL includes credentials, which is discouraged and sometimes used in phishing."):"",0);el("uo2").innerHTML=kv(R)}catch(e){el("uo2").innerHTML="";msg("um",X("URL no válida (incluye el protocolo, p. ej. https://).","Invalid URL (include the protocol, e.g. https://)."),0)}};el("ua").onclick=go;el("uu").onkeydown=e=>{if(e.key==="Enter")go()}}};
+
+TP.classic={d:()=>X("Cifrados históricos para aprender. No protegen información real: para eso usa AES.","Historical ciphers for learning. They do not protect real data: use AES for that."),
+h:()=>`<div class="row2"><select id="km" aria-label="${X("Cifrado","Cipher")}"><option>César</option><option>Vigenère</option><option>XOR</option></select><input type="text" id="kk" placeholder="${X("Clave (número, palabra o texto)","Key (number, word or text)")}" style="max-width:280px" autocomplete="off"></div><textarea id="kt" rows="4" class="mt" aria-label="${X("Texto","Text")}"></textarea><div class="row2"><button class="btn p" id="ke">${X("Cifrar","Encrypt")}</button><button class="btn" id="kd">${X("Descifrar","Decrypt")}</button><button class="btn" id="kb">${X("Probar 25 desplazamientos","Try all 25 shifts")}</button><button class="btn" id="kf">${X("Frecuencias","Frequencies")}</button></div><p id="kx" role="status"></p><code class="out" id="ko"></code><div id="kg" class="mt"></div><p class="note">${X("César: desplaza cada letra k posiciones. Vigenère: usa una palabra como clave repetida. XOR: combina bytes con la clave (la salida es hexadecimal; con clave corta y repetida es débil). El índice de coincidencia (~0,07 en un idioma natural, ~0,04 en texto aleatorio) ayuda a distinguir si un texto conserva la estructura del idioma.","Caesar: shifts each letter by k. Vigenère: uses a repeated keyword. XOR: combines bytes with the key (output is hex; weak with a short repeated key). The index of coincidence (~0.07 in natural language, ~0.04 in random text) helps tell whether a text keeps the language’s structure.")}</p>`,
+i(){const rot=(s,k)=>s.replace(/[a-z]/gi,c=>{const b=c<"a"?65:97;return String.fromCharCode((c.charCodeAt(0)-b+((k%26)+26))%26+b)});
+const vig=(s,key,d)=>{let i=0;return s.replace(/[a-z]/gi,c=>{const b=c<"a"?65:97,k=key.charCodeAt(i++%key.length)-97;return String.fromCharCode((c.charCodeAt(0)-b+(d?26-k:k))%26+b)})};
+const run=d=>{const m=el("km").selectedIndex,s=el("kt").value,k=el("kk").value;el("kg").innerHTML="";try{let r;
+if(m===0){if(!/^-?\d+$/.test(k.trim()))throw X("La clave de César es un número.","The Caesar key is a number.");r=rot(s,d?-k:+k)}
+else if(m===1){const w=k.toLowerCase().replace(/[^a-z]/g,"");if(!w)throw X("Usa una palabra de letras a–z como clave.","Use a keyword of letters a–z.");r=vig(s,w,d)}
+else{if(!k)throw X("Introduce una clave.","Enter a key.");const kb=enc.encode(k),x=u=>u.map((v,i)=>v^kb[i%kb.length]);
+if(!d)r=[...x(enc.encode(s))].map(v=>v.toString(16).padStart(2,"0")).join(" ");else{const p=s.trim().split(/\s+/);if(p.some(v=>!/^[0-9a-f]{2}$/i.test(v)))throw X("Pega bytes en hexadecimal separados por espacios.","Paste hex bytes separated by spaces.");r=dec.decode(Uint8Array.from(x(p.map(v=>parseInt(v,16)))))}}
+el("ko").textContent=r;msg("kx","",1)}catch(e){msg("kx",typeof e==="string"?e:X("No se pudo procesar la entrada.","Could not process the input."),0)}};
+el("ke").onclick=()=>run(0);el("kd").onclick=()=>run(1);
+el("kb").onclick=()=>{el("kg").innerHTML="";el("ko").textContent=Array.from({length:25},(_,i)=>(i+1)+": "+rot(el("kt").value,-(i+1))).join("\n");msg("kx","",1)};
+el("kf").onclick=()=>{const t=norm(el("kt").value).replace(/[^a-z]/g,""),n=Array(26).fill(0);for(const c of t)n[c.charCodeAt(0)-97]++;if(!t.length)return msg("kx",X("Escribe un texto.","Write some text."),0);const mx=Math.max(...n),ic=t.length>1?n.reduce((a,v)=>a+v*(v-1),0)/(t.length*(t.length-1)):0;
+el("ko").textContent=X("Índice de coincidencia: ","Index of coincidence: ")+ic.toFixed(3)+" ("+t.length+" "+X("letras","letters")+")";msg("kx","",1);
+el("kg").innerHTML=n.map((v,i)=>`<div class="line"><span style="width:16px">${String.fromCharCode(65+i)}</span><div class="bar" style="flex:1;margin:0"><i style="width:${v/mx*100}%"></i></div><span class="mut" style="width:36px;text-align:right">${v}</span></div>`).join("")}}};
+
+TP.pwstr={d:()=>X("Estimación educativa de la fortaleza de una contraseña. Se analiza en tu navegador y no se guarda ni se envía.","Educational estimate of password strength. It is analyzed in your browser and never stored or sent."),
+h:()=>`<label class="lb" for="pp">${X("Contraseña (usa una de prueba)","Password (use a test one)")}</label><input type="text" id="pp" autocomplete="off" spellcheck="false"><div class="bar" style="height:10px;margin-top:14px"><i id="pb" style="width:0"></i></div><div id="po2" class="mt"></div><p class="note">${X("La entropía mide cuántas contraseñas posibles hay: cada bit duplica el espacio de búsqueda. Crece con la longitud (lineal) y con el tamaño del alfabeto (logarítmica), por lo que añadir caracteres suele valer más que añadir símbolos. Pero la fórmula solo vale para contraseñas realmente aleatorias: «P@ssw0rd!» parece compleja y es previsible. El tiempo se calcula suponiendo 10¹⁰ intentos por segundo contra un hash rápido; es un orden de magnitud, no una garantía.","Entropy measures how many possible passwords exist: each bit doubles the search space. It grows with length (linearly) and with alphabet size (logarithmically), so extra characters usually beat extra symbols. But the formula only holds for truly random passwords: “P@ssw0rd!” looks complex yet is predictable. Time assumes 10¹⁰ guesses per second against a fast hash; it is an order of magnitude, not a guarantee.")}</p>`,
+i(){const C=["password","contrasena","123456","qwerty","admin","letmein","welcome","iloveyou","abc123","dragon","monkey","12345678","azerty"],Q=["qwerty","asdf","zxcv","qaz"];
+const hu=s=>s<1?X("instantáneo","instant"):s<60?Math.round(s)+" s":s<3600?Math.round(s/60)+" min":s<86400?Math.round(s/3600)+" h":s<3.15e7?Math.round(s/86400)+X(" días"," days"):s<3.15e19?(s/3.15e7).toLocaleString(S.lang,{maximumFractionDigits:0})+X(" años"," years"):X("más que la edad del universo","longer than the age of the universe");
+el("pp").oninput=()=>{const p=el("pp").value;if(!p){el("po2").innerHTML="";el("pb").style.width=0;return}
+const n=[...p].length,lw=p.toLowerCase(),sc=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/],pool=[26,26,10,33].filter((_,i)=>sc[i].test(p)).reduce((a,b)=>a+b,0),bits=n*Math.log2(pool),F=[];let eff=bits;
+if(/(.)\1{2,}/.test(p)){F.push(X("Repite el mismo carácter varias veces seguidas.","Repeats the same character several times in a row."));eff*=.65}
+let sq=0;for(let i=0;i<n-2;i++){const a=lw.charCodeAt(i),b=lw.charCodeAt(i+1),c=lw.charCodeAt(i+2);if(b-a===c-b&&Math.abs(b-a)===1){sq=1;break}}
+if(sq||Q.some(q=>lw.includes(q))){F.push(X("Contiene una secuencia previsible (abc, 123, qwerty…).","Contains a predictable sequence (abc, 123, qwerty…)."));eff*=.65}
+if(/(19|20)\d{2}/.test(p)){F.push(X("Incluye algo que parece un año.","Includes something that looks like a year."));eff*=.8}
+const cm=C.find(w=>norm(lw).includes(w));if(cm){F.push(X("Contiene una palabra o patrón muy común que los diccionarios de ataque prueban primero: «","Contains a very common word or pattern that attack dictionaries try first: “")+cm+X("».","”."));eff=Math.min(eff,25)}
+if(n<12)F.push(X("Es corta: menos de 12 caracteres.","It is short: under 12 characters."));if(pool<=36&&n<16)F.push(X("Usa un alfabeto reducido.","Uses a small alphabet."));
+const v=eff<40?X("Débil","Weak"):eff<60?X("Media","Fair"):eff<80?X("Fuerte","Strong"):X("Muy fuerte","Very strong");
+el("pb").style.width=Math.min(100,eff/80*100)+"%";
+el("po2").innerHTML=kv([[X("Longitud","Length"),n],[X("Alfabeto estimado","Estimated alphabet"),pool+" "+X("símbolos","symbols")],[X("Entropía máxima teórica","Theoretical max entropy"),Math.round(bits)+" bits"],[X("Entropía efectiva estimada","Estimated effective entropy"),Math.round(eff)+" bits"],[X("Tiempo estimado","Estimated time"),hu(2**(eff-1)/1e10)],[X("Veredicto","Verdict"),v]])+(F.length?`<ul style="color:var(--lav)">${F.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:`<p class="mut">${X("No se detectaron patrones débiles evidentes.","No obvious weak patterns detected.")}</p>`)}}};
+
+TOOLS.push(["pwhash","pass","key",["Hashing de contraseñas","Password hashing"],["Hashes rápidos frente a lentos.","Fast versus slow hashes."],0],["recovery","pass","key",["Recovery Lab","Recovery Lab"],["Ataque de diccionario con datos de prueba.","Dictionary attack with test data."],0]);
+
+TP.rsa={d:()=>X("Experimenta con RSA de 2048 bits: cifrado, descifrado y firma digital. La clave privada solo existe en la memoria de esta pestaña.","Experiment with 2048-bit RSA: encryption, decryption and digital signatures. The private key only exists in this tab’s memory."),
+h:()=>`<div class="row2"><button class="btn p" id="rg">${X("Generar par de claves","Generate key pair")}</button></div><p id="rm" role="status"></p><label class="lb">${X("Clave pública (se puede compartir)","Public key (shareable)")}</label><code class="out" id="rpub"></code><label class="lb" for="rt">${X("Mensaje","Message")}</label><textarea id="rt" rows="3"></textarea><label class="lb" for="rs">${X("Base64 a descifrar o firma a verificar","Base64 to decrypt or signature to verify")}</label><textarea id="rs" rows="3"></textarea><div class="row2"><button class="btn" id="renc">${X("Cifrar (pública)","Encrypt (public)")}</button><button class="btn" id="rdec">${X("Descifrar (privada)","Decrypt (private)")}</button><button class="btn" id="rsig">${X("Firmar (privada)","Sign (private)")}</button><button class="btn" id="rver">${X("Verificar (pública)","Verify (public)")}</button></div><code class="out mt" id="ro"></code><p class="note">${X("Con clave pública se cifra y se verifica; con la privada se descifra y se firma. RSA solo cifra mensajes muy cortos (aquí unos 190 bytes); en la práctica se usa para proteger una clave simétrica (cifrado híbrido) o se sustituye por intercambio de claves tipo Diffie–Hellman. Una firma prueba quién firmó y que el mensaje no cambió. Un certificado es una clave pública firmada por una autoridad que la vincula con una identidad. Esta clave es de ejemplo: no la uses para proteger nada real.","With the public key you encrypt and verify; with the private key you decrypt and sign. RSA only encrypts very short messages (about 190 bytes here); in practice it protects a symmetric key (hybrid encryption) or is replaced by Diffie–Hellman-style key exchange. A signature proves who signed and that the message did not change. A certificate is a public key signed by an authority that binds it to an identity. This key is a demo: do not use it to protect anything real.")}</p>`,
+i(){let K;const pem=(b,t)=>`-----BEGIN ${t}-----\n${toB64(b).match(/.{1,64}/g).join("\n")}\n-----END ${t}-----`,P={modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"};
+const need=()=>K?1:(msg("rm",X("Genera primero un par de claves.","Generate a key pair first."),0),0),bad=()=>msg("rm",X("Operación no válida: revisa el mensaje o el Base64 (máx. ~190 bytes al cifrar).","Invalid operation: check the message or Base64 (max ~190 bytes when encrypting)."),0);
+el("rg").onclick=async()=>{msg("rm",X("Generando…","Generating…"),1);try{const e=await crypto.subtle.generateKey({name:"RSA-OAEP",...P},true,["encrypt","decrypt"]),s=await crypto.subtle.generateKey({name:"RSA-PSS",...P},true,["sign","verify"]);K={e,s};el("rpub").textContent=pem(await crypto.subtle.exportKey("spki",e.publicKey),"PUBLIC KEY");msg("rm",X("Par de claves generado (2048 bits).","Key pair generated (2048 bits)."),1)}catch(x){msg("rm",X("No se pudo generar el par de claves.","Could not generate the key pair."),0)}};
+el("renc").onclick=async()=>{if(need())try{el("ro").textContent=toB64(await crypto.subtle.encrypt({name:"RSA-OAEP"},K.e.publicKey,enc.encode(el("rt").value)));msg("rm","",1)}catch(x){bad()}};
+el("rdec").onclick=async()=>{if(need())try{el("ro").textContent=dec.decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},K.e.privateKey,fromB64(el("rs").value)));msg("rm","",1)}catch(x){bad()}};
+el("rsig").onclick=async()=>{if(need())try{el("ro").textContent=toB64(await crypto.subtle.sign({name:"RSA-PSS",saltLength:32},K.s.privateKey,enc.encode(el("rt").value)));msg("rm","",1)}catch(x){bad()}};
+el("rver").onclick=async()=>{if(need())try{const ok=await crypto.subtle.verify({name:"RSA-PSS",saltLength:32},K.s.publicKey,fromB64(el("rs").value),enc.encode(el("rt").value));msg("rm",ok?X("Firma válida: el mensaje es auténtico y no cambió.","Valid signature: the message is authentic and unchanged."):X("Firma NO válida.","Signature NOT valid."),ok)}catch(x){bad()}}}};
+
+TP.pwhash={d:()=>X("Compara un hash rápido con uno diseñado para contraseñas. Todo se calcula en tu navegador; usa contraseñas de prueba.","Compare a fast hash with one designed for passwords. Everything is computed in your browser; use test passwords."),
+h:()=>`<label class="lb" for="wp">${X("Contraseña de prueba","Test password")}</label><input type="text" id="wp" value="mi-clave-de-prueba" autocomplete="off"><div class="row2"><button class="btn p" id="wg">${X("Calcular","Compute")}</button></div><p id="wm" role="status"></p><div id="wo"></div><p class="note">${X("SHA-1 y SHA-256 están diseñadas para ser rápidas: perfectas para comprobar integridad, malas para guardar contraseñas, porque un atacante puede probar miles de millones por segundo con hardware adecuado. Para contraseñas se usan funciones con sal y deliberadamente lentas (Argon2, scrypt, bcrypt; PBKDF2 con muchas iteraciones). Aquí están MD5, SHA-1, SHA-256, scrypt, bcrypt, Argon2id y PBKDF2, implementados en JavaScript y verificados frente a referencias o vectores de prueba oficiales. Argon2id usa parámetros reducidos de demostración (4 MiB, 3 pasadas): en producción se recomiendan valores mayores (por ejemplo 19 MiB o más) y bibliotecas auditadas.","SHA-1 and SHA-256 are designed to be fast: great for integrity checks, poor for storing passwords, because an attacker can try billions per second with suitable hardware. Passwords call for salted, deliberately slow functions (Argon2, scrypt, bcrypt; PBKDF2 with many iterations). Here: MD5, SHA-1, SHA-256, scrypt, bcrypt, Argon2id and PBKDF2, implemented in JavaScript and verified against references or official test vectors. Argon2id uses reduced demo parameters (4 MiB, 3 passes): production should use larger values (for example 19 MiB or more) and audited libraries.")}</p>`,
+i(){el("wg").onclick=async()=>{const p=enc.encode(el("wp").value);msg("wm",X("Calculando…","Computing…"),1);const R=[],salt=crypto.getRandomValues(new Uint8Array(16));
+for(const a of["SHA-1","SHA-256"]){const t=performance.now();let h;for(let i=0;i<2000;i++)h=await crypto.subtle.digest(a,p);const ms=performance.now()-t;R.push([a,hx(h)],[a+" "+X("velocidad","speed"),"≈ "+Math.round(2000/ms*1000).toLocaleString(S.lang)+" "+X("hashes/s","hashes/s")])}
+const t=performance.now(),k=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},await crypto.subtle.importKey("raw",p,"PBKDF2",false,["deriveBits"]),256),ms=performance.now()-t;
+{const t1=performance.now();let h1;for(let i=0;i<2000;i++)h1=md5(p);const m1=performance.now()-t1;R.unshift(["MD5",h1],["MD5 "+X("velocidad","speed"),"≈ "+Math.round(2000/m1*1000).toLocaleString(S.lang)+" hashes/s"]);const t2=performance.now(),sk=await scrypt(p,salt,16384,8,1,32),m2=performance.now()-t2;R.push(["scrypt (N=16384, r=8, p=1)",hx(sk)],["scrypt "+X("velocidad","speed"),"≈ "+(1000/m2).toFixed(1)+" hashes/s"])}
+{const sb=crypto.getRandomValues(new Uint8Array(16)),t3=performance.now(),bh=bcrypt(p,sb,10),m3=performance.now()-t3;R.push(["bcrypt (cost 10)",bh],["bcrypt "+X("velocidad","speed"),"≈ "+(1000/m3).toFixed(1)+" hashes/s"]);const t4=performance.now(),ah=argon2(p,salt,{m:4096,t:3,p:1,len:32,y:2}),m4=performance.now()-t4;R.push(["Argon2id (4 MiB, t=3, p=1)",hx(ah)],["Argon2id "+X("velocidad","speed"),"≈ "+(1000/m4).toFixed(1)+" hashes/s"])}
+R.push(["PBKDF2-SHA256 (600 000 it.)",hx(k)],[X("Sal (aleatoria)","Salt (random)"),hx(salt)],["PBKDF2 "+X("velocidad","speed"),"≈ "+(1000/ms).toFixed(1)+" "+X("hashes/s","hashes/s")]);msg("wm","",1);el("wo").innerHTML=kv(R)}}};
+
+const RS=[["maria_test","SHA-1","","8d6e34f987851aa599257d3831a1af040886842f"],["leo_test","SHA-256","x9Qf","c5a1785f918bcc590dd8249de308cd7904335491383901568d1e07c746c86428"],["kai_test","SHA-256","","62249369389075490555a758353aec61500c6218fa597252d52dc4bd0148f12d"],["pablo_test","MD5","","d8578edf8458ce06fbc5bb76a58c5ca4"]];
+TP.recovery={d:()=>X("Aprende cómo funciona un ataque de diccionario con cuatro cuentas ficticias. No acepta hashes externos: es un laboratorio de aprendizaje.","Learn how a dictionary attack works with four fictional accounts. It does not accept external hashes: it is a learning lab."),
+h:()=>`<p class="mut">${X("Cuentas de prueba (datos inventados)","Test accounts (made-up data)")}</p>${kv(RS.map(r=>[r[0],`${r[1]}${r[2]?" · "+X("sal","salt")+" "+r[2]:""}\n${r[3]}`]))}<label class="lb" for="dw">${X("Lista de palabras (una por línea)","Wordlist (one per line)")}</label><textarea id="dw" rows="7">123456\npassword\nqwerty\nsunshine\nletmein\ndragon\nmonkey\nabc123\niloveyou\nwelcome</textarea><div class="row2"><button class="btn p" id="dg">${X("Probar la lista","Try the list")}</button></div><div id="do" class="mt"></div><p class="note">${X("El formato delata el algoritmo (32 hex = MD5, 40 hex = SHA-1, 64 hex = SHA-256) y la sal obliga a repetir el trabajo para cada cuenta. Una contraseña que no está en ninguna lista y es larga (como una frase de varias palabras) resiste este ataque; por eso importan la longitud, la aleatoriedad y las funciones lentas.","The format reveals the algorithm (32 hex = MD5, 40 hex = SHA-1, 64 hex = SHA-256) and the salt forces the work to be repeated per account. A password that is in no list and is long (like a multi-word passphrase) resists this attack; that is why length, randomness and slow functions matter.")}</p>`,
+i(){el("dg").onclick=async()=>{const W=[...new Set(el("dw").value.split("\n").map(x=>x.trim()).filter(Boolean))].slice(0,5000),R=[];
+for(const[u,a,s,h]of RS){let f=null;for(const w of W)if((a==="MD5"?md5(enc.encode(s+w)):hx(await crypto.subtle.digest(a,enc.encode(s+w))))===h){f=w;break}R.push([u,f?X("Encontrada: ","Found: ")+f:X(`No está en la lista (${W.length} intentos)`,`Not in the list (${W.length} attempts)`)])}el("do").innerHTML=kv(R)}}};
+
+/* QR */
+function qrEncode(bytes){
+const DB=[16,28,44,64,86,108,124,154,182,216],EC=[10,16,26,18,24,16,18,22,22,26],NB=[1,1,1,2,2,4,4,4,5,5];
+let v=1;for(;v<=10;v++)if(bytes.length*8+4+(v<10?8:16)<=DB[v-1]*8)break;
+if(v>10)throw new Error("long");
+const cap=DB[v-1],bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>i&1)};
+put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+for(let p=0xEC;data.length<cap;p^=0xEC^0x11)data.push(p);
+const ex=[],lg=[];let x=1;for(let i=0;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x>255)x^=0x11D}
+const mul=(a,b)=>a&&b?ex[(lg[a]+lg[b])%255]:0;
+const gen=n=>{let g=[1];for(let i=0;i<n;i++){const h=Array(g.length+1).fill(0);g.forEach((c,j)=>{h[j]^=c;h[j+1]^=mul(c,ex[i])});g=h}return g};
+const rs=(d,n)=>{const g=gen(n),r=Array(n).fill(0);for(const b of d){const f=b^r.shift();r.push(0);if(f)g.slice(1).forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+const nb=NB[v-1],ec=EC[v-1],raw=cap+nb*ec,ns=nb-raw%nb,sl=Math.floor(raw/nb),B=[];
+for(let i=0,k=0;i<nb;i++){const dl=sl-ec+(i<ns?0:1),d=data.slice(k,k+dl);k+=dl;B.push([d,rs(d,ec)])}
+const all=[];for(let i=0;i<=sl-ec;i++)B.forEach(b=>{if(i<b[0].length)all.push(b[0][i])});for(let i=0;i<ec;i++)B.forEach(b=>all.push(b[1][i]));
+const ab=[];all.forEach(c=>{for(let i=7;i>=0;i--)ab.push(c>>i&1)});
+const n=v*4+17,m=Array.from({length:n},()=>Array(n).fill(0)),fn=Array.from({length:n},()=>Array(n).fill(false));
+const sf=(x,y,d)=>{if(x>=0&&y>=0&&x<n&&y<n){m[y][x]=d?1:0;fn[y][x]=true}};
+for(let i=0;i<n;i++){sf(6,i,i%2==0);sf(i,6,i%2==0)}
+for(const[cx,cy]of[[3,3],[n-4,3],[3,n-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));sf(cx+dx,cy+dy,d!=2&&d!=4)}
+if(v>=2){const na=Math.floor(v/7)+2,st=Math.ceil((v*4+4)/(na*2-2))*2,ps=[6];for(let p=n-7;ps.length<na;p-=st)ps.splice(1,0,p);
+ps.forEach((a,i)=>ps.forEach((b,j)=>{if(!((i==0&&j==0)||(i==0&&j==na-1)||(i==na-1&&j==0)))for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}))}
+const fmt=mk=>{let r=mk;for(let i=0;i<10;i++)r=(r<<1)^((r>>9)*0x537);const f=((mk<<10)|r)^0x5412,bt=i=>f>>i&1;
+for(let i=0;i<=5;i++)sf(8,i,bt(i));sf(8,7,bt(6));sf(8,8,bt(7));sf(7,8,bt(8));for(let i=9;i<15;i++)sf(14-i,8,bt(i));
+for(let i=0;i<8;i++)sf(n-1-i,8,bt(i));for(let i=8;i<15;i++)sf(8,n-15+i,bt(i));sf(8,n-8,1)};
+fmt(0);
+if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>11)*0x1F25);const b=v<<12|r;for(let i=0;i<18;i++){const bit=b>>i&1,a=n-11+i%3,c=Math.floor(i/3);sf(a,c,bit);sf(c,a,bit)}}
+let q=0;for(let r=n-1;r>=1;r-=2){if(r==6)r=5;for(let vt=0;vt<n;vt++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)==0?n-1-vt:vt;if(!fn[y][x]&&q<ab.length)m[y][x]=ab[q++]}}
+const mk=(M,y,x)=>[(x+y)%2==0,y%2==0,x%3==0,(x+y)%3==0,(Math.floor(x/3)+Math.floor(y/2))%2==0,x*y%2+x*y%3==0,(x*y%2+x*y%3)%2==0,((x+y)%2+x*y%3)%2==0][M];
+const ap=M=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!fn[y][x]&&mk(M,y,x))m[y][x]^=1};
+const pen=()=>{let s=0;for(let t=0;t<2;t++)for(let a=0;a<n;a++){let run=1;for(let b=1;b<n;b++){const c=t?m[b][a]:m[a][b],p=t?m[b-1][a]:m[a][b-1];if(c==p){run++;if(run==5)s+=3;else if(run>5)s++}else run=1}}
+for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++)if(m[y][x]==m[y][x+1]&&m[y][x]==m[y+1][x]&&m[y][x]==m[y+1][x+1])s+=3;return s};
+let best=0,bp=1e9;for(let M=0;M<8;M++){ap(M);fmt(M);const p=pen();if(p<bp){bp=p;best=M}ap(M)}
+ap(best);fmt(best);return m}
+
+TOOLS.push(["qr","utils","wrench",["Generador de QR","QR generator"],["Códigos QR para texto o enlaces.","QR codes for text or links."],0],["text","utils","wrench",["Texto y Unicode","Text and Unicode"],["Conversión y análisis de caracteres.","Character conversion and analysis."],0],["ip","utils","wrench",["Herramientas de IP","IP tools"],["Valida y clasifica IPv4 e IPv6.","Validate and classify IPv4 and IPv6."],0],["rand","utils","wrench",["Texto aleatorio","Random text"],["Cadenas con aleatoriedad criptográfica.","Strings from cryptographic randomness."],0],["file","utils","wrench",["Analizador de archivos","File analyzer"],["Tipo real, entropía y hash.","Real type, entropy and hash."],0]);
+const rndInt=n=>{const m=Math.floor(2**32/n)*n;let v;do{v=crypto.getRandomValues(new Uint32Array(1))[0]}while(v>=m);return v%n};
+
+TP.qr={d:()=>X("Genera códigos QR en tu navegador (corrección de errores M, hasta 213 bytes).","Generate QR codes in your browser (error correction M, up to 213 bytes)."),
+h:()=>`<label class="lb" for="qt">${X("Texto o enlace","Text or link")}</label><textarea id="qt" rows="3"></textarea><label class="lb" for="qs">${X("Tamaño del módulo","Module size")}: <b id="qv">8</b> px</label><input type="range" id="qs" min="3" max="16" value="8"><div class="row2"><button class="btn p" id="qg">${X("Generar","Generate")}</button><a class="btn" id="qd" hidden>${X("Descargar PNG","Download PNG")}</a></div><p id="qm" role="status"></p><canvas id="qc" hidden aria-label="QR" style="max-width:100%;height:auto;border-radius:8px"></canvas><p class="note">${X("El QR siempre va en negro sobre blanco para que lo lean todos los lectores. Se genera en local: el texto no se envía a ningún sitio. Un QR no es seguro por sí mismo: al escanear uno ajeno, comprueba el enlace antes de abrirlo.","The QR is always black on white so every reader can scan it. It is generated locally: the text is never sent anywhere. A QR is not safe by itself: when scanning someone else’s, check the link before opening it.")}</p>`,
+i(){el("qs").oninput=e=>el("qv").textContent=e.target.value;
+el("qg").onclick=()=>{const t=el("qt").value;if(!t)return msg("qm",X("Escribe un texto.","Write some text."),0);let m;try{m=qrEncode(enc.encode(t))}catch(e){return msg("qm",X("Texto demasiado largo (máx. 213 bytes).","Text too long (max 213 bytes)."),0)}
+const s=+el("qs").value,W=(m.length+8)*s,c=el("qc");c.width=c.height=W;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,W);g.fillStyle="#000";m.forEach((r,y)=>r.forEach((v,x)=>{if(v)g.fillRect((x+4)*s,(y+4)*s,s,s)}));c.hidden=false;
+c.toBlob(b=>{const a=el("qd");a.href=URL.createObjectURL(b);a.download="cipher-qr.png";a.hidden=false;a.onclick=e=>{if(window.claude){e.preventDefault();saveBlob(b,"cipher-qr.png","qm")}}});msg("qm",X("QR generado.","QR generated."),1)}}};
+
+TP.text={d:()=>X("Convierte mayúsculas y acentos y analiza cada carácter: punto de código Unicode, bytes UTF-8 y categoría.","Convert case and accents and analyze each character: Unicode code point, UTF-8 bytes and category."),
+h:()=>`<textarea id="xt" rows="5" aria-label="${X("Texto","Text")}"></textarea><div class="row2" id="xb">${[["u","MAYÚS / UPPER"],["l","minús / lower"],["t",X("Título","Title")],["a",X("Sin acentos","No accents")],["r",X("Invertir","Reverse")]].map(([k,n])=>`<button class="btn" data-c="${k}">${n}</button>`).join("")}</div><div id="xo2" class="mt"></div><p class="mut mt">${X("Primeros 40 caracteres","First 40 characters")}</p><div id="xtb"></div>`,
+i(){const T=el("xt"),cat=c=>/\p{L}/u.test(c)?X("letra","letter"):/\p{N}/u.test(c)?X("número","number"):/\p{P}/u.test(c)?X("puntuación","punctuation"):/\p{S}/u.test(c)?X("símbolo","symbol"):/\s/.test(c)?X("espacio","space"):X("otro","other");
+const st=()=>{const s=T.value,cp=[...s];el("xo2").innerHTML=kv([[X("Caracteres (puntos de código)","Characters (code points)"),cp.length],[X("Unidades UTF-16","UTF-16 units"),s.length],[X("Bytes UTF-8","UTF-8 bytes"),enc.encode(s).length],[X("Palabras","Words"),(s.match(/\S+/g)||[]).length],[X("Líneas","Lines"),s?s.split("\n").length:0]]);
+el("xtb").innerHTML=kv(cp.slice(0,40).map(c=>[c==="\n"?"↵":c===" "?"␣":c,"U+"+c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")+" · UTF-8 "+[...enc.encode(c)].map(v=>v.toString(16).padStart(2,"0")).join(" ")+" · "+cat(c)]))};
+T.oninput=st;el("xb").onclick=e=>{const k=e.target.dataset.c;if(!k)return;const s=T.value;T.value=k==="u"?s.toUpperCase():k==="l"?s.toLowerCase():k==="t"?s.toLowerCase().replace(/(^|\s)(\S)/g,(_,a,b)=>a+b.toUpperCase()):k==="a"?s.normalize("NFD").replace(/[\u0300-\u036f]/g,""):[...s].reverse().join("");st()};st()}};
+
+TP.ip={d:()=>X("Valida una dirección IPv4 o IPv6, la clasifica y muestra otras representaciones. No hace consultas a internet.","Validate an IPv4 or IPv6 address, classify it and show other representations. It makes no internet lookups."),
+h:()=>`<label class="lb" for="ii">${X("Dirección IP","IP address")}</label><input type="text" id="ii" value="192.168.1.10" autocomplete="off" style="max-width:360px"><div class="row2"><button class="btn p" id="ig">${X("Analizar","Analyze")}</button></div><p id="im" role="status"></p><div id="io"></div>`,
+i(){const go=()=>{const v=el("ii").value.trim(),m4=v.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);let R;msg("im","",1);
+if(m4&&m4.slice(1).every(x=>+x<=255)){const o=m4.slice(1).map(Number),n=((o[0]*256+o[1])*256+o[2])*256+o[3],[a,b,c]=o;
+const t=a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168)?X("Privada (RFC 1918)","Private (RFC 1918)"):a===127?"Loopback":a===169&&b===254?"Link-local":a===100&&b>=64&&b<=127?"CGNAT (100.64.0.0/10)":a>=224&&a<=239?"Multicast":a===0?X("Esta red (0.0.0.0/8)","This network (0.0.0.0/8)"):a>=240?X("Reservada","Reserved"):(a===192&&b===0&&c===2)||(a===198&&b===51&&c===100)||(a===203&&b===0&&c===113)?X("Documentación","Documentation"):X("Pública","Public");
+R=[["IPv4",o.join(".")],[X("Tipo","Type"),t],[X("Decimal","Decimal"),n],["Hex","0x"+n.toString(16).padStart(8,"0")],[X("Binario","Binary"),o.map(x=>x.toString(2).padStart(8,"0")).join(".")]]}
+else try{if(!v.includes(":"))throw 0;new URL("http://["+v+"]/");R=[["IPv6",v]];if(v.includes("."))R.push([X("Tipo","Type"),X("IPv6 con IPv4 incrustada","IPv6 with embedded IPv4")]);else{const h=s=>s?s.split(":"):[];let p;if(v.includes("::")){const[a,b]=v.split("::"),A=h(a),B=h(b);p=[...A,...Array(8-A.length-B.length).fill("0"),...B]}else p=v.split(":");if(p.length!==8)throw 0;
+const f=p.map(x=>x.padStart(4,"0").toLowerCase()),g=parseInt(f[0],16),j=f.join(""),t=/^0+$/.test(j)?X("No especificada (::)","Unspecified (::)"):/^0+1$/.test(j)?"Loopback (::1)":(g&0xffc0)===0xfe80?"Link-local (fe80::/10)":(g&0xfe00)===0xfc00?X("Local única (fc00::/7)","Unique local (fc00::/7)"):(g&0xff00)===0xff00?"Multicast":f[0]==="2001"&&f[1]==="0db8"?X("Documentación","Documentation"):(g&0xe000)===0x2000?X("Unicast global","Global unicast"):X("Otra / reservada","Other / reserved");R.push([X("Forma completa","Expanded"),f.join(":")],[X("Tipo","Type"),t])}}catch(e){el("io").innerHTML="";return msg("im",X("No es una IPv4 ni una IPv6 válida.","Not a valid IPv4 or IPv6 address."),0)}
+el("io").innerHTML=kv(R)};el("ig").onclick=go;el("ii").onkeydown=e=>{if(e.key==="Enter")go()};go()}};
+
+TP.rand={d:()=>X("Cadenas aleatorias con la aleatoriedad criptográfica del navegador.","Random strings from the browser’s cryptographic randomness."),
+h:()=>`<div class="row2"><select id="ry" aria-label="${X("Tipo","Type")}"><option>${X("Alfanumérico","Alphanumeric")}</option><option>Hex</option><option>Base64url</option><option>${X("Dígitos","Digits")}</option><option>${X("Letras","Letters")}</option><option>${X("Palabras (lorem)","Words (lorem)")}</option></select><label>${X("Longitud","Length")} <input type="number" id="rl" min="1" max="1000" value="32" style="width:90px"></label><button class="btn p" id="rgo">${X("Generar","Generate")}</button><button class="btn" id="rcp">${X("Copiar","Copy")}</button></div><code class="out mt" id="rout"></code>`,
+i(){const W="lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim minim veniam quis nostrud exercitation ullamco laboris nisi aliquip".split(" "),
+CS=["ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789","0123456789abcdef","ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_","0123456789","ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"];
+el("rgo").onclick=()=>{const n=Math.min(1000,Math.max(1,+el("rl").value||1)),y=el("ry").selectedIndex;el("rout").textContent=y===5?Array.from({length:n},()=>W[rndInt(W.length)]).join(" "):Array.from({length:n},()=>CS[y][rndInt(CS[y].length)]).join("")};
+el("rcp").onclick=e=>cp(el("rout").textContent,e.target);el("rgo").click()}};
+
+TP.file={d:()=>X("Identifica el tipo real de un archivo por su firma, mide su entropía y calcula su SHA-256. No sale de tu dispositivo.","Identify a file’s real type by its signature, measure its entropy and compute its SHA-256. It never leaves your device."),
+h:()=>`<input type="file" id="fi" aria-label="${X("Archivo","File")}"><p id="fm" role="status"></p><div id="fo"></div><p class="note">${X("La firma (primeros bytes) indica el formato real aunque cambien la extensión. La entropía va de 0 a 8 bits por byte: valores altos (>7,5) suelen indicar datos comprimidos o cifrados; valores bajos, texto o datos con estructura. Son indicios, no pruebas. Límite: 100 MB.","The signature (first bytes) shows the real format even if the extension was changed. Entropy ranges from 0 to 8 bits per byte: high values (>7.5) usually indicate compressed or encrypted data; low values, text or structured data. These are hints, not proof. Limit: 100 MB.")}</p>`,
+i(){const SG=[[[0x25,0x50,0x44,0x46],"PDF",["pdf"]],[[0x50,0x4B,3,4],"ZIP (o DOCX, XLSX, APK, JAR…)",["zip","docx","xlsx","pptx","apk","jar","odt","epub"]],[[0x89,0x50,0x4E,0x47],"PNG",["png"]],[[0xFF,0xD8,0xFF],"JPEG",["jpg","jpeg"]],[[0x47,0x49,0x46,0x38],"GIF",["gif"]],[[0x1F,0x8B],"GZIP",["gz","tgz"]],[[0x37,0x7A,0xBC,0xAF,0x27,0x1C],"7-Zip",["7z"]],[[0x52,0x61,0x72,0x21],"RAR",["rar"]],[[0x7F,0x45,0x4C,0x46],X("Ejecutable ELF","ELF executable"),["","elf","so","bin"]],[[0x4D,0x5A],X("Ejecutable de Windows (MZ)","Windows executable (MZ)"),["exe","dll","sys"]],[[0x49,0x44,0x33],"MP3 (ID3)",["mp3"]],[[0x53,0x51,0x4C,0x69,0x74,0x65],"SQLite",["db","sqlite","sqlite3"]],[[0x52,0x49,0x46,0x46],"RIFF (WAV, AVI, WebP)",["wav","avi","webp"]]];
+el("fi").onchange=async()=>{const f=el("fi").files[0];if(!f)return;if(f.size>1e8)return msg("fm",X("Máximo 100 MB.","100 MB maximum."),0);msg("fm",X("Analizando…","Analyzing…"),1);
+try{const buf=await f.arrayBuffer(),b=new Uint8Array(buf),cnt=new Uint32Array(256);for(let i=0;i<b.length;i++)cnt[b[i]]++;let H=0;if(b.length)cnt.forEach(c=>{if(c){const p=c/b.length;H-=p*Math.log2(p)}});
+let hit=SG.find(s=>s[0].every((v,i)=>b[i]===v)),det=hit?hit[1]:null,ex=hit?hit[2]:null;
+if(!det&&b.length>8&&String.fromCharCode(...b.slice(4,8))==="ftyp"){det="MP4 / MOV";ex=["mp4","mov","m4a"]}
+if(!det){const s=b.slice(0,4096);if(s.length&&!s.includes(0)&&s.filter(v=>v<9||(v>13&&v<32)).length<s.length*.01){det=X("Texto (probable)","Text (probable)");ex=null}}
+const e=(f.name.split(".").pop()||"").toLowerCase(),R=[[X("Archivo","File"),f.name],[X("Tamaño","Size"),f.size.toLocaleString(S.lang)+" B"],[X("Tipo declarado","Declared type"),f.type||"—"],[X("Tipo detectado","Detected type"),det||X("Desconocido","Unknown")]];
+if(ex&&!ex.includes(e))R.push([X("Aviso","Warning"),X(`La extensión «.${e}» no coincide con el contenido detectado.`,`The extension “.${e}” does not match the detected content.`)]);
+R.push([X("Entropía","Entropy"),H.toFixed(2)+" / 8 "+(H>7.5?X("(probablemente comprimido o cifrado)","(probably compressed or encrypted)"):H<5?X("(texto o datos estructurados)","(text or structured data)"):X("(mixto)","(mixed)"))],["SHA-256",hx(await crypto.subtle.digest("SHA-256",buf))],[X("Primeros 32 bytes","First 32 bytes"),[...b.slice(0,32)].map(v=>v.toString(16).padStart(2,"0")).join(" ")]);
+el("fo").innerHTML=kv(R);msg("fm","",1)}catch(x){msg("fm",X("No se pudo leer el archivo.","Could not read the file."),0)}}}};
+
+/* MD5 y scrypt (verificados frente a hashlib) */
+function md5(b){const K=Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*2**32)>>>0),S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+const l=b.length,n=(((l+8)>>6)+1)*16,w=new Uint32Array(n);for(let i=0;i<l;i++)w[i>>2]|=b[i]<<(i%4*8);w[l>>2]|=0x80<<(l%4*8);w[n-2]=(l*8)>>>0;w[n-1]=Math.floor(l/2**29);
+let a0=0x67452301,b0=0xefcdab89|0,c0=0x98badcfe|0,d0=0x10325476;
+for(let o=0;o<n;o+=16){let A=a0,B=b0,C=c0,D=d0;for(let i=0;i<64;i++){let F,g;if(i<16){F=(B&C)|(~B&D);g=i}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16}else if(i<48){F=B^C^D;g=(3*i+5)%16}else{F=C^(B|~D);g=7*i%16}
+F=(F+A+K[i]+w[o+g])|0;A=D;D=C;C=B;const s=S[((i>>4)<<2)|(i%4)];B=(B+((F<<s)|(F>>>(32-s))))|0}
+a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0}
+return[a0,b0,c0,d0].map(v=>[0,8,16,24].map(s=>((v>>>s)&255).toString(16).padStart(2,"0")).join("")).join("")}
+const salsa=B=>{const x=B.slice(),R=(a,b)=>(a<<b)|(a>>>(32-b));
+for(let i=0;i<4;i++){x[4]^=R(x[0]+x[12],7);x[8]^=R(x[4]+x[0],9);x[12]^=R(x[8]+x[4],13);x[0]^=R(x[12]+x[8],18);x[9]^=R(x[5]+x[1],7);x[13]^=R(x[9]+x[5],9);x[1]^=R(x[13]+x[9],13);x[5]^=R(x[1]+x[13],18);x[14]^=R(x[10]+x[6],7);x[2]^=R(x[14]+x[10],9);x[6]^=R(x[2]+x[14],13);x[10]^=R(x[6]+x[2],18);x[3]^=R(x[15]+x[11],7);x[7]^=R(x[3]+x[15],9);x[11]^=R(x[7]+x[3],13);x[15]^=R(x[11]+x[7],18);
+x[1]^=R(x[0]+x[3],7);x[2]^=R(x[1]+x[0],9);x[3]^=R(x[2]+x[1],13);x[0]^=R(x[3]+x[2],18);x[6]^=R(x[5]+x[4],7);x[7]^=R(x[6]+x[5],9);x[4]^=R(x[7]+x[6],13);x[5]^=R(x[4]+x[7],18);x[11]^=R(x[10]+x[9],7);x[8]^=R(x[11]+x[10],9);x[9]^=R(x[8]+x[11],13);x[10]^=R(x[9]+x[8],18);x[12]^=R(x[15]+x[14],7);x[13]^=R(x[12]+x[15],9);x[14]^=R(x[13]+x[12],13);x[15]^=R(x[14]+x[13],18)}
+const o=new Uint32Array(16);for(let i=0;i<16;i++)o[i]=x[i]+B[i];return o};
+const bm=(B,r)=>{let X=B.slice((2*r-1)*16,2*r*16);const Y=[];for(let i=0;i<2*r;i++){X=salsa(X.map((v,q)=>v^B[i*16+q]));Y.push(X)}const O=new Uint32Array(32*r);Y.forEach((y,i)=>O.set(y,(i%2?r+(i>>1):i>>1)*16));return O};
+async function scrypt(pw,salt,N,r,p,len){const pb=async(s,sa,l)=>new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:sa,iterations:1,hash:"SHA-256"},await crypto.subtle.importKey("raw",s,"PBKDF2",false,["deriveBits"]),l*8)),B=await pb(pw,salt,p*128*r),w=32*r;
+for(let k=0;k<p;k++){let X=new Uint32Array(B.buffer.slice(k*128*r,(k+1)*128*r));const V=[];for(let i=0;i<N;i++){V.push(X);X=bm(X,r)}
+for(let i=0;i<N;i++){const Vj=V[X[(2*r-1)*16]&(N-1)],T=new Uint32Array(w);for(let q=0;q<w;q++)T[q]=X[q]^Vj[q];X=bm(T,r)}
+B.set(new Uint8Array(X.buffer),k*128*r)}
+return pb(pw,B,len)}
+
+
+const Lx0=0;
+function applyLang(){const en=S.lang==="en";for(const A of[PZ,ART,AF])A.forEach(o=>{if(!o._es){o._es={};if(o.en)for(const k in o.en)o._es[k]=o[k]}const s=en&&o.en?o.en:o._es;for(const k in s)o[k]=s[k]})}
+const E=(o,en,src)=>{o.en=en;if(src)o.src=src;return o};
+PZ.push(
+E({n:"Código de ceros y unos",lv:"Initiate",i:"Un archivo contiene solo ceros y unos agrupados de ocho en ocho.",o:"Conviértelo a texto y escribe la última palabra.",d:"01101100 01100001 00100000 01110000 01100001 01101100 01100001 01100010 01110010 01100001 00100000 01100101 01110011 00100000 01100101 01110011 01110000 01100101 01101010 01101111",h:["Ocho bits forman un byte; cada byte es un carácter.","Usa Codificadores en modo Binario y pulsa Decodificar.","Las letras minúsculas empiezan en 01100001 (la «a»)."],e:"Era ASCII escrito en binario: cada carácter ocupa un byte. Codificar no es cifrar; basta conocer el formato.",a:"0d6844b58ddbcff860fbc4a1d3024f5bcc4893eeb111142a945ac7dbf75c2fe5"},
+{n:"Zeros and ones",i:"A file contains only zeros and ones grouped in eights.",o:"Convert it to text and write the last word.",h:["Eight bits make a byte; each byte is a character.","Use Encoders in Binary mode and press Decode.","Lowercase letters start at 01100001 (the “a”)."],e:"It was ASCII written in binary: each character takes one byte. Encoding is not encryption; knowing the format is enough."}),
+E({n:"Un solo byte",lv:"Cryptographer",i:"Estos bytes (en hexadecimal) se combinaron con XOR usando una única clave de un byte.",o:"Recupera el texto y escribe la palabra final.",d:"3f 36 7a 2e 3f 22 2e 35 7a 3f 29 7a 39 35 28 2e 35 7a 2a 3f 28 35 7a 36 3b 7a 2a 3b 36 3b 38 28 3b 7a 3f 29 7a 39 35 38 3b 36 2e 35",h:["Solo hay 256 claves posibles: la fuerza bruta es trivial.","En español el carácter más frecuente suele ser el espacio (0x20): el byte más repetido XOR 0x20 delata la clave.","La clave es un carácter imprimible. La herramienta XOR de Criptografía clásica acepta claves de un carácter."],e:"XOR con una clave de un byte se rompe en segundos: se prueban las 256 claves o se usa la frecuencia del espacio. Una clave aleatoria tan larga como el mensaje y de un solo uso (one-time pad) sería irrompible, pero entonces el problema pasa a ser la clave.",a:"b84603d013a0c814f3fb0fe093c79c6082ba37b947ca39d3eacb45610d215f3d"},
+{n:"A single byte",i:"These bytes (in hexadecimal) were combined with XOR using a single one-byte key.",o:"Recover the text and write the final word.",h:["There are only 256 possible keys: brute force is trivial.","In Spanish the most frequent character is usually the space (0x20): the most repeated byte XOR 0x20 reveals the key.","The key is a printable character. The XOR tool in Classic ciphers accepts one-character keys."],e:"XOR with a one-byte key breaks in seconds: try all 256 keys or use the space frequency. A random key as long as the message, used once (one-time pad), would be unbreakable, but then the key becomes the problem."}),
+E({n:"Alcance",lv:"Architect",i:"Te asignan la red 192.168.4.0/22 y quieres configurar el último host utilizable de su rango.",o:"Escribe la última dirección de host utilizable (no el broadcast).",d:"192.168.4.0/22",h:["/22 deja 10 bits de host: 1024 direcciones.","La máscara es 255.255.252.0, así que el tercer octeto va de 4 a 7.","El broadcast es 192.168.7.255; el último host es la dirección anterior."],e:"El rango es 192.168.4.0–192.168.7.255: broadcast 192.168.7.255 y último host utilizable 192.168.7.254. Los routers hacen este cálculo para agrupar rutas (agregación).",a:"4e311c2ecbf3cb138192c4ffca5799e1f65e94a5e4a3bc9521d233162c525d9b"},
+{n:"Reach",i:"You are assigned the network 192.168.4.0/22 and want to configure the last usable host in its range.",o:"Write the last usable host address (not the broadcast).",h:["/22 leaves 10 host bits: 1024 addresses.","The mask is 255.255.252.0, so the third octet runs from 4 to 7.","The broadcast is 192.168.7.255; the last host is the address before it."],e:"The range is 192.168.4.0–192.168.7.255: broadcast 192.168.7.255 and last usable host 192.168.7.254. Routers do this calculation to aggregate routes."}));
+E(PZ[0],{n:"Layers",i:"A message arrived with no sender. It looks like noise, but it has structure.",o:"Recover the original text and write the word it asks for.",h:["Only the characters 0-9 and a-f appear.","It is hexadecimal: each pair of characters is a byte. Convert it to text (you can use Encoders).","The result is still unreadable and ends in “=”, typical of Base64. Apply another layer."],e:"There were two layers: Base64 inside hexadecimal. Neither encrypts anything; anyone can reverse them without a key. Recognizing the alphabet and the “=” padding is the key."});
+E(PZ[1],{n:"Shift",i:"You intercept a short note. The words keep their length.",o:"Decrypt it and write the last word.",h:["Only letters change; spaces stay.","Each letter seems shifted by the same amount in the alphabet.","A two-letter word at the start is usually “la”, “el” or “de”. Which shift turns “sh” into “la”?"],e:"It was a Caesar cipher (shift 7). With so few combinations (25) it falls to brute force or to word-length and frequency analysis."});
+E(PZ[2],{n:"The lab key",i:"This text resists frequency analysis: the same letter changes depending on its position.",o:"Decrypt it and write the keyword mentioned at the end.",h:["It is polyalphabetic: several shift alphabets are used in rotation.","It is Vigenère. The key is a word that repeats; think of this lab’s name.","With the right key, the first word of the plaintext is “descifra”."],e:"Vigenère with the key “cipher”. It resisted for centuries because it flattens frequencies, but the repeating key allows it to be broken (Kasiski method). Today it is only educational."});
+E(PZ[3],{n:"Border",i:"A host has the address 172.16.45.200/21 and you need to know where its network ends.",o:"Write the broadcast address of its network.",h:["/21 means the first 21 bits identify the network; the mask is 255.255.248.0.","Only the third octet changes: 248 = 11111000, so 3 host bits remain in it.","The network starts at 172.16.40.0 and spans 8 values of the third octet. The broadcast has all host bits set to 1."],e:"Network 172.16.40.0/21, third octet 40-47 and broadcast 172.16.47.255. It is the same calculation routers do to decide whether a destination is local."});
+E(PZ[4],{n:"Fingerprint",i:"You have a SHA-256 hash and a list of candidate words. Only one word produces exactly that fingerprint.",o:"Find out which word it is.",h:["You do not “decrypt” a hash: you compute the hash of each candidate and compare.","Use the Hashing tool (SHA-256), lowercase and without spaces.","If a single character changes, the hash is completely different (avalanche effect)."],e:"This is how integrity is verified or a guess confirmed: compute and compare. It is the basis of the dictionary attack, which is why real passwords are stored with slow, salted functions."});
+const SRC=(u,l)=>[u,l];
+E(ART[0],{t:"From Caesar to AES",c:"Cryptography",d:"Beginner",s:"Two thousand years of ciphers, from substitution to modern mathematics.",b:"According to Suetonius, Julius Caesar used a three-letter shift. In the 16th century Vigenère popularized using several alphabets, later broken by Kasiski’s method (1863). With machines like Enigma, encryption became mechanical. DES was standardized in 1977; AES, chosen in 2001 after a public competition (the Rijndael algorithm), replaced it. Kerckhoffs’s principle: security should depend on the key, not on keeping the algorithm secret.",k:"Kerckhoffs, key, block cipher"},[["https://csrc.nist.gov/pubs/fips/197/final","NIST FIPS 197 (AES)"],["https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle","Kerckhoffs’s principle"]]);
+E(ART[1],{t:"Steganography: hiding in plain sight",c:"Steganography",d:"Beginner",s:"Concealing that a message exists, not just its content.",b:"Herodotus recounts in his Histories messages hidden under wax on tablets. Today, for example, the least significant bits of an image are modified: the change is imperceptible to the eye, but statistical analysis (steganalysis) can detect it. Hiding is not encrypting: the sensible approach is to encrypt first and then hide.",k:"LSB, steganalysis, capacity"},[["https://en.wikipedia.org/wiki/Steganography","Steganography (Wikipedia)"]]);
+E(ART[2],{t:"From HOSTS.TXT to DNS",c:"Networks",d:"Intermediate",s:"How names were resolved before DNS existed.",b:"In ARPANET’s early years, a single centrally maintained table (HOSTS.TXT) mapped names to addresses and every machine downloaded it. As the network grew it did not scale. Paul Mockapetris designed DNS in 1983 as a hierarchical, distributed database, consolidated in RFC 1034 and 1035 (1987).",k:"RFC, hierarchy, resolver"},[["https://www.rfc-editor.org/rfc/rfc1034","RFC 1034"],["https://www.rfc-editor.org/rfc/rfc1035","RFC 1035"]]);
+E(ART[3],{t:"What is a hash",c:"Cryptography",d:"Beginner",s:"One-way fingerprints and where they fail.",b:"A hash function turns any data into a fixed-size fingerprint; the same data always gives the same fingerprint and a minimal change alters it completely. Inverting it or finding two inputs with the same fingerprint must be infeasible. MD5 and SHA-1 stopped being secure against collisions (the first SHA-1 collision was published in 2017). For passwords you need slow, salted functions.",k:"collision, avalanche, salt"},[["https://shattered.io","SHAttered (SHA-1 collision)"]]);
+E(ART[4],{t:"Metadata: what your photo tells",c:"Privacy",d:"Beginner",s:"The invisible data that travels with your files.",b:"A photo can carry camera model, date, software and GPS coordinates in its EXIF. Some platforms remove them on upload, but not all and not always: do not assume it. Check and remove metadata before sharing, privately or publicly.",k:"EXIF, GPS"},[["https://en.wikipedia.org/wiki/Exif","Exif (Wikipedia)"]]);
+E(ART[5],{t:"ARPANET: the first message",c:"Internet history",d:"Beginner",s:"October 29, 1969, between two universities.",b:"According to participants’ accounts, on October 29, 1969 an attempt was made to send “LOGIN” from UCLA to the Stanford Research Institute; the system crashed after the first two letters and “LO” arrived. It was later restored and the message was completed the same day.",k:"ARPANET, packet switching"},[["https://en.wikipedia.org/wiki/ARPANET","ARPANET (Wikipedia)"]]);
+ART.push(
+E({t:"Cómo funciona TLS",c:"Protocolos",d:"Intermedio",m:5,s:"El saludo que protege casi todo lo que haces en la web.",b:"TLS 1.3 completa el saludo en un viaje de ida y vuelta: el cliente envía los grupos criptográficos que admite y una parte de su clave efímera; el servidor responde con la suya, su certificado y una prueba de que posee la clave privada correspondiente. Ambos derivan las mismas claves de sesión y el resto del saludo ya va cifrado. Como las claves son efímeras, robar después la clave del servidor no permite descifrar tráfico antiguo (secreto hacia adelante). Los datos se protegen con cifrado autenticado (AEAD), como AES-GCM o ChaCha20-Poly1305.",k:"certificado, secreto hacia adelante, AEAD",r:[["#/deep/web","Tecnología web"]]},
+{t:"How TLS works",c:"Protocols",d:"Intermediate",s:"The handshake that protects almost everything you do on the web.",b:"TLS 1.3 completes the handshake in one round trip: the client sends the cryptographic groups it supports and part of its ephemeral key; the server answers with its own, its certificate and proof that it holds the matching private key. Both derive the same session keys and the rest of the handshake is already encrypted. Because the keys are ephemeral, stealing the server key later does not allow decrypting old traffic (forward secrecy). Data is protected with authenticated encryption (AEAD), such as AES-GCM or ChaCha20-Poly1305.",k:"certificate, forward secrecy, AEAD"},[["https://www.rfc-editor.org/rfc/rfc8446","RFC 8446 (TLS 1.3)"]]),
+E({t:"Contraseñas: por qué importa la longitud",c:"Seguridad digital",d:"Principiante",m:4,s:"Qué recomienda hoy la guía NIST y por qué.",b:"La guía NIST SP 800-63B recomienda priorizar la longitud, admitir frases largas y gestores de contraseñas, comprobar las contraseñas nuevas contra listas de claves filtradas y no imponer reglas de composición ni cambios periódicos sin motivo. La razón: las reglas («una mayúscula y un símbolo») producen patrones previsibles, mientras que cada carácter extra multiplica el esfuerzo del atacante. Una frase de varias palabras aleatorias es más fuerte y más fácil de recordar que «P@ssw0rd!». La mejor defensa sigue siendo una contraseña única por servicio y un segundo factor.",k:"entropía, NIST, gestor de contraseñas",r:[["#/pass/pwstr","Analizador de contraseñas"],["#/pass/pwgen","Generador"]]},
+{t:"Passwords: why length matters",c:"Digital security",d:"Beginner",s:"What NIST guidance recommends today and why.",b:"NIST SP 800-63B guidance recommends prioritizing length, allowing long passphrases and password managers, checking new passwords against breached lists and not imposing composition rules or periodic changes without reason. The reason: rules (“one capital and one symbol”) produce predictable patterns, while every extra character multiplies the attacker’s effort. A phrase of several random words is stronger and easier to remember than “P@ssw0rd!”. The best defense is still a unique password per service plus a second factor.",k:"entropy, NIST, password manager"},[["https://pages.nist.gov/800-63-3/sp800-63b.html","NIST SP 800-63B"]]),
+E({t:"Cifrado de extremo a extremo y metadatos",c:"Privacidad",d:"Intermedio",m:4,s:"Qué protege el E2E y qué deja a la vista.",b:"En el cifrado de extremo a extremo, los mensajes se cifran en el dispositivo emisor y solo se descifran en el del receptor; el servicio que los transporta ve únicamente texto cifrado. Protocolos como el de Signal añaden intercambio de claves y renovación continua para limitar el daño si una clave se filtra. No protege los metadatos (quién, cuándo, cuánto) ni lo que ocurre en los extremos: una copia de seguridad sin cifrar, un dispositivo comprometido o una captura de pantalla anulan la protección. Verificar la huella de seguridad de tu contacto ayuda a evitar ataques de intermediario.",k:"E2E, metadatos, intermediario",r:[["#/crypto/aes","AES-GCM"],["#/deep/privacy","Privacidad digital"]]},
+{t:"End-to-end encryption and metadata",c:"Privacy",d:"Intermediate",s:"What E2E protects and what it leaves visible.",b:"In end-to-end encryption, messages are encrypted on the sender’s device and only decrypted on the recipient’s; the service carrying them sees only ciphertext. Protocols like Signal’s add key exchange and continuous key renewal to limit the damage if a key leaks. It does not protect metadata (who, when, how much) or what happens at the endpoints: an unencrypted backup, a compromised device or a screenshot defeats the protection. Verifying your contact’s safety number helps prevent man-in-the-middle attacks.",k:"E2E, metadata, man-in-the-middle"},[["https://signal.org/docs/","Signal documentation"]]));
+const ESRC=[["Kryptos","https://en.wikipedia.org/wiki/Kryptos"],["Cicada 3301","https://en.wikipedia.org/wiki/Cicada_3301"],["Voynich","https://en.wikipedia.org/wiki/Voynich_manuscript"],["PGP","https://en.wikipedia.org/wiki/Pretty_Good_Privacy"],["Enigma","https://en.wikipedia.org/wiki/Enigma_machine"]];
+const AFE=[{t:"Kryptos",f:["Sculpture by Jim Sanborn installed in 1990 at CIA headquarters, with four encrypted passages.","Three of them (K1–K3) were publicly solved; K4 was still unsolved as far as I know."],s:["Hypotheses about K4’s method and meaning are unconfirmed."]},
+{t:"Cicada 3301",f:["Between 2012 and 2014, series of anonymous puzzles appeared combining steganography, cryptography and physical clues.","Many participants documented how they solved each stage."],s:["Who was behind it and why was never officially confirmed; theories (recruitment, a collective, etc.) lack evidence."]},
+{t:"The Voynich manuscript",f:["A codex radiocarbon-dated to the early 15th century, written in an unknown system.","It is kept at Yale’s Beinecke Library."],s:["It has been proposed to be a language, a code or a forgery; there is no consensus or verified decipherment."]},
+{t:"PGP and the Zimmermann case",f:["Phil Zimmermann published PGP in 1991, when strong encryption was subject to US export controls.","A federal investigation was closed in 1996 without charges."],s:[]},
+{t:"Enigma",f:["Polish mathematicians and later Bletchley Park attacked the machine; flaws in how it was operated were decisive.","The work was kept secret for decades."],s:["How much it shortened the war is a debated estimate, not a fact."]}];
+AF.forEach((a,i)=>{a.en=AFE[i];a.src=[[ESRC[i][1],"Wikipedia"]]});
+AF.push(
+E({t:"El mensaje de Arecibo",f:["El 16 de noviembre de 1974 se emitió desde el radiotelescopio de Arecibo un mensaje de 1679 bits dirigido al cúmulo M13.","1679 es producto de dos primos (23 × 73), lo que sugiere cómo ordenarlo en una imagen."],s:["Se ha presentado una formación en un campo de cultivo de 2001 como una «respuesta»; no hay pruebas de origen extraterrestre."]},
+{t:"The Arecibo message",f:["On November 16, 1974 a 1679-bit message aimed at the M13 cluster was broadcast from the Arecibo radio telescope.","1679 is the product of two primes (23 × 73), which hints at how to arrange it into an image."],s:["A 2001 crop formation has been presented as a “reply”; there is no evidence of extraterrestrial origin."]},[["https://en.wikipedia.org/wiki/Arecibo_message","Wikipedia"]]),
+E({t:"La señal «Wow!»",f:["El 15 de agosto de 1977 el radiotelescopio Big Ear registró una señal intensa en banda estrecha; el astrónomo Jerry Ehman anotó «Wow!» en la impresión.","No se ha vuelto a detectar una señal igual."],s:["Su origen sigue sin explicarse; las hipótesis (incluida la artificial) no están confirmadas."]},
+{t:"The “Wow!” signal",f:["On August 15, 1977 the Big Ear radio telescope recorded a strong narrowband signal; astronomer Jerry Ehman wrote “Wow!” on the printout.","A matching signal has not been detected again."],s:["Its origin remains unexplained; hypotheses (including an artificial one) are unconfirmed."]},[["https://en.wikipedia.org/wiki/Wow!_signal","Wikipedia"]]));
+
+
+TP.net.hEn=()=>`<div class="art">
+<h3>A network of networks</h3><p>The internet is not a single entity: it is the interconnection of tens of thousands of independent networks (operators, universities, companies, clouds). Each is an <b>autonomous system (AS)</b> with its own traffic policy. None governs the whole; it works because they all agree to speak the same protocols.</p>
+<svg viewBox="0 0 700 90" role="img" aria-label="Path: browser, DNS, ISP, BGP networks, CDN or server" style="width:100%;max-width:700px;fill:none;stroke:var(--v2);stroke-width:1.5">${["Browser","DNS","ISP","Networks (BGP)","CDN / server"].map((s,i)=>`<rect x="${i*140}" y="25" width="120" height="40" rx="8"/><text x="${i*140+60}" y="50" text-anchor="middle" fill="var(--tx)" stroke="none" font-size="13">${s}</text>${i<4?`<path d="M${i*140+120} 45h20"/>`:""}`).join("")}</svg>
+<h3>IP addresses</h3><p>Every device needs an address to receive data. <b>IPv4</b> uses 32 bits (about 4.3 billion addresses, not enough today); <b>IPv6</b> uses 128 bits. To offset IPv4 scarcity, <b>NAT</b> lets many devices on a local network share one public address: your router translates incoming and outgoing connections.</p>
+<h3>DNS: names to addresses</h3><p>Humans use names; machines use addresses. DNS is a hierarchical, distributed database: the root (13 root server identities, replicated in hundreds of locations), top-level domains (.com, .es) and each domain’s authoritative servers. Normally your <b>resolver</b> (your ISP’s or a public one) makes the queries for you and caches the answers. That resolver can see which domains you look up, even though page content is encrypted; DoH and DoT encrypt the query in transit, but the resolver still sees it.</p>
+<h3>TCP, UDP and ports</h3><p><b>TCP</b> establishes a connection and guarantees that data arrives complete and in order (it retransmits what is lost). <b>UDP</b> sends packets without a connection or guarantees, but with lower latency: it is used by DNS, video calls and QUIC, which HTTP/3 runs on. <b>Ports</b> (0–65535) tell which service receives the data at one address; by convention, 443 is HTTPS and 53 is DNS.</p>
+<h3>Routing and BGP</h3><p>Inside an AS, internal protocols are used; between ASes, <b>BGP</b> is used, with which each network announces which address blocks it can reach. Route choice depends on commercial agreements and policy, not just the shortest distance. BGP relies largely on trust: a wrong announcement can divert traffic. A documented case is February 2008, when an operator in Pakistan mistakenly announced YouTube routes and left the service unreachable for much of the world for a while.</p>
+<h3>CDNs and data centers</h3><p>Servers live in <b>data centers</b>. A <b>CDN</b> keeps copies of content at many points close to users and, using <i>anycast</i> addressing, sends each request to the nearest node. This reduces latency and absorbs load.</p>
+<h3>What happens when you open a page</h3><ol><li>The browser parses the URL and checks its cache.</li><li>It asks DNS for the domain’s IP.</li><li>It opens a TCP connection (or QUIC over UDP) to the server, crossing several networks.</li><li>It negotiates TLS: verifies the server’s certificate and agrees on session keys.</li><li>It sends the already-encrypted HTTP request.</li><li>It receives the HTML and requests the resources it references (CSS, JS, images), often from a CDN.</li><li>It builds the DOM, applies styles, runs JavaScript and draws the page.</li></ol>
+<p class="note">Test yourself: the <a href="#/puzzles/puz">“Border”</a> challenge uses real IP addressing.</p></div>`;
+
+TP.web.hEn=()=>`<div class="art">
+<h3>Client and server over HTTP</h3><p>The web works on a request–response model: the client sends a <b>method</b> (GET to read, POST to send data, PUT and DELETE to change or remove), a path and some <b>headers</b>; the server answers with a <b>status code</b> (200 OK, 301 redirect, 404 not found, 500 server error), headers and, usually, a body. HTTP keeps no memory between requests: any continuity must be built on top.</p>
+<h3>HTTPS, TLS and certificates</h3><p><b>HTTPS</b> is HTTP inside a <b>TLS</b> connection. In the TLS handshake the server presents a <b>digital certificate</b> signed by a certificate authority your system trusts; the browser checks the chain of signatures and that the certificate matches the domain. Then both agree on symmetric session keys, which encrypt the traffic. A padlock means the connection is encrypted and that you are talking to whoever controls that domain; it does not guarantee the site is honest.</p>
+<h3>Cookies, sessions and tokens</h3><p>A <b>cookie</b> is a value the server asks the browser to store (<i>Set-Cookie</i> header) and the browser sends back on every request. That is how a <b>session</b> is kept: the cookie carries an identifier and the server remembers who you are. Attributes matter: <i>HttpOnly</i> prevents JavaScript from reading it, <i>Secure</i> requires HTTPS and <i>SameSite</i> limits cross-site sending. A common alternative in APIs: <b>tokens</b> (for example JWT) that the client attaches in the <i>Authorization</i> header. A JWT is <b>signed, not encrypted</b>: anyone can read its contents.</p>
+<h3>APIs, WebSockets and WebRTC</h3><p>An <b>API</b> exposes data or actions over HTTP, often as JSON. When continuous two-way communication is needed (chats, quotes), a <b>WebSocket</b> keeps a connection open after an initial upgrade request. <b>WebRTC</b> enables direct audio, video and data between browsers; it needs a signaling channel to coordinate and STUN/TURN servers to cross NAT, and it can reveal IP addresses to the other party.</p>
+<h3>CORS and the same-origin policy</h3><p>By default, a page’s script cannot read responses from another <b>origin</b> (scheme + domain + port). <b>CORS</b> is a set of headers with which a server explicitly allows other origins. The browser enforces it: it protects the user, but it does not replace server authentication, since any other client ignores CORS.</p>
+<h3>Cache and headers</h3><p>To avoid downloading everything every time, the server states freshness with <i>Cache-Control</i> and allows revalidation with <i>ETag</i>: if the resource has not changed, it answers 304 with no body. A bad configuration can show stale data or, worse, cache personal content in intermediaries.</p>
+<p class="note">Related: <a href="#/deep/net">Internet architecture</a> and <a href="#/deep/privacy">Digital privacy</a>.</p></div>`;
+
+TP.privacy.hEn=()=>`<div class="art">
+<h3>Your fingerprint right now</h3><p>This is what any page can read from your browser without asking permission. It is computed on your device and sent nowhere.</p><div id="fp"></div>
+<h3>Fingerprinting</h3><p>None of the data above identifies you by itself, but the <b>combination</b> (browser, language, time zone, screen, fonts, graphics rendering…) can be almost unique. A site can use it to recognize you even if you clear cookies. It is mitigated by reducing variety: common browsers and settings, and anti-fingerprinting protections.</p>
+<h3>Web tracking and identifiers</h3><p>Classic tracking uses <b>third-party cookies</b>: a resource (ad, button, invisible pixel) hosted by a company that appears on many sites recognizes the same browser across all of them. IP addresses, mobile advertising IDs, logged-in accounts and URL parameters also work. Tracker blockers and protected browsing modes reduce much of it, not all.</p>
+<h3>File metadata</h3><p>Photos and documents often carry embedded data: camera, date, sometimes location; in documents, author and software. Check a photo with the <a href="#/steg/steg-meta">metadata analyzer</a> before sharing it.</p>
+<h3>VPNs and proxies</h3><p>A <b>VPN</b> encrypts traffic up to its server and makes sites see the VPN’s IP, not yours; your internet provider stops seeing who you talk to. What it does is <b>shift trust</b> to the VPN company, which can see your traffic. It does not make you anonymous: cookies, accounts and fingerprinting still identify you. A <b>proxy</b> forwards requests for you and hides the IP, but often without encrypting the path.</p>
+<h3>End-to-end encryption</h3><p>In E2E encryption only the ends of the conversation have the keys; not even the service carrying the messages can read them. <b>Metadata</b> remains visible: who talks to whom, when and how much. Try local encryption with <a href="#/crypto/aes">AES-GCM</a>.</p>
+<h3>What a connection can reveal</h3><p>Your IP (approximate location and provider), the domain you connect to (through the DNS query and the name sent when TLS starts), when and how much traffic you generate and, over unencrypted HTTP, the full content. With HTTPS the content is protected, but not the fact of the connection.</p></div>`;
+
+TP.browser.hEn=()=>`<div class="art">
+<h3>From bytes to pixels</h3><p>When the HTML arrives, the browser parses it and builds the <b>DOM</b>, a tree of objects representing the page. With the CSS it builds the <b>CSSOM</b>. Combining them gives the render tree (only what is visible); it then computes the <b>layout</b> (size and position of each box), <b>paints</b> the layers and <b>composites</b> them on screen, often with GPU help. Changing a CSS class or adding a node can force part of this process to repeat.</p>
+<h3>JavaScript and the event loop</h3><p>The JavaScript engine (V8, SpiderMonkey, JavaScriptCore) compiles and optimizes code as it runs. A page’s code runs on a single main thread governed by an <b>event loop</b>: it takes tasks (clicks, timers, network responses), runs them and lets the browser redraw between them. A long script blocks the interface; a regular <i>script</i> also halts HTML parsing, which is why <i>defer</i> and <i>async</i> exist.</p>
+<h3>The DOM as an interface</h3><p>The DOM is the API JavaScript uses to read and modify the page: find elements, change text, listen to events. Events propagate through the tree (capture and bubbling), which allows handling many elements with a single listener.</p>
+<h3>Storage</h3><p>Each <b>origin</b> has its own data: cookies (sent to the server), <i>localStorage</i> and <i>sessionStorage</i> (small, client-only), <i>IndexedDB</i> (structured and large) and the <i>service worker</i> cache API, which enables offline use. There are quotas, and the browser may delete data when space runs short. None of this is a safe place for secrets: any script from the same origin can read it.</p>
+<h3>Connections and security</h3><p>The browser reuses connections and, with HTTP/2 and HTTP/3, multiplexes many requests into one. For security it splits work into sandboxed <b>processes</b>: a failure in one tab or a malicious page should not reach the rest of the system or other sites.</p>
+<p class="note">Related: <a href="#/deep/net">Internet architecture</a> (what happens before receiving the HTML) and <a href="#/deep/web">Web technology</a>.</p></div>`;
+
+TP.os.hEn=()=>`<div class="art">
+<h3>Processes</h3><p>A <b>process</b> is a running program with its own identifier (PID), memory and resources. The <b>scheduler</b> shares CPU time among them, switching so fast they seem simultaneous. Processes are created from others, forming a tree, and communicate through pipes, sockets or shared memory.</p>
+<h3>Memory</h3><p>Each process sees its own <b>virtual memory</b>; the system translates it to physical memory in pages and can move the least used ones to disk. This isolation prevents one process from reading or corrupting another, and it is the basis of system security.</p>
+<h3>File systems</h3><p>They organize the disk’s bytes into files and directories (ext4, NTFS, APFS…). They store metadata (size, dates, owner, permissions) and many use a <i>journal</i> to recover from a power cut without being left half-written.</p>
+<h3>Permissions</h3><p>On Unix-like systems each file has an owner, a group and read, write and execute permissions for owner, group and others (for example <code>rwxr-x---</code>, or 750 in octal). Windows uses more detailed access control lists. The key principle is <b>least privilege</b>: grant only the access needed.</p>
+<h3>Terminal, environment variables and services</h3><p>The <b>shell</b> interprets commands and chains programs with pipes (<code>a | b</code>). <b>Environment variables</b> are name–value pairs inherited by child processes; <code>PATH</code> says where to look for executables, which is why a tampered PATH is a risk. <b>Services</b> (<i>daemons</i>) are background processes that start with the system, managed for example with systemd.</p>
+<h3>Virtualization and containers</h3><p>A <b>virtual machine</b> emulates a whole computer on a <i>hypervisor</i>, with its own operating system: strong isolation, higher cost. A <b>container</b> shares the host’s kernel and is isolated with <i>namespaces</i> (what it sees) and <i>cgroups</i> (how much it uses): lighter, but with weaker isolation than a VM.</p>
+<h3>Cloud computing</h3><p>The cloud rents resources on top of that virtualization: infrastructure (IaaS: machines and networks), platform (PaaS: your code, without managing servers) or software (SaaS: the finished application). It changes who administers each layer, not the fact that underneath there are still servers in data centers.</p></div>`;
+
+
+async function saveBlob(b,name,mid){const d=window.claude?await claude.use("downloads"):null;
+if(!d){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();return}
+try{await d.save({filename:name,data:b})}catch(e){const c=e&&e.code;if(c==="rejected_extension"&&!/\.txt$/i.test(name)){try{await d.save({filename:name+".txt",data:b});if(mid)msg(mid,X(`Esta vista solo permite ciertas extensiones: se guardó como «${name}.txt». Quita el «.txt» para recuperar el archivo original.`,`This view only allows certain extensions: saved as “${name}.txt”. Remove the “.txt” to get the original file back.`),1)}catch(e2){if(e2&&e2.code!=="declined"&&mid)msg(mid,X("No se pudo guardar el archivo en esta vista.","Could not save the file in this view."),0)}}else if(c!=="declined"&&mid)msg(mid,X("No se pudo guardar el archivo en esta vista.","Could not save the file in this view."),0)}}
+const stegoBlob=()=>new Promise(ok=>{const c=document.createElement("canvas");c.width=200;c.height=140;const g=c.getContext("2d",{willReadFrequently:true}),gr=g.createLinearGradient(0,0,200,140);gr.addColorStop(0,"#1a0b3d");gr.addColorStop(1,"#7c3aed");g.fillStyle=gr;g.fillRect(0,0,200,140);
+g.fillStyle="#c4b5fd";g.beginPath();g.moveTo(100,25);g.lineTo(165,115);g.lineTo(35,115);g.closePath();g.fill();g.fillStyle="#0a0716";g.beginPath();g.moveTo(100,60);g.lineTo(135,100);g.lineTo(65,100);g.closePath();g.fill();
+const id=g.getImageData(0,0,200,140),m=enc.encode("la palabra del reto es faro"),all=new Uint8Array(6+m.length);all.set([0xC1,0xF3,0,0,0,m.length]);all.set(m,6);put(id.data,all);g.putImageData(id,0,0);c.toBlob(ok)});
+const exifBlob=()=>new Promise(ok=>{const c=document.createElement("canvas");c.width=200;c.height=140;const g=c.getContext("2d"),gr=g.createLinearGradient(0,0,200,140);gr.addColorStop(0,"#0f172a");gr.addColorStop(1,"#a855f7");g.fillStyle=gr;g.fillRect(0,0,200,140);g.fillStyle="#fde68a";g.beginPath();g.arc(150,40,16,0,7);g.fill();
+c.toBlob(async b=>{const j=new Uint8Array(await b.arrayBuffer()),T=new Uint8Array(75),dv=new DataView(T.buffer);T.set([0x49,0x49]);dv.setUint16(2,42,true);dv.setUint32(4,8,true);dv.setUint16(8,3,true);let off=50;
+[[271,"CipherCam"],[272,"CC-7"],[305,"obsidiana"]].forEach(([t,s],i)=>{const e=10+i*12;dv.setUint16(e,t,true);dv.setUint16(e+2,2,true);dv.setUint32(e+4,s.length+1,true);dv.setUint32(e+8,off,true);T.set(enc.encode(s),off);off+=s.length+1});
+const seg=new Uint8Array(10+75);seg.set([0xFF,0xE1,0,83,0x45,0x78,0x69,0x66,0,0]);seg.set(T,10);const o=new Uint8Array(j.length+seg.length);o.set(j.slice(0,2));o.set(seg,2);o.set(j.slice(2),2+seg.length);ok(new Blob([o],{type:"image/jpeg"}))},"image/jpeg",.92)});
+PZ.push(
+E({n:"Eco en los píxeles",lv:"Cryptographer",i:"Esta imagen parece solo un triángulo violeta, pero guarda un mensaje.",o:"Extrae el mensaje oculto y escribe su última palabra.",d:"reto-imagen.png",dl:async()=>saveBlob(await stegoBlob(),"reto-imagen.png"),h:["No hay nada visible: la información está en los bits menos significativos.","Usa Esteganografía de imágenes → Extraer con el PNG descargado.","El mensaje usa el formato de CIPHER; no necesita clave."],e:"El mensaje estaba en el bit menos significativo de los canales de color (técnica LSB): cambia cada color como mucho en 1 de 255, imperceptible. Ocultar no es cifrar, y el análisis estadístico puede delatarlo.",a:"8cb5baf22ea49005ec5679461ee9a2ef96187c453e0efd98cbfaef23606c5dd7"},
+{n:"Echo in the pixels",i:"This image looks like just a violet triangle, but it holds a message.",o:"Extract the hidden message and write its last word.",h:["Nothing is visible: the information is in the least significant bits.","Use Image steganography → Extract with the downloaded PNG.","The message uses CIPHER’s format; it needs no key."],e:"The message was in the least significant bit of the color channels (LSB technique): it changes each color by at most 1 of 255, imperceptible. Hiding is not encrypting, and statistical analysis can reveal it."}),
+E({n:"Foto con memoria",lv:"Analyst",i:"Una fotografía trae más información de la que se ve.",o:"Examina sus metadatos y escribe el software indicado.",d:"reto-foto.jpg",dl:async()=>saveBlob(await exifBlob(),"reto-foto.jpg"),h:["Los metadatos EXIF viajan dentro del propio archivo.","Usa Metadatos de imagen y carga el JPEG descargado.","Busca el campo Software."],e:"El EXIF guardaba fabricante, modelo y software («obsidiana»). Antes de compartir fotos conviene revisar y eliminar los metadatos.",a:"1a5423b5d4f5bf8eec1543d2886d2cb7f946097d92714684d838f56298fdeb09"},
+{n:"A photo with memory",i:"A photograph carries more information than you can see.",o:"Examine its metadata and write the software listed.",h:["EXIF metadata travels inside the file itself.","Use Image metadata and load the downloaded JPEG.","Look for the Software field."],e:"The EXIF stored make, model and software (“obsidiana”). Before sharing photos, check and remove the metadata."}));
+ART.push(
+E({t:"Y2K: el error del año 2000",c:"Cultura digital",d:"Principiante",m:3,s:"Cuando un atajo de memoria se convirtió en un problema global.",b:"Muchos sistemas antiguos guardaban el año con dos dígitos para ahorrar espacio, de modo que «00» podía interpretarse como 1900. Antes de 2000, empresas y gobiernos invirtieron grandes esfuerzos en revisar y corregir código. Los fallos fueron pocos y limitados, lo que ha alimentado el debate sobre si el riesgo estaba exagerado o si la prevención funcionó. Lección técnica: los supuestos de hoy se vuelven deuda mañana.",k:"deuda técnica, fechas, prevención",r:[["#/utils/time","Conversor de timestamps"]]},
+{t:"Y2K: the year 2000 bug",c:"Digital culture",d:"Beginner",s:"When a memory shortcut became a global problem.",b:"Many old systems stored the year with two digits to save space, so “00” could be read as 1900. Before 2000, companies and governments put great effort into reviewing and fixing code. Failures were few and limited, which has fueled the debate over whether the risk was overstated or the prevention worked. Technical lesson: today’s assumptions become tomorrow’s debt.",k:"technical debt, dates, prevention"},[["https://en.wikipedia.org/wiki/Year_2000_problem","Year 2000 problem (Wikipedia)"]]),
+E({t:"Clave pública: la idea de Diffie y Hellman",c:"Criptografía",d:"Intermedio",m:5,s:"Cómo dos desconocidos acuerdan un secreto en un canal abierto.",b:"En 1976 Whitfield Diffie y Martin Hellman publicaron «New Directions in Cryptography», que describía el intercambio de claves y la criptografía de clave pública; en 1977 llegó RSA. Más tarde se supo que investigadores del GCHQ británico habían llegado a ideas equivalentes antes, de forma secreta (se hicieron públicas en 1997). La clave pública permite cifrar o verificar; la privada, descifrar o firmar. Se usa sobre todo para acordar claves simétricas y para firmar, porque es mucho más lenta que AES.",k:"clave pública, RSA, intercambio de claves",r:[["#/crypto/rsa","Criptografía asimétrica"]]},
+{t:"Public key: the Diffie–Hellman idea",c:"Cryptography",d:"Intermediate",s:"How two strangers agree on a secret over an open channel.",b:"In 1976 Whitfield Diffie and Martin Hellman published “New Directions in Cryptography”, describing key exchange and public-key cryptography; RSA followed in 1977. It later emerged that researchers at Britain’s GCHQ had reached equivalent ideas earlier, in secret (made public in 1997). The public key allows encrypting or verifying; the private key, decrypting or signing. It is mainly used to agree on symmetric keys and to sign, because it is much slower than AES.",k:"public key, RSA, key exchange"},[["https://en.wikipedia.org/wiki/Public-key_cryptography","Public-key cryptography (Wikipedia)"],["https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange","Diffie–Hellman key exchange (Wikipedia)"]]),
+E({t:"Permisos y mínimo privilegio",c:"Sistemas operativos",d:"Principiante",m:4,s:"Por qué dar menos acceso es una de las mejores defensas.",b:"En sistemas tipo Unix cada archivo tiene propietario, grupo y permisos de lectura (4), escritura (2) y ejecución (1) para propietario, grupo y resto: 750 equivale a rwxr-x---. El principio de mínimo privilegio consiste en dar a cada usuario o programa solo el acceso que necesita. Así, un fallo o un programa malicioso causa menos daño. Es la razón por la que no conviene trabajar a diario como administrador.",k:"chmod, propietario, mínimo privilegio",r:[["#/deep/os","Sistemas operativos"]]},
+{t:"Permissions and least privilege",c:"Operating systems",d:"Beginner",s:"Why granting less access is one of the best defenses.",b:"On Unix-like systems each file has an owner, a group and permissions for read (4), write (2) and execute (1) for owner, group and others: 750 equals rwxr-x---. The principle of least privilege means giving each user or program only the access it needs. That way a bug or malicious program does less damage. It is why you should not work daily as an administrator.",k:"chmod, owner, least privilege"},[["https://en.wikipedia.org/wiki/File-system_permissions","File-system permissions (Wikipedia)"]]));
+
+/* bcrypt, Argon2 y BLAKE2b (verificados con vectores oficiales) */
+const M64=(1n<<64n)-1n,L32=0xFFFFFFFFn,rotr=(x,n)=>((x>>n)|(x<<(64n-n)))&M64;
+const B2IV=[0x6a09e667f3bcc908n,0xbb67ae8584caa73bn,0x3c6ef372fe94f82bn,0xa54ff53a5f1d36f1n,0x510e527fade682d1n,0x9b05688c2b3e6c1fn,0x1f83d9abfb41bd6bn,0x5be0cd19137e2179n];
+const B2S=[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],[11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],[7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],[9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],[2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],[12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],[13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],[6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],[10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0]];
+function b2b(d,n){const h=B2IV.slice();h[0]^=0x01010000n^BigInt(n);const nb=Math.max(1,Math.ceil(d.length/128));
+for(let b=0;b<nb;b++){const blk=new Uint8Array(128),last=b===nb-1;blk.set(d.slice(b*128,b*128+128));const m=new BigUint64Array(blk.buffer),t=BigInt(last?d.length:(b+1)*128),v=[...h,...B2IV];v[12]^=t;if(last)v[14]^=M64;
+const g=(a,b2,c,e,x,y)=>{v[a]=(v[a]+v[b2]+x)&M64;v[e]=rotr(v[e]^v[a],32n);v[c]=(v[c]+v[e])&M64;v[b2]=rotr(v[b2]^v[c],24n);v[a]=(v[a]+v[b2]+y)&M64;v[e]=rotr(v[e]^v[a],16n);v[c]=(v[c]+v[e])&M64;v[b2]=rotr(v[b2]^v[c],63n)};
+for(let r=0;r<12;r++){const s=B2S[r%10];g(0,4,8,12,m[s[0]],m[s[1]]);g(1,5,9,13,m[s[2]],m[s[3]]);g(2,6,10,14,m[s[4]],m[s[5]]);g(3,7,11,15,m[s[6]],m[s[7]]);g(0,5,10,15,m[s[8]],m[s[9]]);g(1,6,11,12,m[s[10]],m[s[11]]);g(2,7,8,13,m[s[12]],m[s[13]]);g(3,4,9,14,m[s[14]],m[s[15]])}
+for(let i=0;i<8;i++)h[i]^=v[i]^v[i+8]}
+return new Uint8Array(new BigUint64Array(h).buffer).slice(0,n)}
+const le32=n=>Uint8Array.of(n&255,n>>>8&255,n>>>16&255,n>>>24&255),cat=(...a)=>{const o=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let k=0;for(const x of a){o.set(x,k);k+=x.length}return o};
+function Hp(X,T){if(T<=64)return b2b(cat(le32(T),X),T);const r=Math.ceil(T/32)-2,o=[];let V=b2b(cat(le32(T),X),64);o.push(V.slice(0,32));for(let i=2;i<=r;i++){V=b2b(V,64);o.push(V.slice(0,32))}o.push(b2b(V,T-32*r));return cat(...o)}
+function A2P(v,ix){const a=ix.map(i=>v[i]),g=(A,B,C,D)=>{let x=a[A],y=a[B],z=a[C],w=a[D];x=(x+y+2n*(x&L32)*(y&L32))&M64;w=rotr(w^x,32n);z=(z+w+2n*(z&L32)*(w&L32))&M64;y=rotr(y^z,24n);x=(x+y+2n*(x&L32)*(y&L32))&M64;w=rotr(w^x,16n);z=(z+w+2n*(z&L32)*(w&L32))&M64;y=rotr(y^z,63n);a[A]=x;a[B]=y;a[C]=z;a[D]=w};
+g(0,4,8,12);g(1,5,9,13);g(2,6,10,14);g(3,7,11,15);g(0,5,10,15);g(1,6,11,12);g(2,7,8,13);g(3,4,9,14);ix.forEach((i,k)=>{v[i]=a[k]})}
+const A2R=Array.from({length:8},(_,i)=>Array.from({length:16},(_,k)=>16*i+k)),A2C=Array.from({length:8},(_,i)=>Array.from({length:16},(_,k)=>2*i+(k>>1)*16+(k&1)));
+function A2G(X,Y){const R=new BigUint64Array(128);for(let i=0;i<128;i++)R[i]=X[i]^Y[i];const Z=R.slice();A2R.forEach(ix=>A2P(Z,ix));A2C.forEach(ix=>A2P(Z,ix));for(let i=0;i<128;i++)Z[i]^=R[i];return Z}
+function argon2(pw,salt,o){const{m,t,p,len,y}=o,K=o.K||new Uint8Array(0),X=o.X||new Uint8Array(0),ZERO=new BigUint64Array(128);
+const H0=b2b(cat(le32(p),le32(len),le32(m),le32(t),le32(0x13),le32(y),le32(pw.length),pw,le32(salt.length),salt,le32(K.length),K,le32(X.length),X),64),q=Math.floor(m/(4*p))*4,sg=q/4,B=Array.from({length:p},()=>Array(q));
+for(let l=0;l<p;l++)for(let c=0;c<2;c++){const h=Hp(cat(H0,le32(c),le32(l)),1024);B[l][c]=new BigUint64Array(h.buffer.slice(h.byteOffset,h.byteOffset+1024))}
+for(let r=0;r<t;r++)for(let s=0;s<4;s++)for(let l=0;l<p;l++){const ind=y===1||(y===2&&r===0&&s<2);let ab,ctr=0;
+const gen=()=>{ctr++;const Z=new BigUint64Array(128);Z[0]=BigInt(r);Z[1]=BigInt(l);Z[2]=BigInt(s);Z[3]=BigInt(q*p);Z[4]=BigInt(t);Z[5]=BigInt(y);Z[6]=BigInt(ctr);ab=A2G(ZERO,A2G(ZERO,Z))};
+const first=r===0&&s===0;if(ind&&first)gen();
+for(let i=first?2:0;i<sg;i++){const col=s*sg+i,prev=B[l][(col+q-1)%q];if(ind&&i%128===0&&!(first&&i===0))gen();const pr=ind?ab[i%128]:prev[0],J1=BigInt.asUintN(32,pr),J2=Number(pr>>32n),rl=first?l:J2%p,same=rl===l;
+let area=r===0?(first?i-1:(same?s*sg+i-1:s*sg+(i===0?-1:0))):(same?q-sg+i-1:q-sg+(i===0?-1:0));
+const rel=BigInt(area)-1n-((BigInt(area)*((J1*J1)>>32n))>>32n),st=(r!==0&&s!==3)?(s+1)*sg:0,ai=(st+Number(rel))%q;
+const nb=A2G(prev,B[rl][ai]);if(r>0){const old=B[l][col];for(let k=0;k<128;k++)nb[k]^=old[k]}B[l][col]=nb}}
+const C=new BigUint64Array(128);for(let l=0;l<p;l++)for(let k=0;k<128;k++)C[k]^=B[l][q-1][k];return Hp(new Uint8Array(C.buffer),len)}
+let BFI=null;function bfInit(){if(!BFI){const N=33344+96,ONE=1n<<BigInt(N),at=x=>{const x2=BigInt(x*x);let term=ONE/BigInt(x),s=term,k=1n,sg=-1n;while(term>0n){term/=x2;s+=sg*(term/(2n*k+1n));sg=-sg;k++}return s},pi=16n*at(5)-4n*at(239),fr=pi-3n*ONE,w=new Uint32Array(1042);for(let i=0;i<1042;i++)w[i]=Number((fr>>BigInt(N-32*(i+1)))&L32);BFI=w}return BFI}
+function bfEnc(P,S,L,R){for(let i=0;i<16;i++){L^=P[i];R^=((((S[L>>>24]+S[256+(L>>>16&255)])^S[512+(L>>>8&255)])+S[768+(L&255)]));[L,R]=[R,L]}[L,R]=[R,L];R^=P[16];L^=P[17];return[L>>>0,R>>>0]}
+function bfEK(P,S,sw,key){let j=0;for(let i=0;i<18;i++){let w=0;for(let k=0;k<4;k++){w=(w<<8)|key[j%key.length];j++}P[i]^=w}let L=0,R=0,si=0;const st=()=>{if(sw){L^=sw[si%4];R^=sw[(si+1)%4];si+=2}[L,R]=bfEnc(P,S,L,R)};for(let i=0;i<18;i+=2){st();P[i]=L;P[i+1]=R}for(let i=0;i<1024;i+=2){st();S[i]=L;S[i+1]=R}}
+const BA="./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const bEnc=u=>{let s="";for(let i=0;i<u.length;i+=3){const a=u[i],b=u[i+1]??0,c=u[i+2]??0,n=Math.min(3,u.length-i)+1,x=[a>>2,((a&3)<<4)|(b>>4),((b&15)<<2)|(c>>6),c&63];s+=x.slice(0,n).map(v=>BA[v]).join("")}return s};
+const bDec=s=>{const o=[];for(let i=0;i<s.length;i+=4){const x=[...s.slice(i,i+4)].map(c=>BA.indexOf(c));o.push((x[0]<<2)|(x[1]>>4));if(x.length>2)o.push(((x[1]&15)<<4)|(x[2]>>2));if(x.length>3)o.push(((x[2]&3)<<6)|x[3])}return Uint8Array.from(o)};
+function bcrypt(pw,salt,cost){const w=bfInit(),P=w.slice(0,18),S=w.slice(18),key=cat(pw,Uint8Array.of(0)).slice(0,72),sw=new Uint32Array(4);for(let i=0;i<4;i++)sw[i]=((salt[4*i]<<24)|(salt[4*i+1]<<16)|(salt[4*i+2]<<8)|salt[4*i+3])>>>0;
+bfEK(P,S,sw,key);for(let n=0;n<2**cost;n++){bfEK(P,S,null,key);bfEK(P,S,null,salt)}
+const c=new Uint32Array(6),t="OrpheanBeholderScryDoubt";for(let i=0;i<6;i++)c[i]=((t.charCodeAt(4*i)<<24)|(t.charCodeAt(4*i+1)<<16)|(t.charCodeAt(4*i+2)<<8)|t.charCodeAt(4*i+3))>>>0;
+for(let n=0;n<64;n++)for(let i=0;i<6;i+=2)[c[i],c[i+1]]=bfEnc(P,S,c[i],c[i+1]);
+const o=new Uint8Array(24);c.forEach((v,i)=>{o[4*i]=v>>>24;o[4*i+1]=v>>>16&255;o[4*i+2]=v>>>8&255;o[4*i+3]=v&255});return"$2a$"+String(cost).padStart(2,"0")+"$"+bEnc(salt)+bEnc(o.slice(0,23))}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-f]");
+  if(f){const id=f.dataset.f,i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save();
+    if(route()==="favs")render();else f.setAttribute("aria-pressed",String(i<0));return}
+  const tl=e.target.closest("a[data-t]");if(tl&&!tl.closest(".res"))touch(tl.dataset.t);
+  const lg=e.target.closest("[data-l]");if(lg){S.lang=lg.dataset.l;save();render();return}
+  if(e.target.id==="wipe"){S={lang:S.lang,fav:[],seen:[],log:[],rm:S.rm};save();render();return}
+  if(!e.target.closest(".tools"))togglePop(false);
+});
+document.addEventListener("change",e=>{if(e.target.id==="rm"){S.rm=e.target.checked;save();document.documentElement.classList.toggle("rm",S.rm)}});
+function togglePop(v){const p=$("#pop"),g=$("#gearbtn");p.hidden=!v;g.setAttribute("aria-expanded",String(v))}
+$("#gearbtn").addEventListener("click",()=>togglePop($("#pop").hidden));
+$("#menubtn").addEventListener("click",()=>{const o=$("#side").classList.toggle("open");$("#scrim").classList.toggle("on",o);$("#menubtn").setAttribute("aria-expanded",String(o))});
+$("#skip").onclick=()=>$("#main").focus();
+$("#scrim").addEventListener("click",closeMenu);
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const q=$("#q2")||$("#q1");q&&q.focus()}
+  if(e.key==="Escape"){togglePop(false);closeMenu()}
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIPHER — Digital Intelligence Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 60 56H4Z' fill='%237c3aed'/%3E%3Cpath d='M32 22 48 50H16Z' fill='%23080612'/%3E%3Cpath d='M32 32 40 46H24Z' fill='%23a78bfa'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07050f;--panel:#0e0a1c;--panel2:#150f2a;--line:#2a1f4d;--v:#7c3aed;--v2:#a855f7;--lav:#c4b5fd;--tx:#ede9fe;--mut:#8b7fb8;--ok:#34d399;
+--r:12px;--f:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;--d:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--f);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+.side{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;left:0;width:248px;background:#0a0716;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:50;overflow-y:auto;transition:transform .2s}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.brand svg{width:64px;height:64px;filter:drop-shadow(0 0 14px #7c3aedaa)}
+.brand b{font:600 20px var(--d);letter-spacing:.42em;margin-right:-.42em}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--lav);transition:background .15s}
+.nav a:hover{background:var(--panel2)}
+.nav a[aria-current=page]{background:#2a1a5c;color:#fff;box-shadow:inset 3px 0 0 var(--v2)}
+.nav hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.motto{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:var(--r);color:var(--lav);font-size:13px;background:linear-gradient(180deg,transparent,#2a1a5c55)}
+.wrap{margin-left:248px;padding:0 28px 40px;max-width:1400px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;align-items:center;gap:12px;padding:14px 0;background:linear-gradient(var(--bg) 80%,transparent)}
+.menu{display:none}
+.ib{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mut);cursor:pointer;transition:.15s}
+.ib:hover,.ib[aria-expanded=true]{color:var(--tx);border-color:var(--line);background:var(--panel)}
+.sb{position:relative;flex:1;max-width:560px}
+.sb .field{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0 14px;height:44px}
+.sb .field:focus-within{border-color:var(--v2);box-shadow:0 0 0 3px #7c3aed33}
+.sb input{flex:1;background:none;border:0;outline:0;min-width:0}
+.sb kbd{font:12px var(--f);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.res{position:absolute;left:0;right:0;top:50px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);max-height:60vh;overflow:auto;z-index:70;box-shadow:0 20px 50px #000a;text-align:left}
+.res h4{margin:0;padding:10px 14px 4px;font:600 12px var(--f);color:var(--mut)}
+.res a{display:flex;gap:10px;align-items:center;padding:9px 14px;color:var(--lav)}
+.res a:hover,.res a:focus{background:var(--panel2);color:#fff}
+.res p{margin:0;padding:14px;color:var(--mut)}
+.tools{margin-left:auto;position:relative}
+.pop{position:absolute;right:0;top:46px;width:260px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;z-index:70;box-shadow:0 20px 50px #000a}
+.pop h3{margin:0 0 10px;font:600 14px var(--f);color:var(--lav)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;padding:8px;background:none;border:0;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#2a1a5c;color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:var(--lav)}
+.row input{accent-color:var(--v2);width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;color:var(--lav);transition:.15s}
+.btn:hover{border-color:var(--v2);color:#fff}
+.btn.p{background:var(--v);border-color:var(--v);color:#fff}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:44px 24px 36px;text-align:center;background:radial-gradient(120% 90% at 85% 110%,#4c1d95aa,transparent 60%),radial-gradient(60% 80% at 15% 20%,#2a1a5c88,transparent),var(--panel)}
+.hero .net{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero>*:not(.net){position:relative}
+.hero .logo{width:112px;height:112px;filter:drop-shadow(0 0 28px #7c3aedcc);animation:rise .9s ease both}
+.hero h1{margin:6px 0 0;font:600 clamp(34px,7vw,64px)/1.1 var(--d);letter-spacing:.38em;margin-right:-.38em;background:linear-gradient(#fff,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{letter-spacing:.3em;color:var(--lav);margin:6px 0 20px;font-size:clamp(13px,2.4vw,18px)}
+.hero .tag{letter-spacing:.12em;color:var(--lav);margin:0 0 20px}
+.hero .sb{margin:0 auto}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.96)}}
+h2{display:flex;align-items:center;gap:10px;font:600 20px var(--d);margin:32px 0 14px;color:var(--tx)}
+h2 svg{color:var(--v2)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.card:hover{border-color:var(--v)}
+.card .ic{color:var(--v2);width:30px;height:30px}
+.card h3{margin:6px 0 0;font:600 16px var(--f)}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.card .fav{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px}
+.card .fav[aria-pressed=true]{color:var(--v2)}
+.card .fav[aria-pressed=true] svg{fill:currentColor}
+.badge{align-self:flex-start;margin-top:6px;font-size:12px;color:var(--lav);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.cols{display:grid;gap:14px;grid-template-columns:1fr 1.2fr 1.4fr}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:600 16px var(--f)}
+.panel h3 svg{color:var(--v2)}
+.ring{display:flex;gap:18px;align-items:center}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg);flex:none}
+.ring text{transform:rotate(90deg);transform-origin:50% 50%;fill:var(--tx);font:600 22px var(--f);text-anchor:middle;dominant-baseline:central}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--v2))}
+.mut{color:var(--mut)}
+ul.log{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.log li{display:flex;gap:10px;align-items:center}
+ul.log li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--v2);flex:none}
+ul.log time{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+details.disc summary{cursor:pointer;color:var(--lav);margin-top:10px;list-style:none;display:inline-flex;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.disc[open] summary{border-color:var(--v2);color:#fff}
+.disc p{margin:8px 0 0}
+.page h1{font:600 28px var(--d);margin:8px 0 6px}
+.lead{color:var(--lav);max-width:70ch;margin:0 0 6px}
+.note{border:1px dashed var(--line);border-radius:var(--r);padding:14px 16px;color:var(--mut);margin-top:18px;max-width:70ch}
+.empty{color:var(--mut);margin:0}
+textarea,input[type=text],input[type=password],input[type=number],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--tx);font:inherit}
+textarea{resize:vertical;min-height:80px}
+input[type=file]{color:var(--lav);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--v2)}
+.lb{display:block;margin:14px 0 6px;color:var(--lav);font-size:14px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.row2 label{display:flex;gap:6px;align-items:center;color:var(--lav)}.row2 input{accent-color:var(--v2)}.row2 select{width:auto}
+.out{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;word-break:break-all;white-space:pre-wrap;color:var(--lav);min-height:42px}
+.mt{margin-top:12px}.err{color:#f87171}
+.line{display:flex;gap:8px;align-items:center;margin-bottom:8px}.line .out{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.scrim{display:none}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+@media(max-width:860px){
+.side{transform:translateX(-100%)}.side.open{transform:none}
+.scrim.on{display:block;position:fixed;inset:0;background:#000a;z-index:45}
+.wrap{margin-left:0;padding:0 16px 32px}.menu{display:grid}.ib{width:44px;height:44px}
+.hero{padding:32px 16px 28px}.hero .sub{letter-spacing:.18em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rm *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+<symbol id="logo" viewBox="0 0 64 64"><path d="M32 3 61 57H3Z" fill="url(#g)"/><path d="M32 3 61 57H3Z" fill="none" stroke="#ddd6fe" stroke-width="1" stroke-opacity=".6"/><path d="M32 20 49 51H15Z" fill="#0a0716"/><path d="M32 20 49 51H15Z" fill="none" stroke="#a78bfa" stroke-width="1.2"/><path d="M32 29 41 46H23Z" fill="url(#g)"/><path d="M32 3 32 20M3 57 15 51M61 57 49 51" stroke="#ddd6fe" stroke-width="1" stroke-opacity=".5"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="tri" viewBox="0 0 24 24"><path d="M12 3 22 20H2Z"/><path d="M12 9 17 17H7Z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="puz" viewBox="0 0 24 24"><path d="M9 3h4v3a2 2 0 1 0 0 4v0h3v3a2 2 0 1 1 0 4v4H4V9h3V6a2 2 0 0 1 2-3Z"/></symbol>
+<symbol id="arc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h8"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3l9-9a4 4 0 0 0-2-2Z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+</defs>
+</svg>
+
+<aside class="side" id="side" aria-label="Navegación">
+  <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><b>CIPHER</b></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="motto" id="motto"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="wrap">
+  <header class="top">
+    <button class="ib menu" id="menu" aria-label="Menú" aria-controls="side" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+    <div class="sb" id="topsb"></div>
+    <div class="tools">
+      <button class="ib" id="gear" aria-haspopup="true" aria-expanded="false" aria-controls="pop"><svg class="i"><use href="#gear"/></svg></button>
+      <div class="pop" id="pop" hidden></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<script>
+"use strict";
+/* ---------- Datos ---------- */
+const NAV=[["dash","home"],["steg","img"],["crypto","lock"],["pass","key"],["deep","globe"],["puzzles","puz"],["archive","arc"],["utils","wrench"],["favs","star"],["settings","gear"],["about","help"]];
+const SECS={dash:["Inicio","Dashboard"],steg:["Esteganografía","Steganography"],crypto:["Criptografía","Cryptography"],pass:["Password Lab","Password Lab"],deep:["Deep Internet","Deep Internet"],puzzles:["Digital Puzzles","Digital Puzzles"],archive:["Digital Archive","Digital Archive"],utils:["Utilities","Utilities"],favs:["Favoritos","Favorites"],settings:["Configuración","Settings"],about:["Acerca de CIPHER","About CIPHER"]};
+const SD={steg:["Oculta mensajes en imágenes y analiza sus metadatos, todo en tu navegador.","Hide messages in images and inspect their metadata, all in your browser."],crypto:["Cifrado, hashing, codificación y criptografía clásica y asimétrica.","Encryption, hashing, encoding, and classic and asymmetric cryptography."],pass:["Genera, analiza y comprende contraseñas. Solo con datos de prueba.","Generate, analyze and understand passwords. Test data only."],deep:["Cómo funciona internet de verdad, capa por capa.","How the internet really works, layer by layer."],puzzles:["Retos originales de observación, análisis y lógica.","Original challenges of observation, analysis and logic."],archive:["Artículos, investigaciones y curiosidades tecnológicas.","Articles, research and tech curiosities."],utils:["Herramientas prácticas para el día a día.","Practical everyday tools."]};
+/* id, sección, icono, [nombre es,en], [desc es,en], fase */
+const TOOLS=[
+["steg-img","steg","img",["Esteganografía de imágenes","Image steganography"],["Oculta y descubre mensajes.","Hide and reveal messages."],3],
+["steg-meta","steg","img",["Metadatos de imagen","Image metadata"],["Examina EXIF y formato.","Inspect EXIF and format."],3],
+["aes","crypto","lock",["Cifrado AES-GCM","AES-GCM encryption"],["Protege datos con criptografía avanzada.","Protect data with strong cryptography."],3],
+["hash","crypto","hash",["Hashing","Hashing"],["SHA-256, SHA-384 y SHA-512.","SHA-256, SHA-384 and SHA-512."],3],
+["enc","crypto","hash",["Codificadores","Encoders"],["Base64, hex, binario y URL.","Base64, hex, binary and URL."],3],
+["classic","crypto","key",["Criptografía clásica","Classic ciphers"],["César, Vigenère, XOR y frecuencias.","Caesar, Vigenère, XOR and frequencies."],5],
+["rsa","crypto","key",["Criptografía asimétrica","Asymmetric crypto"],["RSA, firmas y certificados.","RSA, signatures and certificates."],5],
+["pwgen","pass","key",["Generador de contraseñas","Password generator"],["Crea contraseñas realmente seguras.","Create truly strong passwords."],3],
+["pwstr","pass","key",["Analizador de contraseñas","Password analyzer"],["Entropía y patrones débiles.","Entropy and weak patterns."],5],
+["net","deep","globe",["Análisis de red","Network knowledge"],["Explora el mundo digital en profundidad.","Explore the digital world in depth."],4],
+["web","deep","globe",["Tecnología web","Web technology"],["HTTP, TLS, cookies y CORS.","HTTP, TLS, cookies and CORS."],4],
+["privacy","deep","globe",["Privacidad digital","Digital privacy"],["Huella, rastreo y fingerprinting.","Footprint, tracking and fingerprinting."],4],
+["puz","puzzles","puz",["Retos digitales","Digital puzzles"],["Pon a prueba tu mente.","Put your mind to the test."],4],
+["lib","archive","arc",["Biblioteca técnica","Technical library"],["Artículos y Archive Files.","Articles and Archive Files."],4],
+["uuid","utils","wrench",["Generador de UUID","UUID generator"],["Identificadores únicos.","Unique identifiers."],5],
+["json","utils","wrench",["Formateador JSON","JSON formatter"],["Valida y da formato.","Validate and format."],5],
+["subnet","utils","wrench",["Calculadora de subredes","Subnet calculator"],["Máscaras, rangos y hosts.","Masks, ranges and hosts."],5]];
+const CONCEPTS=[["DNS","deep",["Sistema de nombres de dominio","Domain name system"]],["BGP","deep",["Enrutamiento entre sistemas autónomos","Routing between autonomous systems"]],["LSB","steg",["Bit menos significativo","Least significant bit"]],["Entropía","pass",["Medida de imprevisibilidad","Measure of unpredictability"]],["Vigenère","crypto",["Cifrado polialfabético","Polyalphabetic cipher"]]];
+const FEAT=["steg-img","aes","pwgen","hash","net","puz"];
+const DISC=[
+[["¿Sabías que el protocolo DNS puede usarse para rastrear tu actividad?","Did you know DNS can be used to track your activity?"],["Cada vez que visitas un sitio, tu dispositivo pregunta a un servidor DNS por su dirección. Si ese servidor registra las consultas, puede reconstruir una lista de los sitios que visitas, aunque el contenido vaya cifrado con HTTPS.","Every time you visit a site, your device asks a DNS server for its address. If that server logs the queries, it can rebuild a list of the sites you visit, even when the content is encrypted with HTTPS."]],
+[["Un hash no es un cifrado","A hash is not encryption"],["Cifrar es reversible con la clave correcta. Un hash es una huella de un solo sentido: no existe un proceso normal para recuperar el original a partir de ella.","Encryption is reversible with the right key. A hash is a one-way fingerprint: there is no normal process to recover the original from it."]],
+[["La esteganografía oculta; el cifrado protege","Steganography hides; encryption protects"],["Ocultar un mensaje en una imagen no lo hace ilegible si alguien lo encuentra. Lo prudente es cifrarlo antes de ocultarlo.","Hiding a message in an image does not make it unreadable if someone finds it. The sensible approach is to encrypt it before hiding it."]]];
+const LEVELS=["Initiate","Analyst","Cryptographer","Architect","Digital Explorer"];
+
+/* ---------- Textos ---------- */
+const UI={
+es:{ph:"Buscar herramientas, conceptos, retos…",phh:"Buscar en CIPHER…",feat:"Herramientas destacadas",prog:"Tu progreso",act:"Últimas actividades",disc:"Digital Discovery",more:"Descubrir más",know:"Conocimiento",lvl:"Nivel",tagline:"Explore the hidden layers of the digital world.",motto:"Explora. Aprende. Descubre.",none:"Sin resultados.",noact:"Aún no has abierto ninguna herramienta. Empieza por una de las destacadas.",tools:"Herramientas",concepts:"Conceptos",soon:"Disponible en la fase",favempty:"Marca una herramienta con la estrella y aparecerá aquí.",lang:"Idioma",rm:"Reducir animaciones",wipe:"Borrar datos locales",wiped:"Datos locales borrados.",set:"Ajustes",fav:"Favorito",opened:"Abriste",ago:"",about:"CIPHER es un laboratorio tecnológico que procesa todo en tu navegador. No usa servidores, rastreadores ni cuentas. Tu progreso y tus preferencias se guardan solo en este dispositivo.",owner:"Propietario del laboratorio: Unknown",status:"Fase 2 de 6: base visual. Las herramientas se implementan a partir de la fase 3; ninguna se simula antes.",menu:"Menú",expl:"Descubrimientos"},
+en:{ph:"Search tools, concepts, challenges…",phh:"Search CIPHER…",feat:"Featured tools",prog:"Your progress",act:"Recent activity",disc:"Digital Discovery",more:"Learn more",know:"Knowledge",lvl:"Level",tagline:"Explore the hidden layers of the digital world.",motto:"Explore. Learn. Discover.",none:"No results.",noact:"You haven’t opened any tool yet. Start with one of the featured ones.",tools:"Tools",concepts:"Concepts",soon:"Available in phase",favempty:"Star a tool and it will show up here.",lang:"Language",rm:"Reduce motion",wipe:"Clear local data",wiped:"Local data cleared.",set:"Settings",fav:"Favorite",opened:"Opened",ago:"",about:"CIPHER is a tech lab that processes everything in your browser. It uses no servers, trackers or accounts. Your progress and preferences are stored only on this device.",owner:"Lab owner: Unknown",status:"Phase 2 of 6: visual base. Tools are implemented from phase 3 on; none is simulated before then.",menu:"Menu",expl:"Discoveries"}};
+
+/* ---------- Estado local ---------- */
+const KEY="cipher.v1";
+let S={lang:"es",fav:[],seen:[],log:[],rm:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const L=()=>S.lang==="en"?1:0;
+const t=k=>UI[S.lang][k];
+const $=s=>document.querySelector(s);
+const ic=(n,c="i")=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const tool=id=>TOOLS.find(x=>x[0]===id);
+
+/* ---------- Búsqueda ---------- */
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function search(q){
+  q=norm(q.trim());if(!q)return null;
+  const tl=TOOLS.filter(x=>norm(x[3].join(" ")+" "+x[4].join(" ")).includes(q));
+  const cl=CONCEPTS.filter(x=>norm(x[0]+" "+x[2].join(" ")).includes(q));
+  return{tl,cl};
+}
+function bindSearch(box,id,ph){
+  box.innerHTML=`<div class="field">${ic("search")}<input id="${id}" type="search" autocomplete="off" aria-label="${ph}" placeholder="${ph}">${id==="q1"?"<kbd>Ctrl K</kbd>":""}</div><div class="res" hidden role="listbox"></div>`;
+  const inp=box.querySelector("input"),res=box.querySelector(".res");
+  const draw=()=>{
+    const r=search(inp.value);
+    if(!r){res.hidden=true;return}
+    let h="";
+    if(r.tl.length)h+=`<h4>${t("tools")}</h4>`+r.tl.map(x=>`<a href="#/${x[1]}/${x[0]}" data-t="${x[0]}">${ic(x[2])}${x[3][L()]}</a>`).join("");
+    if(r.cl.length)h+=`<h4>${t("concepts")}</h4>`+r.cl.map(x=>`<a href="#/${x[1]}">${ic("bulb")}${x[0]} <span class="mut">· ${x[2][L()]}</span></a>`).join("");
+    res.innerHTML=h||`<p>${t("none")}</p>`;res.hidden=false;
+  };
+  inp.addEventListener("input",draw);
+  inp.addEventListener("keydown",e=>{
+    if(e.key==="Enter"){const a=res.querySelector("a");if(a)a.click()}
+    if(e.key==="Escape"){inp.value="";res.hidden=true}
+    if(e.key==="ArrowDown"){const a=res.querySelector("a");if(a){e.preventDefault();a.focus()}}
+  });
+  res.addEventListener("click",e=>{const a=e.target.closest("a");if(a){if(a.dataset.t)touch(a.dataset.t);inp.value="";res.hidden=true}});
+  document.addEventListener("click",e=>{if(!box.contains(e.target))res.hidden=true});
+}
+
+/* ---------- Progreso ---------- */
+function touch(id){
+  if(!S.seen.includes(id))S.seen.push(id);
+  S.log.unshift({id,ts:Date.now()});S.log=S.log.slice(0,20);save();
+}
+const pct=()=>Math.round(S.seen.length/TOOLS.length*100);
+function ago(ts){
+  const d=(ts-Date.now())/1000,f=new Intl.RelativeTimeFormat(S.lang,{numeric:"auto"});
+  if(-d<3600)return f.format(Math.round(d/60),"minute");
+  if(-d<86400)return f.format(Math.round(d/3600),"hour");
+  return f.format(Math.round(d/86400),"day");
+}
+
+/* ---------- Tarjetas ---------- */
+function card(x,feat){
+  const on=S.fav.includes(x[0]);
+  return `<article class="card">${ic(x[2],"i ic")}<h3><a href="#/${x[1]}/${x[0]}" data-t="${x[0]}">${x[3][L()]}</a></h3><p>${x[4][L()]}</p>${feat?"":`<span class="badge">${x[5]?t("soon")+" "+x[5]:t("avail")}</span>`}
+  <button class="ib fav" data-f="${x[0]}" aria-pressed="${on}" aria-label="${t("fav")}: ${x[3][L()]}">${ic("star")}</button></article>`;
+}
+
+/* ---------- Páginas ---------- */
+function dash(){
+  const p=pct(),lv=Math.min(4,Math.floor(p/20)),C=2*Math.PI*44;
+  const act=S.log.slice(0,3).map(a=>{const x=tool(a.id);return x?`<li><span>${t("opened")} ${x[3][L()]}</span><time>${ago(a.ts)}</time></li>`:""}).join("");
+  const d=DISC[new Date().getDate()%DISC.length];
+  return `<section class="hero">
+  <svg class="net" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#7c3aed" stroke-opacity=".35"><path d="M0 40 160 120 120 260 0 220ZM160 120 340 60 300 200 120 260ZM340 60 520 140 300 200ZM520 140 700 50 800 160 640 280ZM700 50 800 0V160ZM520 140 640 280 420 290 300 200Z"/><g fill="#a78bfa" stroke="none"><circle cx="160" cy="120" r="3"/><circle cx="340" cy="60" r="3"/><circle cx="520" cy="140" r="3"/><circle cx="700" cy="50" r="3"/><circle cx="300" cy="200" r="3"/><circle cx="640" cy="280" r="3"/></g></svg>
+  ${ic("logo","logo")}
+  <h1>CIPHER</h1><div class="sub">Digital Intelligence Lab</div>
+  <p class="tag">${t("tagline")}</p><div class="sb" id="heroSb"></div></section>
+  <h2>${ic("tri")}${t("feat")}</h2><div class="grid">${FEAT.map(id=>card(tool(id),true)).join("")}</div>
+  <div class="cols" style="margin-top:28px">
+   <section class="panel"><h3>${ic("tri")}${t("prog")}</h3><div class="ring"><svg viewBox="0 0 104 104" role="img" aria-label="${p}%"><circle cx="52" cy="52" r="44" fill="none" stroke="#2a1f4d" stroke-width="8"/><circle cx="52" cy="52" r="44" fill="none" stroke="#a855f7" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/><text x="52" y="52">${p}%</text></svg>
+   <div><b>${t("lvl")} ${lv+1}</b><div class="mut">${LEVELS[lv]}</div><div class="bar"><i style="width:${p}%"></i></div><div class="mut" style="margin-top:6px;font-size:13px">${t("know")}: ${S.seen.length}/${TOOLS.length}</div></div></div></section>
+   <section class="panel"><h3>${ic("tri")}${t("act")}</h3>${act?`<ul class="log">${act}</ul>`:`<p class="empty">${t("noact")}</p>`}</section>
+   <section class="panel"><h3>${ic("bulb")}${t("disc")}</h3><b>${d[0][L()]}</b><details class="disc"><summary>${t("more")}</summary><p>${d[1][L()]}</p></details></section></div>`;
+}
+function section(id){
+  const tid=location.hash.split("/")[2],p=TP[tid],tt=tool(tid);
+  if(p&&tt&&tt[1]===id)return `<div class="page"><a class="btn" href="#/${id}">← ${SECS[id][L()]}</a><h1 style="margin-top:14px">${tt[3][L()]}</h1><p class="lead">${p.d()}</p><div id="tp" class="panel" style="margin-top:16px;max-width:760px">${p.h()}</div></div>`;
+  const list=TOOLS.filter(x=>x[1]===id);
+  return `<div class="page"><h1>${SECS[id][L()]}</h1><p class="lead">${SD[id][L()]}</p><div class="grid" style="margin-top:18px">${list.map(x=>card(x)).join("")}</div><p class="note">${t("status")}</p></div>`;
+}
+function favs(){
+  const list=S.fav.map(tool).filter(Boolean);
+  return `<div class="page"><h1>${SECS.favs[L()]}</h1>${list.length?`<div class="grid" style="margin-top:18px">${list.map(x=>card(x)).join("")}</div>`:`<p class="empty" style="margin-top:12px">${t("favempty")}</p>`}</div>`;
+}
+function settingsControls(){
+  return `<h3>${t("set")}</h3><div class="mut" style="margin-bottom:6px">${t("lang")}</div>
+  <div class="seg" role="group" aria-label="${t("lang")}"><button data-l="es" aria-pressed="${S.lang==="es"}">Español</button><button data-l="en" aria-pressed="${S.lang==="en"}">English</button></div>
+  <label class="row">${t("rm")}<input type="checkbox" id="rm" ${S.rm?"checked":""}></label>
+  <button class="btn" id="wipe">${t("wipe")}</button>`;
+}
+function settings(){return `<div class="page"><h1>${SECS.settings[L()]}</h1><div class="panel" style="max-width:380px;margin-top:16px">${settingsControls()}</div></div>`}
+function about(){
+  return `<div class="page"><svg style="width:72px;height:72px" aria-hidden="true"><use href="#logo"/></svg><h1>CIPHER</h1><p class="lead">Digital Intelligence Lab</p><p class="lead">${t("about")}</p><p class="mut">${t("owner")}</p></div>`;
+}
+
+/* ---------- Router y render ---------- */
+function route(){
+  const id=(location.hash.replace(/^#\/?/,"")||"dash").split("/")[0];
+  return SECS[id]?id:"dash";
+}
+function render(){
+  const id=route();
+  document.documentElement.lang=S.lang;
+  document.documentElement.classList.toggle("rm",S.rm);
+  $("#nav").innerHTML=NAV.map(([k,i],n)=>`${k==="settings"?"<hr>":""}<a href="#/${k}" ${k===id?'aria-current="page"':""}>${ic(i)}${SECS[k][L()]}</a>`).join("");
+  $("#motto").textContent=t("motto");
+  $("#menu").setAttribute("aria-label",t("menu"));
+  $("#gear").setAttribute("aria-label",t("set"));
+  const m=$("#main");
+  m.innerHTML=id==="dash"?dash():id==="favs"?favs():id==="settings"?settings():id==="about"?about():section(id);
+  bindTool();document.title=(id==="dash"?"":SECS[id][L()]+" · ")+"CIPHER — Digital Intelligence Lab";
+  $("#topsb").style.visibility=id==="dash"?"hidden":"visible";
+  $("#topsb").style.pointerEvents=id==="dash"?"none":"auto";
+  bindSearch($("#topsb"),"q1",t("ph"));
+  if(id==="dash")bindSearch($("#heroSb"),"q2",t("phh"));
+  $("#pop").innerHTML=settingsControls();
+}
+function closeMenu(){$("#side").classList.remove("open");$("#scrim").classList.remove("on");$("#menu").setAttribute("aria-expanded","false")}
+window.addEventListener("hashchange",()=>{closeMenu();render();window.scrollTo(0,0);$("#main").focus({preventScroll:true})});
+
+/* ---------- Herramientas (fase 3) ---------- */
+const X=(a,b)=>S.lang==="en"?b:a;
+TOOLS.forEach(r=>{if(["steg-img","aes","hash","enc","pwgen"].includes(r[0]))r[5]=0});
+UI.es.avail="Disponible";UI.en.avail="Available";
+UI.es.status="Fase 3 de 6: las herramientas marcadas como disponibles funcionan de verdad. El resto se implementa en las fases indicadas; ninguna se simula antes.";
+UI.en.status="Phase 3 of 6: tools marked as available really work. The rest arrive in the phases shown; none is simulated before then.";
+const enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
+const hx=b=>[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("");
+const toB64=u=>{let s="";new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const fromB64=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+const el=id=>document.getElementById(id);
+const cp=(s,b)=>navigator.clipboard.writeText(s).then(()=>{const o=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=o,1200)}).catch(()=>{});
+const msg=(id,m,ok)=>{const e=el(id);e.textContent=m;e.style.color=ok?"var(--ok)":"#f87171"};
+const TP={};
+function bindTool(){const p=TP[location.hash.split("/")[2]];if(p&&el("tp"))p.i()}
+
+TP.hash={d:()=>X("Un hash es una huella de un solo sentido: no es un cifrado y no existe un proceso normal para «descifrarlo».","A hash is a one-way fingerprint: it is not encryption and there is no normal process to “decrypt” it."),
+h:()=>`<label class="lb" for="ht">${X("Texto","Text")}</label><textarea id="ht" rows="3"></textarea><label class="lb" for="hf">${X("o un archivo","or a file")}</label><input type="file" id="hf"><div id="ho" class="mt"></div><label class="lb" for="hc">${X("Comparar con un hash","Compare with a hash")}</label><input type="text" id="hc" autocomplete="off"><p id="hm" role="status"></p>`,
+i(){let cur={};
+const cmp=()=>{const v=el("hc").value.trim().toLowerCase();if(!v)return msg("hm","",1);const k=Object.keys(cur).find(a=>cur[a]===v);k?msg("hm",X("Coincide con ","Matches ")+k,1):msg("hm",X("No coincide con ningún hash calculado.","Matches none of the computed hashes."),0)};
+const run=async d=>{cur={};let h="";for(const a of["SHA-256","SHA-384","SHA-512"]){cur[a]=hx(await crypto.subtle.digest(a,d));h+=`<div class="mut">${a}</div><code class="out">${cur[a]}</code>`}el("ho").innerHTML=h;cmp()};
+el("ht").oninput=e=>run(enc.encode(e.target.value));
+el("hf").onchange=async e=>{const f=e.target.files[0];if(f)run(await f.arrayBuffer())};
+el("hc").oninput=cmp}};
+
+TP.enc={d:()=>X("Codificar no es cifrar: cualquiera puede revertirlo sin clave.","Encoding is not encryption: anyone can reverse it without a key."),
+h:()=>`<textarea id="et" rows="4" aria-label="${X("Texto","Text")}"></textarea><div class="row2"><select id="em" aria-label="Formato"><option>Base64</option><option>Hex</option><option>${X("Binario","Binary")}</option><option>URL</option><option>Unicode</option></select><button class="btn p" id="ee">${X("Codificar","Encode")}</button><button class="btn" id="ed">${X("Decodificar","Decode")}</button></div><code class="out mt" id="eo"></code><p id="em2" role="status"></p><button class="btn" id="ec">${X("Copiar","Copy")}</button>`,
+i(){const by=a=>dec.decode(Uint8Array.from(a)),pr=(s,re,b)=>s.trim().split(/\s+/).map(v=>{if(!re.test(v))throw 0;return parseInt(v,b)});
+const go=d=>{const s=el("et").value,m=el("em").selectedIndex;try{let r;
+if(!d){const u=enc.encode(s);r=[toB64(u),[...u].map(v=>v.toString(16).padStart(2,"0")).join(" "),[...u].map(v=>v.toString(2).padStart(8,"0")).join(" "),encodeURIComponent(s),[...s].map(c=>c.codePointAt(0)>126?"\\u{"+c.codePointAt(0).toString(16)+"}":c).join("")][m]}
+else r=[()=>dec.decode(fromB64(s)),()=>by(pr(s,/^[0-9a-f]{2}$/i,16)),()=>by(pr(s,/^[01]{8}$/,2)),()=>decodeURIComponent(s),()=>s.replace(/\\u\{([0-9a-f]+)\}|\\u([0-9a-f]{4})/gi,(_,a,b)=>String.fromCodePoint(parseInt(a||b,16)))][m]();
+el("eo").textContent=r;msg("em2","",1)}catch(e){msg("em2",X("La entrada no es válida para este formato.","The input is not valid for this format."),0)}};
+el("ee").onclick=()=>go(0);el("ed").onclick=()=>go(1);el("ec").onclick=e=>cp(el("eo").textContent,e.target)}};
+
+TP.pwgen={d:()=>X("Usa la aleatoriedad criptográfica del navegador. Nada se guarda ni se envía.","Uses the browser’s cryptographic randomness. Nothing is stored or sent."),
+h:()=>`<label class="lb" for="plen">${X("Longitud","Length")}: <b id="pv">20</b></label><input type="range" id="plen" min="8" max="64" value="20"><div class="row2">${[["u","A–Z"],["l","a–z"],["n","0–9"],["s","!@#"],["a",X("Sin ambiguos","No ambiguous")]].map(([k,n])=>`<label><input type="checkbox" id="c_${k}" ${k=="a"?"":"checked"}> ${n}</label>`).join("")}</div><label class="lb" for="pcnt">${X("Cantidad","Count")}</label><input type="number" id="pcnt" min="1" max="10" value="3"><div class="row2"><button class="btn p" id="pg">${X("Generar","Generate")}</button></div><div id="po" class="mt"></div>`,
+i(){const rnd=n=>{const m=Math.floor(2**32/n)*n;let v;do{v=crypto.getRandomValues(new Uint32Array(1))[0]}while(v>=m);return v%n};
+const P={u:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",l:"abcdefghijklmnopqrstuvwxyz",n:"0123456789",s:"!@#$%^&*()-_=+[]{};:,.?"};
+el("plen").oninput=e=>el("pv").textContent=e.target.value;
+el("pg").onclick=()=>{const f=s=>el("c_a").checked?s.replace(/[O0Il1|]/g,""):s,sets=Object.keys(P).filter(k=>el("c_"+k).checked).map(k=>f(P[k])),n=+el("plen").value;
+if(!sets.length)return el("po").innerHTML=`<p class="err">${X("Elige al menos un tipo de carácter.","Choose at least one character type.")}</p>`;
+const all=sets.join(""),bits=Math.round(n*Math.log2(all.length)),c=Math.min(10,Math.max(1,+el("pcnt").value||1));let h="";
+for(let i=0;i<c;i++){let p;do{p=Array.from({length:n},()=>all[rnd(all.length)]).join("")}while(!sets.every(s=>[...p].some(ch=>s.includes(ch))));h+=`<div class="line"><code class="out">${p.replace(/&/g,"&amp;")}</code><button class="btn" data-cp>${X("Copiar","Copy")}</button></div>`}
+el("po").innerHTML=h+`<p class="mut">≈ ${bits} ${X("bits de entropía","bits of entropy")}</p>`};
+el("po").onclick=e=>{const b=e.target.closest("[data-cp]");if(b)cp(b.previousElementSibling.textContent,b)}}};
+
+TP.aes={d:()=>X("AES-256-GCM con clave derivada de tu frase (PBKDF2, 250 000 iteraciones). Todo ocurre en tu navegador.","AES-256-GCM with a key derived from your passphrase (PBKDF2, 250,000 iterations). Everything happens in your browser."),
+h:()=>`<label class="lb" for="ak">${X("Frase de contraseña","Passphrase")}</label><input type="password" id="ak" autocomplete="off"><label class="lb" for="at">${X("Texto, o paquete cifrado en Base64 para descifrar","Text, or Base64 encrypted package to decrypt")}</label><textarea id="at" rows="5"></textarea><div class="row2"><button class="btn p" id="ae">${X("Cifrar","Encrypt")}</button><button class="btn" id="ad">${X("Descifrar","Decrypt")}</button></div><code class="out mt" id="ao"></code><p id="am" role="status"></p><button class="btn" id="ac">${X("Copiar","Copy")}</button><p class="note">${X("En cada cifrado se generan una sal y un IV aleatorios que viajan dentro del resultado. Si olvidas la frase, el texto no se puede recuperar. Cifrado de archivos: pendiente.","A random salt and IV are generated for every encryption and travel inside the result. If you forget the passphrase, the text cannot be recovered. File encryption: pending.")}</p>`,
+i(){const key=async(p,s)=>crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:250000,hash:"SHA-256"},await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+const need=()=>el("ak").value?1:(msg("am",X("Introduce una frase de contraseña.","Enter a passphrase."),0),0);
+el("ae").onclick=async()=>{if(!need())return;try{const s=crypto.getRandomValues(new Uint8Array(16)),v=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:v},await key(el("ak").value,s),enc.encode(el("at").value))),o=new Uint8Array(28+c.length);o.set(s);o.set(v,16);o.set(c,28);el("ao").textContent=toB64(o);msg("am",X("Cifrado correctamente.","Encrypted."),1)}catch(e){msg("am",X("No se pudo cifrar.","Encryption failed."),0)}};
+el("ad").onclick=async()=>{if(!need())return;try{const b=fromB64(el("at").value);if(b.length<44)throw 0;el("ao").textContent=dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},await key(el("ak").value,b.slice(0,16)),b.slice(28)));msg("am",X("Descifrado correctamente.","Decrypted."),1)}catch(e){msg("am",X("Frase incorrecta o datos dañados.","Wrong passphrase or corrupted data."),0)}};
+el("ac").onclick=e=>cp(el("ao").textContent,e.target)}};
+
+const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(i,0,0);URL.revokeObjectURL(u);ok([c,g])};i.onerror=()=>no();i.src=u});
+const opaque=d=>{for(let i=3;i<d.length;i+=4)if(d[i]!==255)return 0;return 1};
+const put=(d,b)=>{let k=0;for(const v of b)for(let j=7;j>=0;j--,k++){const p=(k/3|0)*4+k%3;d[p]=d[p]&254|(v>>j&1)}};
+const get=(d,n,off)=>{const o=new Uint8Array(n);for(let k=0;k<n*8;k++){const q=k+off*8,p=(q/3|0)*4+q%3;o[k>>3]=o[k>>3]<<1|(d[p]&1)}return o};
+const capOf=c=>Math.floor(c.width*c.height*3/8)-6;
+TP["steg-img"]={d:()=>X("Oculta texto en los bits menos significativos (LSB) de una imagen y recupéralo después. Todo se procesa en tu navegador.","Hide text in an image’s least significant bits (LSB) and recover it later. Everything is processed in your browser."),
+h:()=>`<h3>${X("Ocultar","Hide")}</h3><input type="file" id="sf" accept="image/*" aria-label="${X("Imagen","Image")}"><p class="mut" id="si"></p><textarea id="sm" rows="3" aria-label="${X("Mensaje","Message")}" placeholder="${X("Mensaje a ocultar","Message to hide")}"></textarea><div class="row2"><button class="btn p" id="sgo">${X("Ocultar mensaje","Hide message")}</button><a class="btn" id="sdl" hidden>${X("Descargar PNG","Download PNG")}</a></div><p id="sx" role="status"></p><div class="two" id="sp"></div><h3 style="margin-top:26px">${X("Extraer","Extract")}</h3><input type="file" id="xf" accept="image/png,image/bmp,image/webp" aria-label="${X("Imagen con mensaje","Image with message")}"><div class="row2"><button class="btn p" id="xgo">${X("Extraer mensaje","Extract message")}</button><button class="btn" id="xc">${X("Copiar","Copy")}</button></div><p id="xm" role="status"></p><code class="out" id="xo"></code><p class="note">${X("Ocultar no es cifrar: si alguien encuentra el mensaje, podrá leerlo; cífralo antes con AES. Funciona con PNG, BMP y WebP sin pérdida; el resultado siempre es PNG. JPEG o cualquier recompresión (muchas apps de mensajería) destruye el mensaje. No es indetectable: el análisis estadístico puede revelar modificaciones. Las imágenes con transparencia no son compatibles.","Hiding is not encrypting: if someone finds the message they can read it, so encrypt it with AES first. Works with lossless PNG, BMP and WebP; the output is always PNG. JPEG or any recompression (many messaging apps) destroys the message. It is not undetectable: statistical analysis can reveal modifications. Images with transparency are not supported.")}</p>`,
+i(){const bad=()=>X("No se pudo abrir la imagen.","Could not open the image.");
+el("sf").onchange=async()=>{const f=el("sf").files[0];if(!f)return;try{const[c]=await loadImg(f);el("si").textContent=`${f.name} · ${(f.size/1024).toFixed(1)} KB · ${c.width}×${c.height} · ${X("capacidad","capacity")} ≈ ${Math.max(0,capOf(c))} B`}catch(e){el("si").textContent=bad()}};
+el("sgo").onclick=async()=>{const f=el("sf").files[0],m=enc.encode(el("sm").value);
+if(!f)return msg("sx",X("Selecciona una imagen.","Select an image."),0);
+if(!m.length)return msg("sx",X("Escribe un mensaje.","Write a message."),0);
+try{const[c,g]=await loadImg(f),id=g.getImageData(0,0,c.width,c.height),cap=capOf(c);
+if(!opaque(id.data))return msg("sx",X("La imagen tiene transparencia; usa una imagen opaca.","The image has transparency; use an opaque image."),0);
+if(m.length>cap)return msg("sx",X(`El mensaje (${m.length} B) supera la capacidad (${Math.max(0,cap)} B).`,`The message (${m.length} B) exceeds the capacity (${Math.max(0,cap)} B).`),0);
+const all=new Uint8Array(6+m.length);all.set([0xC1,0xF3,m.length>>>24,m.length>>16&255,m.length>>8&255,m.length&255]);all.set(m,6);put(id.data,all);
+const o=document.createElement("canvas");o.width=c.width;o.height=c.height;o.getContext("2d").putImageData(id,0,0);
+el("sp").replaceChildren(c,o);c.setAttribute("aria-label",X("Original","Original"));o.setAttribute("aria-label",X("Modificada","Modified"));
+o.toBlob(b=>{const a=el("sdl");a.href=URL.createObjectURL(b);a.download="cipher-stego.png";a.hidden=false});
+msg("sx",X(`Mensaje ocultado (${m.length} de ${cap} B). Izquierda: original. Derecha: modificada.`,`Message hidden (${m.length} of ${cap} B). Left: original. Right: modified.`),1)}catch(e){msg("sx",bad(),0)}};
+el("xgo").onclick=async()=>{const f=el("xf").files[0];if(!f)return msg("xm",X("Selecciona una imagen.","Select an image."),0);
+try{const[c,g]=await loadImg(f),d=g.getImageData(0,0,c.width,c.height).data,h=get(d,6,0),n=((h[2]<<24)>>>0)+(h[3]<<16)+(h[4]<<8)+h[5];
+if(h[0]!==0xC1||h[1]!==0xF3||n<1||n>capOf(c))return msg("xm",X("No se encontró un mensaje de CIPHER en esta imagen.","No CIPHER message found in this image."),0);
+el("xo").textContent=dec.decode(get(d,n,6));msg("xm",X("Mensaje extraído.","Message extracted."),1)}catch(e){msg("xm",X("No se pudo leer un mensaje válido en esta imagen.","Could not read a valid message from this image."),0)}};
+el("xc").onclick=e=>cp(el("xo").textContent,e.target)}};
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-f]");
+  if(f){const id=f.dataset.f,i=S.fav.indexOf(id);i<0?S.fav.push(id):S.fav.splice(i,1);save();
+    if(route()==="favs")render();else f.setAttribute("aria-pressed",String(i<0));return}
+  const tl=e.target.closest("a[data-t]");if(tl&&!tl.closest(".res"))touch(tl.dataset.t);
+  const lg=e.target.closest("[data-l]");if(lg){S.lang=lg.dataset.l;save();render();return}
+  if(e.target.id==="wipe"){S={lang:S.lang,fav:[],seen:[],log:[],rm:S.rm};save();render();return}
+  if(!e.target.closest(".tools"))togglePop(false);
+});
+document.addEventListener("change",e=>{if(e.target.id==="rm"){S.rm=e.target.checked;save();document.documentElement.classList.toggle("rm",S.rm)}});
+function togglePop(v){const p=$("#pop"),g=$("#gear");p.hidden=!v;g.setAttribute("aria-expanded",String(v))}
+$("#gear").addEventListener("click",()=>togglePop($("#pop").hidden));
+$("#menu").addEventListener("click",()=>{const o=$("#side").classList.toggle("open");$("#scrim").classList.toggle("on",o);$("#menu").setAttribute("aria-expanded",String(o))});
+$("#scrim").addEventListener("click",closeMenu);
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();const q=$("#q2")||$("#q1");q&&q.focus()}
+  if(e.key==="Escape"){togglePop(false);closeMenu()}
+});
+render();
+</script>
+</body>
+</html>
